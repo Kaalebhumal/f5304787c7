@@ -153,7 +153,7 @@ Object.assign(window.AcademyData.sources, {
     tulu:['Enne annetuse arvestamist tuli juurde maksta 40 €. Sobiv annetus vähendab lõplikku tulumaksu 22 €. Mis on uus tulemus?',['18 € juurdemakset','22 € tagastust','62 € juurdemakset'],0,'Võrreldes esialgse arvutusega on maks väiksem, aga 40 − 22 = 18 € tuleb ikkagi juurde tasuda.']
   };
   const path=[
-    ['1.–3. päev','Pane siht numbritesse','Kogu kokku kolm ligikaudset hinda. Arvesta krunti, liitumisi, projekti, ehitust, viimistlust, järelevalvet, tasusid ja varu. Pane eraldi kirja oma tänane sääst ning igakuine tegelik ülejääk.','maja'],
+    ['1.–3. päev','Vali üks vajadus ja kliendirühm','Sõnasta, kes peab millise töö praegu ära tegema. Leia kolm alternatiivset lahendust ja võrdle ajakulu, hinda ning ostja riski. Pane kirja eeldus, mille paikapidavust intervjuudes kontrollid.','klient-2'],
     ['4.–7. päev','Uuri viit päris probleemi','Küsi viielt potentsiaalselt ostjalt, kuidas nad viimase samalaadse töö lahendasid, kaua läks ning kes otsustas ostu üle. Kirjuta üles korduv vajadus ja senine kulu.'],
     ['8.–14. päev','Paku üht väikest tasulist tulemust','Koosta näidis enda materjalist. Sõnasta väljund, tähtaeg, hind, paranduste arv ja välistused. Küsi kolmelt sobivalt kliendilt konkreetset tellimust. Kui keegi ei osta, uuri põhjust enne seadmete või reklaami ostmist.'],
     ['15.–21. päev','Kontrolli korraldust enne töö algust','Vali tellija ja kulude järgi sobiv tegutsemisvorm, kontrolli lepingut, kasutusõigusi ning maksukohustusi. Kui tellimus on kokku lepitud, mõõda ka suhtluse, muudatuste ja müügi aega.','firma'],

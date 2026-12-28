@@ -1,12 +1,12 @@
 {
-  "name": "Semester — marketing and economics",
-  "short_name": "Semester",
-  "description": "Two sixteen-week university courses: marketing and economics. Lectures, video, and marked tests.",
+  "name": "Majandusakadeemia · majandus ja turundus",
+  "short_name": "Akadeemia",
+  "description": "Majandus ja turundus. Õppetükid, interaktiivsed katsed ja kontrolltööd.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f1f2f0",
-  "theme_color": "#184f95",
+  "theme_color": "#113d34",
   "orientation": "any",
   "categories": [
     "education"

@@ -1,6 +1,14 @@
 # Majandusakadeemia: plain Estonian companion
 
-The default view is `#/academy`. Its first decision is financing a home. Nine chapters link a house-funding gap to additional net earnings, a 30-day business test, an Estonian company’s cash flow and lawful tax planning. Sixteen short foundation lessons remain available at `#/academy/teemad`. The original course routes, lesson text, access gate and course progress storage are preserved.
+The default route `#/academy` introduces economics and marketing with an interactive café. No savings reports or personal financial inputs are required. The former home exercise is optional in `#/academy/katsed` and remains available by its original URL. The English course routes, lesson text, access prompt, cached lecture videos and previous learning records are preserved.
+
+## Integrated curriculum
+
+- `#/academy/oppekava` contains 15 subjects in five modules. `#/academy/turundusrada` groups the four marketing subjects. The same lessons are part of the full curriculum.
+- The four subject files `study-micro.js`, `study-methods.js`, `study-macro.js` and `study-marketing.js` register the readings and 60 Estonian lessons into the array in `study-init.js`. Each lesson includes a solved example, numerical task, conceptual check and open-ended transfer exercise with a sample answer. `study.js` defines sequence, cross-links, feedback and search. `study-market.js` draws a supply and demand experiment. `study.css` is scoped to the academy.
+- `study-exams.js` contains 28 different questions for five module assessments and a cumulative exam. The local key `ma.study.v1` stores completion, personal lesson notes, best assessment scores and project drafts in this browser only. The project includes an editable teaching dataset, a separate Statistics Estonia investigation and a downloadable text report.
+- No university credential is offered. The reading guide at `#/academy/allikad` identifies university curriculum references and external textbooks. The empirical assignment points to public data, which the learner retrieves independently.
+- Run `node --test tests/*.test.cjs` to validate the models, curriculum, references between assessments and lessons, and offline asset list. The publishing source must retain the new files, CSS, script order, academy route and service worker cache manifest.
 
 ## Maintained files
 
@@ -11,11 +19,11 @@ The default view is `#/academy`. Its first decision is financing a home. Nine ch
 
 The README's separate private lesson-authoring repository was not available. These companion files are maintained here; a future upstream site build must retain the companion loading/routing/cache additions.
 
-## Home-building learning path
+## Optional business, tax and home-building exercises
 
 - `wealth-content.js` contains the routes, sources, 30-day checklist, checkpoints and ten independent exam cases. `wealth.js` and `wealth.css` render the learning path. `practice-art.js` and `practice-data.js` supply graphics, extra examples and pre-reading predictions.
 - `wealth-models.js` computes annuities, separate valuation, income and personal-budget constraints, the staged financing example, business-account proceeds, VAT, payroll, dividend distributions, compounding and borrowing exposure. The country exercise contrasts one layer of corporate taxation in Estonia, Finland and the US.
-- The Studio model has no forecast until the learner confirms successful automated clipping in that session. There is no connection to Studio or to personal banking. The base examples are hypothetical. Financial form values stay in memory. Only learning status is stored under `tms.academy.practice.et.2`, independently of foundation quizzes, notes and the original course. Embedded references were checked on 28 December 2026.
+- The Studio model has no forecast until the learner confirms successful automated clipping in that session. There is no connection to Studio or to personal banking. The base examples are hypothetical. Financial form values stay in memory. Practice status is stored under `tms.academy.practice.et.2`, independently of foundation quizzes, notes and the original course. Embedded references were checked on 28 December 2026.
 - The local, single-file preview is built from the new Estonian modules only. It embeds no private original lectures, videos, passwords or credentials. Links to the original courses use their existing access control.
 
 ## Verification

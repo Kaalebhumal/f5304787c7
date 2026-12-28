@@ -89,73 +89,8 @@
       if(after)after(ok,f,firstTry);
     });
   }
-  function scene() {
-    const tree=(x,y,k,color)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-2 0V-26H2V0" fill="#504633"/><path d="M0-108-18-64-10-66-25-37-15-39-29-12H29L15-39 25-37 10-66 18-64Z" fill="${color}"/><path d="M0-108V-12H29L15-39 25-37 10-66 18-64Z" opacity=".14" fill="#102c2e"/></g>`;
-    return `<svg class="w-scene" viewBox="0 0 510 350" aria-hidden="true">
-      <defs><clipPath id="wArch"><path d="M20 350V215A235 208 0 0 1 490 215V350Z"/></clipPath>
-        <pattern id="clad" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8" stroke="#984b34" stroke-width="1" opacity=".4"/></pattern>
-        <pattern id="slate" width="13" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(37)"><path d="M1 0v9" stroke="#78a499" opacity=".6"/></pattern>
-      </defs>
-      <g clip-path="url(#wArch)">
-        <path fill="#bdd8c2" d="M0 0h510v355H0z"/><circle cx="340" cy="112" r="67" fill="#ffe395"/>
-        <path d="M-4 110h190q-3-7-21-5-7-11-28-9c-10-22-43-19-52 2q-20-6-37 6H0M308 82h138q-15-5-27-4c-9-13-36-14-47-5q-16-3-31 6z" fill="#fff3d4"/>
-        <path d="M0 202Q113 111 287 176Q432 109 510 144V290H0Z" fill="#85ac8b"/>
-        <path d="M0 183Q144 211 215 204T510 164v103H0Z" fill="#568572"/>
-        <g fill="none" stroke="#254e47" stroke-width="2.3" stroke-linecap="round"><path d="M208 65q10-2 15 6 3-10 14-11M262 41q7 1 11 7 3-7 12-8M185 90q6 0 9 5 1-7 9-7"/></g>
-        ${tree(97,228,1.27,'#356956')+tree(49,245,1.03,'#214f47')+tree(405,229,1.22,'#316353')+tree(462,243,1.65,'#194940')+tree(430,236,.93,'#24544b')}
-        <path d="M0 231Q200 195 510 248V360H0Z" fill="#9ab46d"/>
-        <path d="M0 290Q268 262 510 240V348H0Z" fill="#679460"/>
-        <path d="M240 266Q284 288 212 314L136 350H318Q383 304 279 265Z" fill="#f3d996"/>
-        <path d="M69 277 253 294 449 260 271 228Z" fill="#315c46" opacity=".48"/>
-        <path d="M323 95V54h22v58" fill="#a14d34"/><path d="M320 58h28v6h-28z" fill="#623e31"/>
-        <path d="M106 176 188 85 275 176V268H106Z" fill="#f7dfa8"/><path d="M275 176 396 170V258L275 268Z" fill="#da8056"/>
-        <path d="M275 176 396 170V258L275 268Z" fill="url(#clad)"/>
-        <path d="M182 81 328 81 410 177 266 185Z" fill="#244945"/><path d="M182 81 328 81 410 177 266 185Z" fill="url(#slate)"/>
-        <path d="M92 183 187 78 279 184" stroke="#193e3a" stroke-width="12" stroke-linejoin="round" fill="none"/>
-        <path d="M104 185 187 92 268 185" stroke="#fff1d2" stroke-width="5" fill="none"/>
-        <g fill="#205450" stroke="#21443b" stroke-width="4">
-          <path d="M124 182 181 119V249H124ZM192 120 249 182V249H192Z"/>
-          <path d="M291 195h33v47h-33zm57-1h30v45h-30z" fill="#fbd281"/>
-        </g>
-        <path d="M126 184 179 125V149l-53 54zm68-57 53 57v10l-53-48z" fill="#8fb8aa"/>
-        <path d="M124 199q38 14 57 1v49h-57zm68 11 57 13v26h-57z" fill="#42786a"/>
-        <path d="M119 182H252m-103-27v96m71-96v96" stroke="#e9c890" stroke-width="4"/>
-        <path d="M121 257h130l13 11H104zm-17 11h160l10 7H96z" fill="#cc8659"/>
-        <path d="M282 270 399 260v-7l-117 8Z" fill="#e1b580"/>
-        ${tree(59,298,1.35,'#193f36')+tree(450,305,1.05,'#224c39')+tree(406,296,.68,'#356443')}
-        <path d="M0 274Q19 260 43 291Q74 264 100 303Q134 281 183 332L117 355H0ZM296 357Q367 292 407 310Q457 261 520 259V355Z" fill="#1d5143"/>
-        <path d="M0 315q59-27 131 25l19 15H0zm356 35q78-37 154-46v46" fill="#103f36"/>
-        <path d="M50 320q9-22 25-21m14 15 6-14m291 25 6-13m26 6q14-18 25-16" stroke="#e0b865" stroke-width="3" fill="none"/>
-      </g></svg>`;
-  }
   const initial={cost:240000,value:230000,cash:14000,equity:0,savings:600,net:3000,other:100,budget:1200,rate:4,years:30};
-  let house={...initial},extra=0,custom=false;
-  function landing(h) {
-    const next=route.find(([id])=>!state['ok:'+id]);
-    h.innerHTML=`<header class="w-hero ac-hero"><div><div class="ac-kicker">Majandusakadeemia · Eesti</div><h1>Kui kaugel on <br>sinu oma maja?</h1>
-      <p>Vaata, kui palju raha jääb ehitusest puudu ja kuidas jõuaksid vajaliku summani kiiremini.</p>
-      <div class="w-quick"></div>
-      <div class="w-actions">${link('maja','Muuda arvutust '+icon('arrow',18),'ac-button ac-primary')}${link('algus','Kuidas teenida juurde?','w-textlink')}</div></div>
-      <div class="w-cover">${scene()}<div class="w-caption"></div></div></header>
-      <section class="w-index"><header><div><div class="ac-kicker">Sinu õpitee</div><h2>Üheksa otsust, mida läbi proovida</h2></div>
-      ${link(next?next[0]:'proov',!done()?'Alusta siit →':next?'Jätka õppimist →':'Tee lõpueksam →','w-textlink')}</header>
-      <div class="w-track"><div data-wbar></div></div>
-      <p class="ac-small"><span data-wdone></span> ülesannet lahendatud. Summad on õppenäited. Kalkulaatorisse sisestatud arvud jäävad ainult avatud lehe mällu.</p>
-      <div class="w-toc">${route.map(([id,t,l,g],i)=>`<a href="${href(id)}"><span class="w-num ${state['ok:'+id]?'w-ok':''}">${state['ok:'+id]?icon('done'):pad(i+1)}</span><div><small>${g}</small><h3>${t}</h3><p>${l}</p></div>${icon('arrow')}</a>`).join('')}</div></section>
-      <section class="w-card"><div class="ac-kicker">Vabaks harjutamiseks</div><h2>Kas teooria peab praktikas vastu?</h2>
-      <div class="w-actions">${link('proov','10 olukorraga eksam','ac-button ac-primary')}${link('teemad','16 alusteadmist')}${link('lisamang','Kontserdimäng')}${link('reklaam','Reklaamikatse')}</div></section>
-      <p class="ac-small">Eesti maksunäited puudutavad 2026. aasta tulu. Iga peatüki lõpus on viited. Panga otsus, sinu maksuolukord ja tegelik ehitusmaksumus võivad näidetest erineda.</p>`;
-    const area=single(h,'.w-quick'), c=single(h,'.w-caption');
-    function draw(){
-      const a=W.home(house), b=W.home({...house,savings:house.savings+extra});
-      const saved=a.months!==null&&b.months!==null?a.months-b.months:null;
-      area.innerHTML=`<div class="w-mini-label">${custom?'Sinu arvutus':'Näide'} · säästad ${money(a.savings)} kuus</div>${chips([['plus0','Praegu'],['plus250','+250 € kuus'],['plus500','+500 € kuus']],[0,250,500].indexOf(extra))}
-        <div class="w-forecast" aria-live="polite"><b>${duration(b.months)}</b><span>${saved>0?saved+' kuud kiiremini':b.gap>0?'omaosaluse kogumiseks':'omaosaluse puudujääki ei ole'}</span></div>`;
-      c.innerHTML=`<span>Projekti kulu<b>${money(a.cost)}</b></span><span>Veel koguda<b>${money(a.gap)}</b></span>`;
-      [0,250,500].forEach(v=>click(area,'plus'+v,()=>{extra=v;draw();single(area,`[data-do="plus${v}"]`).focus({preventScroll:true});}));
-    }
-    draw();progress();
-  }
+  let house={...initial};
   function houseLab(h) {
     h.innerHTML=`<div class="w-card"><div class="w-between"><h2>Mis sinu plaani piirab?</h2>${btn('reset','Taasta näide')}</div>
         <p>Muuda näidisandmeid. Kasuta ainult maja jaoks vaba raha ja arvesta ehitushinna sisse ka varu. Eraldi hädaabifond jäta välja.</p>
@@ -168,7 +103,6 @@
       <div class="w-actions">${link('algus','Kust võiks tulla lisaraha?')}${link('pank','Vaata intressikulu')}</div>`;
 
     bind(single(h,'.w-card'),house,o=>{
-      custom=JSON.stringify(o)!==JSON.stringify(initial);
       const r=W.home(o), slow=W.home({...o,savings:o.savings+250}),total=r.equity+r.cash;
       const hint={net:'Piirab püsitulu. Vaata, kuidas muutub tulemus väiksema muu laenumakse või suurema tõendatava netotulu puhul.',value:'Piirab tagatise turuväärtus. Suurem palk üksi laenupiiri edasi ei tõsta. Võrdle projekti maksumust hindaja prognoosiga.',budget:'Piirab sinu enda kuumakse ülempiir. Odavam projekt või suurem oma panus jätab kuueelarvesse rohkem ruumi.',ok:'Arvutuse järgi on oma panus olemas. Järgmine samm on hindamisakt ja panga etapiviisiline maksegraafik.'};
       return `${stats(['Laen mudelis',money(r.loan)],['Veel koguda',money(r.gap)],['Kogumisaeg',duration(r.months)])}
@@ -180,7 +114,7 @@
         ${r.savings+r.other>r.net?'<p class="w-warn">Sääst ja muud laenumaksed ületavad näidatud netotulu. Kontrolli arvud üle.</p>':''}
         <p class="ac-small">Kogumisaeg kuudes on ümardatud üles. Mudel hoiab hinnad ja laenupiirid samad ning ei arvesta hoiuseintressi. Salvestatud sisestusi ei teki.</p>`;
     });
-    click(h,'reset',()=>{house={...initial};custom=false;extra=0;houseLab(h);});
+    click(h,'reset',()=>{house={...initial};houseLab(h);});
     const p=single(h,'#phase'),o={next:28000,release:16000,liquid:8000};
     p.innerHTML=inputs(o,[['next','Järgmine ehitusarve (€)'],['release','Enne arvet vabanev laen (€)'],['liquid','Etapiks alles oma raha (€)']])+out;
     bind(p,o,m=>stats(['Enne arve tasumist puudu',money(Math.max(0,m.next-m.release-m.liquid))]));
@@ -207,13 +141,18 @@
     const r=W.bridge(o,house,o.pillar,o.target,i!==1),home=W.home(house);
     const volume=r.extra===0?'Praegune sääst katab sihi':r.required===null?'Selle hinnaga ei jõua sihini':r.targetOver?'Võrdle OÜ-d':r.required+' müüki kuus';
     const timing=r.over?'Vaata OÜ arvestust':r.months===null?'Säästu ei jää':duration(r.months);
-    return `<h3>Kui kiiresti koguneks maja omaosalus?</h3>
-      <p>Võta võrdluseks ettevõtluskonto. Majaplaanis on koguda ${money(home.gap)} ja praegune kuusääst on ${money(home.savings)}. Et omaosa saaks kokku ${o.target} kuuga, peaksid säästma kuus veel vähemalt ${money(r.extra)}.</p>
-      ${stats(['Pärast konto maksu ja sisestatud kulusid',eur(r.left)],['Omaosa kogumisaeg selle tempoga',timing],['Vajaliku lisasäästu jaoks',volume])}
+    return `<h3>Mis jääb ettevõtluskontol kätte?</h3>
+      ${stats(['Pärast konto maksu ja sisestatud kulusid',eur(r.left)])}
       ${lines([['Kliendi kulu ühiku kohta',eur(r.buyer)],['Ühelt laekumiselt maksuks',eur(r.levy)],['Ühelt müügilt pärast maksu ja otsest kulu',eur(r.unit)]])}
-      <p class="ac-small">${i===1?'Näites müüd oma toodet.':'Eeldame teenust tavalisele Eesti äriühingule, kes tasub lisaks tulumaksu 22/78.'} Maks arvestatakse kogu laekumiselt. Kulud sisesta tegelikult makstud summades. Eeldame püsivat müüki ja et kogu isiklik ülejääk läheb säästudesse. Kahjum vähendab säästu. Panga jaoks ei ole tulevane tellimus veel tõendatud tulu.</p>
-      ${r.over||r.targetOver?'<p class="w-warn">Valitud või sihiks vajaliku müügimahu juures ületaksid 12 kuuga 40 000 €. Enne sellist kasvu kontrolli MTA-st ettevõtjana ja käibemaksukohustuslasena registreerimist. Ära kasuta ettevõtluskonto tulemusi üle piiri ulatuva aastaplaanina.</p>':''}
-      <div class="w-actions">${link('maja','Muuda majaplaani')}${link('firma','Kontrolli OÜ makse')}</div>`;
+      <p class="ac-small">${i===1?'Näites müüd oma toodet.':'Eeldame teenust tavalisele Eesti äriühingule, kes tasub lisaks tulumaksu 22/78.'} Maks arvestatakse kogu laekumiselt. Kulud sisesta tegelikult makstud summades.</p>
+      ${r.over?'<p class="w-warn">Selle müügimahu juures ületaksid 12 kuuga 40 000 €. Kontrolli enne tegevusvormi valikut MTA registreerimisreegleid.</p>':''}
+      <div class="w-actions">${link('arvestus-3','Õpi katet arvutama')}${link('firma','Kontrolli OÜ makse')}</div>
+      <details class="w-more"><summary>Lisakatse · mõju maja omaosalusele</summary>
+      <p>Võta võrdluseks ettevõtluskonto. Majaplaanis on koguda ${money(home.gap)} ja praegune kuusääst on ${money(home.savings)}. Et omaosa saaks kokku ${o.target} kuuga, peaksid säästma kuus veel vähemalt ${money(r.extra)}.</p>
+      ${stats(['Omaosa kogumisaeg selle tempoga',timing],['Vajaliku lisasäästu jaoks',volume])}
+      <p class="ac-small">Eeldame püsivat müüki. Kogu isiklik ülejääk läheb näites säästudesse ning laovaru rahastatakse eraldi. Tulevane tellimus ei ole veel tõendatud tulu.</p>
+      ${r.over||r.targetOver?'<p class="w-warn">Valitud või sihiks vajaliku müügimahu juures ületaksid 12 kuuga 40 000 €. Kontrolli MTA juhendist ettevõtjana ja käibemaksukohustuslasena registreerimist. Ära kasuta ettevõtluskonto tulemusi üle piiri ulatuva aastaplaanina.</p>':''}
+      ${link('maja','Muuda majaplaani')}</details>`;
   }
   const hoursAvailable={available:20};
   function showOptions(h){
@@ -235,7 +174,7 @@
   function startLab(h) {
     h.innerHTML=`${section('Milline idee tasub testimist?',`<p>Alusta ühest kliendist, kes on valmis maksma kindla tulemuse eest. Need hinnad on välja mõeldud. Asenda need päris hinnapakkumistega.</p><div id="ventures"></div>`)}
       ${section('Mida jõuad töö kõrvalt teha?',`<p>Võrdle kolme ideed sama ajapiiriga. Muuda üleval iga idee hinda, kulusid ja tellimuste arvu. Proovi siin, kas plaan mahub sinu kuusse.</p><div id="wOptions"></div>`)}
-      ${section('Esimese 30 päeva tegevuskava',`<p>Tee esimene katse väikese kuluga. Märgi tehtud sammud siin brauseris.</p>${C.path.map(([when,title,desc,dest],i)=>`<div class="w-step"><label><input type="checkbox" data-plan="${i}" ${state['step'+i]?'checked':''}><span><small>${when}</small><strong>${title}</strong></span></label><p>${desc}${dest?' '+link(dest,'Ava arvutus →','w-textlink'):''}</p></div>`).join('')}<p class="w-stepstat" role="status"></p>`)}
+      ${section('Esimese 30 päeva tegevuskava',`<p>Tee esimene katse väikese kuluga. Märgi tehtud sammud siin brauseris.</p>${C.path.map(([when,title,desc,dest],i)=>`<div class="w-step"><label><input type="checkbox" data-plan="${i}" ${state['step'+i]?'checked':''}><span><small>${when}</small><strong>${title}</strong></span></label><p>${desc}${dest?' '+link(dest,'Ava seotud teema →','w-textlink'):''}</p></div>`).join('')}<p class="w-stepstat" role="status"></p>`)}
       ${section('Ettevõtluskonto või OÜ?',`<p>Väikeste kuludega teenuse puhul eraisikule võib olla lihtne alustada ettevõtluskontoga. Maks läheb kogu laekumiselt ja kulusid eraldi maha arvata ei saa. 2026. aastal on määr 20%, millele II sambaga liitunul lisandub tema maksemäär.</p><p>Kui teenuse eest tasub tavaline Eesti äriühing, lisandub tellijale üldjuhul tulumaks 22/78. Kauba ostul sama teenusereegel ei rakendu. Kui kasutad palju materjali või müüd teenust ettevõtetele, võrdle enne lepingu sõlmimist ka OÜ kulusid ja kohustusi.</p><div id="accModel"></div><div class="w-actions">${link('firma','Vaata OÜ arvestust →','ac-button ac-primary')}</div>`)}
       <p class="ac-small">Mudelis ei hinnata nõudlust ega anta müügilubadust. OÜ tulemust ja isiklikku kontole laekuvat summat tuleb arvutada eraldi.</p>`;
     const box=single(h,'#ventures'),refreshOptions=showOptions(h);
@@ -251,7 +190,7 @@
       function calculate(){
         const sales=single(pane,'#sales');
         if(i===2&&!studio){refreshOptions();sales.innerHTML='<p class="w-warn">Stuudio töö pole kinnitatud. Plaanis on klippide müügitulu 0 €. Seni katseta vahendust või oma toodet.</p>';return;}
-        sales.innerHTML=inputs(o,[['price',v.unit,0,100000,.01],['n',v.count,0,1000],['unit','Otsene kulu ühiku kohta (€)',0,100000,.01],['overhead','Püsikulu kuus (€)'],['hours','Tunde ühe töö või toote kohta',.5,500,.5],['salesTime','Müük ja haldus kuus (h)',0,744,.5],['aim','Soovitud ülejääk enne enda töötasu (€)'],['target','Mitme kuuga tahad omaosa koguda?',1,600],['pillar','II sammas ettevõtluskonto näites',[['0','Ei kohaldu'],['2','2%'],['4','4%'],['6','6%']]]])+out;
+        sales.innerHTML=inputs(o,[['price',v.unit,0,100000,.01],['n',v.count,0,1000],['unit','Otsene kulu ühiku kohta (€)',0,100000,.01],['overhead','Püsikulu kuus (€)'],['hours','Tunde ühe töö või toote kohta',.5,500,.5],['salesTime','Müük ja haldus kuus (h)',0,744,.5],['aim','Soovitud ülejääk enne enda töötasu (€)'],['pillar','II sammas ettevõtluskonto näites',[['0','Ei kohaldu'],['2','2%'],['4','4%'],['6','6%']]]])+more('Valikuline kogumisperiood',inputs(o,[['target','Kogumiskuud maja lisakatses',1,600]]))+out;
         bind(sales,o,()=>{
           refreshOptions();
           const a=W.orders(o),batch=Math.max(1,Math.ceil(o.n/50))*50;
@@ -260,7 +199,7 @@
           ${explain('Kuidas jõuda sihini?',a.need===null?'Iga müük jätab nulli või kahjumi. Muuda hinda või ühikukulu.':`Eesmärgi jaoks vajad kuus vähemalt ${a.need} müüki ehk ${fmt(a.need*o.hours+o.salesTime,1)} töötundi.${a.priceNeeded!==null?' Praeguse mahu juures peaks ühe müügi hind olema vähemalt '+eur(a.priceNeeded)+'.':''}`)}
           ${a.time>168?'<p class="w-warn">See maht vajab üle 168 tunni kuus. Võrdle seda oma tegeliku vaba ajaga.</p>':''}
           <p class="ac-small">Siinses väikeses müüginäites müüja käibemaksu ei lisa. Ülejäägist tuleb katta veel enda töötasu ja sellega seotud maksud. See summa ei lähe automaatselt majafondi.</p>${showBridge(o,i,house)}
-          ${i===1?explain('Kui tarnija müüb ainult 50 kaupa',`Oletame, et ostad nullist alustades vähemalt ühe täispartii ja kogu ühikukulu tuleb ette maksta. ${o.n} müügi jaoks ostad ${batch} tükki kokku ${eur(batch*o.unit)} eest. Laos jääb raha kinni ${eur((batch-o.n)*o.unit)}. Esimese kuu rahavoog pärast ettevõtluskonto maksu, kogu ostu ja püsikulu on ${eur(W.bridge(o,house,o.pillar,o.target,false).left-(batch-o.n)*o.unit)}. Ülal olev kogumisaeg eeldab, et laovaru enam ei kasva ja selleks on raha eraldi olemas.`):''}`;
+          ${i===1?explain('Kui tarnija müüb ainult 50 kaupa',`Oletame, et ostad nullist alustades vähemalt ühe täispartii ja kogu ühikukulu tuleb ette maksta. ${o.n} müügi jaoks ostad ${batch} tükki kokku ${eur(batch*o.unit)} eest. Laos jääb raha kinni ${eur((batch-o.n)*o.unit)}. Esimese kuu rahavoog pärast ettevõtluskonto maksu, kogu ostu ja püsikulu on ${eur(W.bridge(o,house,o.pillar,o.target,false).left-(batch-o.n)*o.unit)}. Laos olev kaup ei tasu täna sinu arveid.`):''}`;
         });
       }
       open();
@@ -454,7 +393,7 @@
   }
   function finalExam(h) {
     let n=0,score=0,missed=[];
-    h.innerHTML=`${link('','← Avaleht','w-textlink')}<header class="w-heading"><div class="ac-kicker">Lõpueksam · 10 olukorda</div><h1>Kas teeksid sama otsuse oma rahaga?</h1><p>Esimene vastus läheb arvesse. Paranda eksimus enne järgmist küsimust. Lõpus näed, mida tasub veel läbi proovida.</p></header><div class="w-card" id="wExam"></div>`;
+    h.innerHTML=`${link('katsed','← Katsed ja juhtumid','w-textlink')}<header class="w-heading"><div class="ac-kicker">Raha ja maksude lisatest · 10 olukorda</div><h1>Kas teeksid sama otsuse oma rahaga?</h1><p>Esimene vastus läheb arvesse. Paranda eksimus enne järgmist küsimust. Lõpus näed, mida tasub veel läbi proovida.</p></header><div class="w-card" id="wExam"></div>`;
     const area=single(h,'#wExam');
     function show(){
       const entry=C.exam[n];
@@ -462,7 +401,7 @@
         record('exam',score);
         area.innerHTML=`<h2>${score} / ${C.exam.length} esimesel katsel</h2>`+
           (missed.length?'<p>Korda just neid teemasid.</p><div class="w-actions">'+[...new Set(missed)].map(id=>link(id,get(id)[1])).join('')+'</div>':'<p>Kõik vastused olid õiged. Proovi nüüd muuta maja eelarvet ja põhjenda, mida muudaksid oma esimese kliendipakkumise juures.</p>')+
-          `<div class="w-actions">${btn('resetexam','Uus katse',true)}${link('maja','Vaata majaplaani')}</div>`;
+          `<div class="w-actions">${btn('resetexam','Uus katse',true)}${link('katsed','Vaata teisi juhtumeid')}</div>`;
         click(area,'resetexam',()=>{n=score=0;missed=[];show();});return;
       }
       check(area,entry.slice(1),null,(ok,f,first)=>{
@@ -514,23 +453,6 @@
       update();
     });
   }
-  function sidebar(main,id) {
-    const nav=document.getElementById('acSidebar');
-    const oldCourse=root.localAcademy?'https://kaalebhumal.github.io/f5304787c7/#/courses':'#/courses';
-    nav.innerHTML=`<div class="w-navmain">${[['','home','Avaleht'],['maja','show','Minu majaplaan'],['algus','flash','Esimene klient'],['firma','tax','Minu OÜ'],['teemad','book','16 alusteadmist'],['proov','exam','Lõpueksam']].map(([key,svg,t])=>`<a href="${href(key)}" ${id===key?'aria-current="page"':''}>${icon(svg,18)}${t}</a>`).join('')}</div>
-      <div class="w-navmore"><small>Harjutused</small>${route.slice(3).map(([k,t],i)=>`<a href="${href(k)}" ${id===k?'aria-current="page"':''}>${t}</a>`).join('')}</div>
-      <div class="w-navfoot"><b>Õpitee <span data-wdone></span></b><div class="w-track"><div data-wbar></div></div>
-      <a href="${oldCourse}">Ingliskeelsed loengud ↗</a></div>`;
-    nav.hidden=false;
-    nav.onclick=e=>{if(e.target.closest('a'))document.body.setAttribute('data-rail','closed');};
-    document.querySelector('#wordmark').innerHTML=`<a href="${href('')}">${icon('logo',27)}Majandusakadeemia</a>`;
-    const item=get(id),t=item?item[1]:({teemad:'16 alusteadmist',proov:'Lõpueksam',reklaam:'Reklaamikatse',lisamang:'Kontserdimäng',eksam:'Aluste test'}[id]||D.lessons.find(l=>l.id===id)?.title||'Õpitee');
-    document.querySelector('#crumb').innerHTML=`<a href="${href('')}">Majandusakadeemia</a> <span> / ${t}</span>`;
-    document.title=t+' · Majandusakadeemia';
-    document.querySelector('#themeBtn').setAttribute('aria-label','Hele või tume vaade');
-    document.querySelector('#railToggle').setAttribute('aria-label','Õpitee menüü');
-    progress();
-  }
   function warmup(h,l) {
     const intro=single(h,'.ac-hero');
     if(!intro)return;
@@ -539,18 +461,18 @@
   }
   const modules={maja:houseLab,algus:startLab,firma:firmLab,pank:bankLab,raha:growthLab,votted:capitalLab,kool:schoolLab,maailm:worldLab,tulu:taxLab};
   function render(h,id) {
-    sidebar(h,id);
-    if(!id)landing(h);
-    else if(id==='proov')finalExam(h);
+    root.StudyUI.side(id);
+    if(root.StudyUI.render(h,id))return true;
+    if(id==='proov')finalExam(h);
     else if(id==='lisamang'||id==='reklaam'){
       h.innerHTML=`<div class="w-actions">${link('','← Avaleht')}${link(id==='lisamang'?'reklaam':'lisamang',id==='lisamang'?'Reklaamikatse':'Kontserdimäng')}</div><div id="extra"></div>`;
       (id==='lisamang'?gigLab:adLab)(single(h,'#extra'));
     } else if(get(id)){
       const item=get(id),i=route.indexOf(item),[k,t,intro,group,keys]=item;
-      h.innerHTML=`<div class="w-work"><div class="w-between">${link('','← Avaleht','w-textlink')}<small>${pad(i+1)} / 09</small></div>
+      h.innerHTML=`<div class="w-work"><div class="w-between">${link('katsed','← Katsed ja juhtumid','w-textlink')}<small>${pad(i+1)} / 09</small></div>
       <header class="w-heading"><div class="ac-kicker">${group}</div><h1>${t}</h1><p>${intro}</p></header><div id="wBody"></div>
       <section id="wTest" class="w-card"></section>${sources(keys)}
-      <nav class="w-between w-end">${link(i?route[i-1][0]:'','← Tagasi')}${link(i===8?'proov':route[i+1][0],i===8?'Lõpueksam →':route[i+1][1]+' →','ac-button ac-primary')}</nav></div>`;
+      <nav class="w-between w-end">${link(i>1?route[i-1][0]:'katsed','← Tagasi')}${link(i===8?'proov':route[i+1][0],i===8?'Lisatest →':route[i+1][1]+' →','ac-button ac-primary')}</nav></div>`;
       modules[id](single(h,'#wBody'));check(single(h,'#wTest'),C.checks[id],id);
     }else return false;
     h.insertAdjacentHTML('beforeend',`<footer class="w-foot"><span>Majandusakadeemia · 2026</span><span id="wPrivacy">Arvusid ei salvestata. Tehtud harjutuste märgid jäävad sellesse brauserisse.</span></footer>`);
