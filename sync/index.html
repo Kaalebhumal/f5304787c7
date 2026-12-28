@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="et">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Seadmete sidumine · Majandusakadeemia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#143b32;font:17px/1.53 system-ui,sans-serif}
+main{width:min(670px,100%);margin:auto;padding:32px 18px 70px}
+h1,h2{font:600 clamp(32px,6vw,46px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:28px 0 12px}
+h2{font-size:26px;margin:0 0 12px}a{color:#11634f;text-underline-offset:3px}
+section{margin:20px auto;background:#fffefa;padding:clamp(16px,4vw,27px);border:1px solid #d5ded4;border-radius:20px}
+label,button{display:block;font:600 16px/1.4 system-ui}label{margin-top:16px}
+input,textarea,button{font-size:16px;box-sizing:border-box;min-height:44px;width:100%;margin:7px 0;padding:12px;border-radius:9px;border:1px solid #becfc2}
+button{color:#fffefa;background:#11634f;border-color:#11634f;cursor:pointer}
+input,textarea{background:#f8faf6;color:inherit;font-family:monospace}
+button:disabled{opacity:.55;cursor:default}
+strong{font-weight:650}small{display:block;font-size:15px;color:#405d53}
+:focus-visible{outline:3px solid #d99921;outline-offset:3px}
+#status{position:sticky;bottom:15px;background:#103e34;padding:12px 18px;border-radius:12px;color:#fff;box-shadow:0 4px 20px #0001}
+#status:empty{display:none}
+</style>
+<main>
+ <a href="../#/academy">← Majandusakadeemia</a>
+ <h1>Esimese seadme sidumine</h1>
+ <p>Kui üks seade on juba ühendatud, vali seal <strong>Sünkroonis → Kopeeri sidumiskood</strong>. Uues seadmes saad selle kleepida nupu „Seo seadmed“ alt. Siis pole neid samme vaja.</p>
+ <section>
+  <h2>1. Vali oma andmebaas</h2>
+  <p>Kasuta ainult uut, akadeemiale mõeldud <a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener noreferrer">Supabase’i projekti</a>. Kontrolli enne loomist hinda. Projekti aadressi ja avaliku võtme leiad projekti ühenduse seadetest.</p>
+  <form id="prepare" autocomplete="off">
+   <label for="project">Projekti aadress</label>
+   <input id="project" type="text" inputmode="url" required placeholder="https://….supabase.co" spellcheck="false" autocapitalize="off">
+   <label for="publishable">Avalik võti ehk Publishable key</label>
+   <input id="publishable" type="text" required placeholder="sb_publishable_…" spellcheck="false" autocapitalize="off">
+   <small>Ära sisesta parooli ega salajast serverivõtit. Sidumiskood tekib selles brauseris.</small>
+   <button id="generate">Loo isiklik sidumiskood</button>
+  </form>
+ </section>
+ <div id="ready" hidden>
+  <section>
+   <h2>2. Salvesta sidumiskood</h2>
+   <p>Pane kood oma paroolihaldurisse. See annab ligipääsu õpitulemustele. Akent sulgedes kaob siin loodud kood.</p>
+   <button type="button" id="copy-code">Kopeeri sidumiskood</button>
+   <textarea rows="4" id="code" aria-label="Sidumiskood" readonly hidden></textarea>
+  </section>
+  <section>
+   <h2>3. Seadista ühendus</h2>
+   <p>Kopeeri seadistus oma uue projekti SQL Editorisse ja vali „Run“. See loob ühe õppija jaoks tulemuste tabeli ja ühenduse. Seadistuses on koodi asemel selle kontrollväärtus.</p>
+   <button type="button" id="copy-sql">Kopeeri andmebaasi seadistus</button>
+   <details><summary>Vaata enne käivitamist</summary>
+   <textarea rows="8" id="sql" aria-label="Andmebaasi seadistus" readonly></textarea></details>
+   <p>Kui seadistus õnnestus, kopeeri 2. sammus salvestatud kood ja ava <a href="../#/academy" target="_blank" rel="noopener noreferrer">akadeemia</a>. Vali mõlemas seadmes <strong>Seo seadmed</strong>, kleebi kood ja vajuta „Ühenda ja liida tulemused“.</p>
+  </section>
+ </div>
+ <div role="status" id="status"></div>
+</main>
+<script src="setup.js"></script>
+</html>

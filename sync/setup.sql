@@ -1,0 +1,124 @@
+-- Majandusakadeemia ühe õppija edenemine. Käivita Supabase'i SQL-redaktoris.
+-- Asenda allolev kohatäitja 32-märgilise sidumisvõtme UTF-8 teksti SHA-256
+-- räsiga (64 väikest kuueteistkümnendmärki). Võtit ennast siia ei kirjutata.
+-- Hoia academy_private väljaspool Data API kaudu avaldatud skeeme.
+begin;
+set local search_path = '';
+
+create schema if not exists academy_private;
+revoke all on schema academy_private from public, anon, authenticated, service_role;
+
+create table if not exists academy_private.progress (
+  singleton boolean primary key default true check (singleton),
+  pairing_sha256 bytea not null check (pg_catalog.octet_length(pairing_sha256) = 32),
+  steps text[] not null default '{}' check (pg_catalog.cardinality(steps) <= 120),
+  tests integer[] not null default '{-1,-1,-1,-1,-1,-1}' check (pg_catalog.cardinality(tests) = 6),
+  last_slug text not null default '',
+  last_ms bigint not null default 0 check (last_ms >= 0),
+  check ((last_slug = '') = (last_ms = 0))
+);
+alter table academy_private.progress enable row level security;
+revoke all on table academy_private.progress from public, anon, authenticated, service_role;
+
+-- Korduskäivitus säilitab nii võtme kui ka õpitulemused.
+do $setup$
+declare
+  fingerprint constant text := '__PAIRING_SHA256__';
+begin
+  if fingerprint collate "C" !~ '^[0-9a-f]{64}$' then
+    raise exception 'Sisesta sidumisvõtme SHA-256 räsi.' using errcode = '22023';
+  end if;
+  insert into academy_private.progress (pairing_sha256)
+    values (pg_catalog.decode(fingerprint, 'hex'))
+    on conflict (singleton) do nothing;
+  if not exists (
+    select 1 from academy_private.progress
+    where singleton and pairing_sha256 = pg_catalog.decode(fingerprint, 'hex')
+  ) then
+    raise exception 'Sidumisvõti on juba määratud. Olemasolev võti jääb kehtima.';
+  end if;
+end;
+$setup$;
+
+create or replace function public.academy_sync(
+  p_key text, p_steps text[], p_tests integer[], p_last text, p_at bigint
+) returns jsonb
+language plpgsql
+volatile security definer
+set search_path = ''
+as $sync$
+declare
+  progress_row academy_private.progress%rowtype;
+  step_pattern constant text :=
+    '^(alused|andmed|klient|mikro|arvestus|pakkumine|turud|mootmine|turundus|makro|rahandus|finants|avalik|maailm|strateegia)-[1-4]-[cq]$';
+  now_ms constant bigint := pg_catalog.floor(extract(epoch from pg_catalog.statement_timestamp()) * 1000)::bigint;
+begin
+  -- 24 juhuslikku baiti annavad 32 base64url-märki. Vale võti ei lukusta rida.
+  if p_key is null or pg_catalog.octet_length(p_key) <> 32 or p_key collate "C" !~ '^[A-Za-z0-9_-]{32}$' then
+    raise sqlstate 'PT403' using message = 'Sidumisvõti ei kehti.';
+  end if;
+  -- Kahe seadme samaaegse kirjutuse korral liidab teine oma tulemused esimese omadega.
+  select s.* into progress_row
+  from academy_private.progress as s
+  where s.singleton and s.pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(p_key, 'UTF8'))
+  for update;
+  if not found then
+    raise sqlstate 'PT403' using message = 'Sidumisvõti ei kehti.';
+  end if;
+
+  if p_steps is null or pg_catalog.cardinality(p_steps) > 120
+     or (pg_catalog.cardinality(p_steps) > 0 and
+         (pg_catalog.array_ndims(p_steps) <> 1 or pg_catalog.array_lower(p_steps, 1) <> 1))
+     or p_tests is null or pg_catalog.cardinality(p_tests) <> 6
+     or pg_catalog.array_ndims(p_tests) <> 1 or pg_catalog.array_lower(p_tests, 1) <> 1 then
+    raise exception 'Vigane tulemuste loend.' using errcode = '22023';
+  end if;
+  if exists (
+    select 1 from pg_catalog.unnest(p_steps) as u(step)
+    where step is null or pg_catalog.octet_length(step) > 14 or step collate "C" !~ step_pattern
+  ) then
+    raise exception 'Tundmatu ülesanne.' using errcode = '22023';
+  end if;
+
+  -- Varasemal õpiedul võib ajamärge puududa. Seadme kell võib olla kuni viis minutit ees.
+  if p_last is null or pg_catalog.octet_length(p_last) > 12
+     or p_at is null or p_at < 0 or p_at > now_ms + 300000
+     or (p_at = 0) <> (p_last = '')
+     or (p_last <> '' and not (p_steps && array[p_last || '-q', p_last || '-c'])) then
+    raise exception 'Vigane viimase õppetüki tunnus või aeg.' using errcode = '22023';
+  end if;
+
+  for i in 1..6 loop
+    if p_tests[i] is null or p_tests[i] < -1 or p_tests[i] > (case when i = 6 then 8 else 4 end) then
+      raise exception 'Vigane kontrolltöö või eksami tulemus.' using errcode = '22023';
+    end if;
+    progress_row.tests[i] := greatest(progress_row.tests[i], p_tests[i]);
+  end loop;
+  progress_row.steps := array(
+    select distinct step collate "C"
+    from pg_catalog.unnest(progress_row.steps || p_steps) as u(step)
+    order by 1
+  );
+  -- Sama millisekundi korral valivad kõik seadmed sama tunnuse.
+  if (p_at, p_last collate "C") > (progress_row.last_ms, progress_row.last_slug collate "C") then
+    progress_row.last_ms := p_at;
+    progress_row.last_slug := p_last;
+  end if;
+
+  update academy_private.progress as s
+  set steps = progress_row.steps, tests = progress_row.tests,
+      last_slug = progress_row.last_slug, last_ms = progress_row.last_ms
+  where s.singleton and (s.steps, s.tests, s.last_slug, s.last_ms)
+    is distinct from (progress_row.steps, progress_row.tests, progress_row.last_slug, progress_row.last_ms);
+  return pg_catalog.jsonb_build_object(
+    'steps', progress_row.steps, 'tests', progress_row.tests,
+    'last', progress_row.last_slug, 'at', progress_row.last_ms
+  );
+end;
+$sync$;
+
+revoke all on function public.academy_sync(text, text[], integer[], text, bigint)
+  from public, anon, authenticated, service_role;
+grant execute on function public.academy_sync(text, text[], integer[], text, bigint) to anon;
+notify pgrst, 'reload schema';
+commit;

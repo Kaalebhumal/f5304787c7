@@ -35,18 +35,82 @@ const fmt=(n,d=0)=>n.toLocaleString('et-EE',{maximumFractionDigits:d});
 const key='ma.study.v1';
 let state={},durable=true;
 try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&typeof raw==='object'&&!Array.isArray(raw))state=raw;}catch(_){durable=false;}
+// Only the two checks per lesson and the best exam scores cross devices.
+const model=window.StudySync?.createModel(all.map(l=>l.slug),window.STUDY_EXAMS.map(q=>q.length));
 const done=l=>!!state[l.slug+'-q']&&!!state[l.slug+'-c'];
-const next=()=>all.find(l=>!done(l));
+const next=()=>model?find(model.resume(state)):all.find(l=>!done(l));
 const count=()=>all.filter(done).length;
+const sync=model&&window.StudySync.install({
+ model,read:()=>model.snapshot(state),persistent:()=>durable,accept:p=>{
+  if(!model.absorb(state,p))return false;
+  persist();update();return true;
+ }
+});
+function stored(){
+ const other=JSON.parse(localStorage.getItem(key));
+ return other&&typeof other==='object'&&!Array.isArray(other)?other:{};
+}
+function persist(k){
+ try{
+  const other=stored();
+  if(model)model.absorb(state,model.snapshot(other));
+  // Preserve drafts edited in a different tab, including during a network request.
+  for(const name of Object.keys(other))if(name!==k&&/^(note-|memo|grade)/.test(name))state[name]=other[name];
+  localStorage.setItem(key,JSON.stringify(state));durable=true;
+ }catch(_){durable=false;}
+}
 function store(k,v){
  state[k]=v;
- try{localStorage.setItem(key,JSON.stringify(state));}catch(_){durable=false;}
- update();
+ const lessonKey=/-(c|q)$/.test(k);
+ if(lessonKey){state.lastLesson=k.slice(0,-2);state.lastTime=Date.now();}
+ persist(k);update();
+ if(lessonKey||/^test[0-5]$/.test(k))sync?.changed();
 }
+window.addEventListener?.('storage',evt=>{
+ if(evt.key!==key||!evt.newValue||!model)return;
+ try{
+  const other=stored(),p=model.snapshot(other),changed=model.absorb(state,p);
+  for(const name of Object.keys(other))if(/^(note-|memo|grade)/.test(name))state[name]=other[name];
+  if(!model.contains(p,model.snapshot(state)))persist();
+  if(changed)update();
+ }catch(_){}
+});
 function update(){
  document.querySelectorAll('[data-ucount]').forEach(x=>x.textContent=count()+' / '+all.length);
  document.querySelectorAll('[data-ubar]').forEach(x=>x.style.width=count()/all.length*100+'%');
- document.querySelectorAll('[data-ulocal]').forEach(x=>x.textContent=durable?'Harjutuste tulemused jäävad sellesse brauserisse.':'Brauser ei lubanud salvestamist. Edenemine säilib sellel lehel.');
+ document.querySelectorAll('[data-step]').forEach(x=>{
+  const l=find(x.dataset.step),ok=done(l);
+  x.classList.toggle('u-passed',ok);x.textContent=ok?'✓':num(l.n+1);
+ });
+ document.querySelectorAll('[data-term]').forEach(x=>{
+  const group=terms[+x.dataset.term][2];
+  x.textContent=all.filter(l=>group.includes(l.c.id)&&done(l)).length+' / 12';
+ });
+ document.querySelectorAll('[data-exam]').forEach(x=>{
+  const i=+x.dataset.exam,v=state['test'+i];
+  x.textContent=(Number.isInteger(v)?'Parim '+v+' / '+window.STUDY_EXAMS[i].length:'Alusta')+' →';
+ });
+ const home=document.getElementById('ma-continue');
+ if(home){
+  const n=next(),started=all.some(l=>state[l.slug+'-c']||state[l.slug+'-q']);
+  const button=home.querySelector('a');
+  button.href=href(n?n.slug:'test-6');
+  button.textContent=n?(started?'Jätka õppimist →':'Alusta esimest tundi →'):'Tee lõpueksam →';
+  const hint=document.getElementById('ma-next');
+  hint.hidden=!started||!n;
+  hint.textContent=n&&started?'Järgmine tund · '+n.title:'';
+ }
+ const current=document.querySelector('[data-current]');
+ if(current){
+  const l=find(current.dataset.current);
+  current.textContent=done(l)?'✓ Mõlemad kontrollülesanded on lahendatud.':state[l.slug+'-c']?'Arvutus on tehtud. Lahenda veel valikülesanne.':state[l.slug+'-q']?'Valikülesanne on tehtud. Lahenda veel arvutus.':'Õppetükk läheb kirja, kui lahendad arvutuse ja valikülesande õigesti.';
+  for(const [suffix,selector,msg] of [['c','#u-sum','✓ Arvutus on juba lahendatud.'],['q','#u-qresult','✓ Valikülesanne on juba lahendatud.']]){
+   const field=document.querySelector(selector);
+   if(field&&!field.textContent&&state[l.slug+'-'+suffix])field.textContent=msg;
+  }
+ }
+ if(sync)sync.paint();
+ else document.querySelectorAll('[data-ulocal]').forEach(x=>x.textContent=durable?'Harjutuste tulemused jäävad sellesse brauserisse.':'Brauser ei lubanud salvestamist. Edenemine säilib sellel lehel.');
 }
 const progress=()=>`<div class="w-track"><div data-ubar></div></div>`;
 const header=(tag,title,sub)=>`<header class="u-header"><div class="ac-kicker">${e(tag)}</div><h1>${e(title)}</h1><p>${e(sub)}</p></header>`;
@@ -78,11 +142,11 @@ function front(h){
  const n=next(),started=all.some(l=>state[l.slug+'-c']||state[l.slug+'-q']);
  h.innerHTML=`<div class="u-hero"><div><div class="ac-kicker">Majandusakadeemia &nbsp; / &nbsp; 15 ainet · 60 õppetükki</div>
  <h1>Majandus ja<br> turundus</h1><p>Kuidas kujuneb hind? Miks inimesed ostavad? Õpi turgu analüüsima, katset kavandama ja oma otsust arvudega kaitsma.</p>
- <div class="w-actions">${btn(n?n.slug:'test-6',n?(started?'Jätka õppimist →':'Alusta esimest tundi →'):'Tee lõpueksam →',true)}${a('oppekava','Kõik õppeained')}</div>
- ${started&&n?`<p class="ac-small">Järgmine tund · ${e(n.title)}</p>`:''}</div>
+ <div id="ma-continue" class="w-actions">${btn(n?n.slug:'test-6',n?(started?'Jätka õppimist →':'Alusta esimest tundi →'):'Tee lõpueksam →',true)}${a('oppekava','Kõik õppeained')}</div>
+ <p class="ac-small" id="ma-next" hidden></p></div>
  <section class="u-cafe">${art()}<div class="u-counter"><div class="ac-kicker">Hinnakatse · vali lõuna hind</div><div class="u-prices">${[6,8,10].map(v=>`<button data-price="${v}" aria-pressed="false">${v} €</button>`).join('')}</div><div id="u-cafe-result" aria-live="polite"></div></div></section></div>
  <div class="u-rule"><div><div class="ac-kicker">Õpitee</div><h2>Viis õppemoodulit</h2></div>${a('turundusrada','Turunduse õpitee →')}</div>
- ${terms.map((t,i)=>`<a class="u-term" href="${href('moodul-'+(i+1))}"><span class="u-no">${num(i+1)}</span><div><h3>${t[0]}</h3><span>${t[1]}</span></div><b>${all.filter(l=>t[2].includes(l.c.id)&&done(l)).length} / 12 ${window.AcademyArt.icon('arrow')}</b></a>`).join('')}
+ ${terms.map((t,i)=>`<a class="u-term" href="${href('moodul-'+(i+1))}"><span class="u-no">${num(i+1)}</span><div><h3>${t[0]}</h3><span>${t[1]}</span></div><b><span data-term="${i}"></span> ${window.AcademyArt.icon('arrow')}</b></a>`).join('')}
  <div class="u-extra">${a('projekt','Uurimisprojekt · otsus päris andmete põhjal →')}${a('allikad','Õppekava alus ja õpikud →')}</div>`;
  const draw=p=>{
   const q=210-15*p;
@@ -94,7 +158,7 @@ function front(h){
 
 
 function row(l){
- return `<a class="u-row" href="${href(l.slug)}"><span class="${done(l)?'u-passed':''}">${done(l)?'✓':num(l.n+1)}</span><strong>${e(l.title)}</strong>${window.AcademyArt.icon('arrow',17)}</a>`;
+ return `<a class="u-row" href="${href(l.slug)}"><span data-step="${l.slug}" class="${done(l)?'u-passed':''}">${done(l)?'✓':num(l.n+1)}</span><strong>${e(l.title)}</strong>${window.AcademyArt.icon('arrow',17)}</a>`;
 }
 function card(c){
  const i=ids.indexOf(c.id);
@@ -144,8 +208,8 @@ function lesson(h,l){
  <details class="w-src"><summary>Õpikud ja lisalugemine</summary>${reads(l.c.reading)}</details>
  ${related.length?`<section class="u-near"><div class="ac-kicker">Seotud õppetükid</div>${related.map(row).join('')}</section>`:''}
  ${nextMarketing?`<p>${a(nextMarketing.slug,'Järgmine turundustund · '+nextMarketing.title+' →')}</p>`:''}
- <p class="ac-small" id="u-status" role="status"></p><nav class="w-between w-end">${a(before?before.slug:'oppekava','← Tagasi')}${btn(last?'test-'+(term+1):after.slug,last?'Mooduli kontrolltöö →':'Järgmine tund →',true)}</nav></article>`;
- const el=s=>h.querySelector(s),status=()=>{el('#u-status').textContent=done(l)?'✓ Mõlemad kontrollülesanded on lahendatud.':'Õppetükk läheb kirja, kui lahendad arvutuse ja valikülesande õigesti.';};
+ <p class="ac-small" id="u-status" data-current="${l.slug}" role="status"></p><nav class="w-between w-end">${a(before?before.slug:'oppekava','← Tagasi')}${btn(last?'test-'+(term+1):after.slug,last?'Mooduli kontrolltöö →':'Järgmine tund →',true)}</nav></article>`;
+ const el=s=>h.querySelector(s);
  el('#u-note').value=typeof state[note]==='string'?state[note]:'';
  el('#u-note').oninput=evt=>{store(note,evt.target.value);el('#u-save').textContent=durable?'Salvestatud selles brauseris.':'Märget ei saanud salvestada.';};
  const fb=(s,yes,txt)=>{el(s).innerHTML=`<p class="u-feedback${yes?'':' u-try'}">${e(txt)}</p>`;};
@@ -154,21 +218,20 @@ function lesson(h,l){
   if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw))return fb('#u-sum',false,'Sisesta ainult arv. Kümnendkohad võid eraldada komaga.');
   const ok=Math.abs(Number(raw)-l.calc[1])<1e-6;
   if(ok)store(l.slug+'-c',true);
-  fb('#u-sum',ok,ok?'Õige! '+l.calc[3]:'Proovi veel. Kontrolli ühikut ja vaata, kas kasutasid kõiki vajalikke andmeid. Vajadusel ava lahenduskäik.');status();
+  fb('#u-sum',ok,ok?'Õige! '+l.calc[3]:'Proovi veel. Kontrolli ühikut ja vaata, kas kasutasid kõiki vajalikke andmeid. Vajadusel ava lahenduskäik.');
  };
  h.querySelectorAll('[data-q]').forEach((b,i)=>b.onclick=()=>{
   const ok=i===l.quiz[2];
   if(ok)store(l.slug+'-q',true);
   h.querySelectorAll('[data-q]').forEach(x=>{x.classList.toggle('right',ok&&x===b);x.classList.toggle('wrong',!ok&&x===b);});
-  fb('#u-qresult',ok,(ok?'Õige! ':'Proovi veel. ')+l.quiz[3]);status();
+  fb('#u-qresult',ok,(ok?'Õige! ':'Proovi veel. ')+l.quiz[3]);
  });
  if(state[l.slug+'-c'])fb('#u-sum',true,'✓ Varem õigesti lahendatud. Võid uuesti proovida.');
  if(state[l.slug+'-q'])fb('#u-qresult',true,'✓ Varem õigesti vastatud.');
- status();
 }
 function exams(h){
  h.innerHTML=header('Teadmiste kontroll','Kontrolltööd ja lõpueksam','Vasta iseseisvalt. Pärast viimast vastust näed selgitusi ja viiteid nendele peatükkidele, mida tasub korrata.')+
- window.STUDY_EXAMS.map((group,i)=>`<a class="u-term" href="${href('test-'+(i+1))}"><span class="u-no">${i===5?'✓':unit(i)}</span><div><h3>${i===5?'Majanduse ja turunduse lõpueksam':terms[i][0]}</h3><span>${group.length} uut juhtumit</span></div><b>${Number.isInteger(state['test'+i])?'Parim '+state['test'+i]+' / '+group.length:'Alusta'} →</b></a>`).join('')+
+ window.STUDY_EXAMS.map((group,i)=>`<a class="u-term" href="${href('test-'+(i+1))}"><span class="u-no">${i===5?'✓':unit(i)}</span><div><h3>${i===5?'Majanduse ja turunduse lõpueksam':terms[i][0]}</h3><span>${group.length} uut juhtumit</span></div><b data-exam="${i}">${Number.isInteger(state['test'+i])?'Parim '+state['test'+i]+' / '+group.length:'Alusta'} →</b></a>`).join('')+
  `<div class="u-extra">${a('projekt','Iseseisev uurimisprojekt →')}${a('proov','Raha ja maksude lisatest →')}</div>`;
 }
 function test(h,i){
@@ -291,7 +354,7 @@ function side(id){
  document.title=title+' · Majandusakadeemia';
  document.querySelector('#themeBtn').setAttribute('aria-label','Hele või tume vaade');
  document.querySelector('#railToggle').setAttribute('aria-label','Õpitee menüü');
- update();
+ sync?.mount();update();
 }
 function render(h,id){
  const l=find(id);

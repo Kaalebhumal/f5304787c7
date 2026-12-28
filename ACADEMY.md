@@ -6,9 +6,17 @@ The default route `#/academy` introduces economics and marketing with an interac
 
 - `#/academy/oppekava` contains 15 subjects in five modules. `#/academy/turundusrada` groups the four marketing subjects. The same lessons are part of the full curriculum.
 - The four subject files `study-micro.js`, `study-methods.js`, `study-macro.js` and `study-marketing.js` register the readings and 60 Estonian lessons into the array in `study-init.js`. Each lesson includes a solved example, numerical task, conceptual check and open-ended transfer exercise with a sample answer. `study.js` defines sequence, cross-links, feedback and search. `study-market.js` draws a supply and demand experiment. `study.css` is scoped to the academy.
-- `study-exams.js` contains 28 different questions for five module assessments and a cumulative exam. The local key `ma.study.v1` stores completion, personal lesson notes, best assessment scores and project drafts in this browser only. The project includes an editable teaching dataset, a separate Statistics Estonia investigation and a downloadable text report.
+- `study-exams.js` contains 28 different questions for five module assessments and a cumulative exam. The local key `ma.study.v1` stores completion, personal lesson notes, best assessment scores and project drafts in this browser. Device linking is optional. The project includes an editable teaching dataset, a separate Statistics Estonia investigation and a downloadable text report.
 - No university credential is offered. The reading guide at `#/academy/allikad` identifies university curriculum references and external textbooks. The empirical assignment points to public data, which the learner retrieves independently.
 - Run `node --test tests/*.test.cjs` to validate the models, curriculum, references between assessments and lessons, and offline asset list. The publishing source must retain the new files, CSS, script order, academy route and service worker cache manifest.
+
+## Cross-device study progress
+
+Open the academy over HTTPS and use **Seo seadmed**. The first device needs a dedicated Supabase project and a private pairing code. Use `sync/index.html` to generate the code locally, keep it in a password manager and apply the generated setup once in that new project's SQL editor. Never publish the code or insert it in a URL. Enter the same code in the academy on each trusted device. This is separate from the public site's entry screen. Anyone with the pairing code can read or advance this one profile. As with all web storage, scripts sharing the same origin can access credentials stored in this browser. Disconnecting a device removes its saved code only. It does not revoke a copied code.
+
+The endpoint accepts only the 120 completion flags, the best scores for the six assessments and a timestamped identifier of the last answered lesson. Merge is additive. The home link continues from that lesson or advances and wraps to the next unfinished one. The app checks at startup, on return, when going online, on new answers, and every 30 seconds in the visible academy. Reopen an offline device online to let it send pending results. Notes, figures, project drafts and legacy courses stay local. The offline preview supports explicit OP1 progress transfer only.
+
+Use a dedicated project and leave `academy_private` unexposed. The browser only accepts a publishable API key. The RPC verifies the separate pairing secret, uses a single locked row, and grants no direct table access. A rerun with a different secret fails rather than overwriting progress. Never add personalized SQL, actual device codes or credentials to this repository.
 
 ## Maintained files
 
