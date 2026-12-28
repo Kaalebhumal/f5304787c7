@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Marketing Semester</title>
+<title>Majandusakadeemia · tee oma majani</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="description" content="Two sixteen-week university courses, marketing and economics: video lectures, the written text, and tests that mark what you write.">
+<meta name="description" content="Kuidas kasvatada sissetulekut ja ehitada oma maja? Õpi tundma Eesti makse, OÜ rahavoogu ja pankade otsuseid.">
 <meta name="theme-color" content="#f1f2f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11171b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Semester">
+<meta name="apple-mobile-web-app-title" content="Akadeemia">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:title" content="The Marketing Semester">
-<meta property="og:description" content="Sixteen weeks, eighty lectures, one hour a day.">
+<meta property="og:title" content="Majandusakadeemia">
+<meta property="og:description" content="Majandus, turundus ja Eesti maksud: lihtsad selgitused, näited, kalkulaatorid ja testid.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23184f95'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -30,6 +30,8 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="academy.css">
+<link rel="stylesheet" href="wealth.css">
 </head>
 <body>
 <div id="app">
@@ -45,6 +47,7 @@ img { max-width: 100%; }
         <div class="meta" id="railMeta"><span>0 / 80 lectures</span><span>0%</span></div>
       </div>
     </div>
+    <a class="ac-entry" href="#/academy" style="display:block;padding:14px 18px;font-weight:650">Majandusakadeemia →</a>
     <div class="rail-nav" id="railNav" role="tablist">
       <button data-route="#/today" role="tab" aria-selected="true">Today</button>
       <button data-route="#/plan" role="tab" aria-selected="false">Plan</button>
@@ -75,6 +78,14 @@ img { max-width: 100%; }
 <script src="vocab.js"></script>
 <script src="videos.js"></script>
 <script src="courses/registry.js"></script>
+<script src="academy-data.js"></script>
+<script src="academy-models.js"></script>
+<script src="practice-data.js"></script>
+<script src="practice-art.js"></script>
+<script src="wealth-models.js"></script>
+<script src="wealth-content.js"></script>
+<script src="wealth.js"></script>
+<script src="academy.js"></script>
 <script src="app.js"></script>
 <script>
 if ('serviceWorker' in navigator) {

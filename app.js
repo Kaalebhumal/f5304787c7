@@ -985,7 +985,7 @@
   function withCourse(h) {
     if (!h || h.indexOf('#/') !== 0) return h;
     var rest = h.slice(2), first = rest.split('/')[0];
-    if (first === 'courses' || Courses.meta(first)) return h;
+    if (first === 'academy' || first === 'courses' || Courses.meta(first)) return h;
     return '#/' + (H.ACTIVE() || 'marketing') + '/' + rest;
   }
 
@@ -3670,6 +3670,15 @@
 
       var h = location.hash || '';
 
+      document.body.removeAttribute('data-academy');
+      var academySidebar = document.getElementById('acSidebar');
+      if (academySidebar) academySidebar.hidden = true;
+      document.documentElement.lang = 'en';
+      if (/^#\/academy(?:\/|$)/.test(h) && window.Academy) {
+        Academy.render(main, h.replace(/^#\/academy\/?/, ''));
+        return;
+      }
+
       if (h.indexOf('#/courses') === 0) {
         document.body.setAttribute('data-nocourse', '1');
         V.viewCourses(main);
@@ -3737,7 +3746,7 @@
     document.addEventListener('keydown', function (e) {
       var tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.key === ' ' && Speaker.units.length) { e.preventDefault(); Speaker.toggle(); }
+      if (!document.body.hasAttribute('data-academy') && e.key === ' ' && Speaker.units.length) { e.preventDefault(); Speaker.toggle(); }
     });
 
     var cs = $('#courseSwitch');
@@ -3753,7 +3762,7 @@
       var last = Store.state.prefs.lastCourse;
       var only = (window.COURSES || []).length === 1 ? window.COURSES[0].id : null;
       var start = (last && T.Courses.meta(last)) ? last : only;
-      location.replace('#' + (start ? '/' + start + '/today' : '/courses'));
+      location.replace('#/academy');
     }
     Router.render();
     Store.connect();
