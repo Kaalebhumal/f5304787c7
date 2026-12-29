@@ -21,7 +21,7 @@ window.STUDY.push(...[
       example: "Messil laekuks 360 eurot ning kaup ja sõit maksaksid 140 eurot. Samal ajal saaks täita 190 eurot puhastulu andva tellimuse või teenida töötoaga 150 eurot. Mess annab parima alternatiiviga võrreldes 360 − 140 − 190 = 30 eurot lisaväärtust.",
       trap: "Kui tellimust ja töötuba ei saa samal ajal teha, hindab nende tulude liitmine loobutud võimalust üle.",
       calc: ["Reklaamivõte tooks 470 eurot tulu ja nõuaks 120 eurot lisakulu. Selle asemel saaks teenida kas 260 või 210 eurot puhastulu. Kui suur on võtte majanduslik tulemus?", 90, "€", "Võttest jääb pärast otseseid kulusid 350 eurot. Parim muu töö annaks 260 eurot. Vahe on 350 − 260 = 90 eurot."],
-      quiz: ["Milline asjaolu vähendaks täna messile mineku eelist?", ["Eile makstud tagastamatu kujundustasu suurenes.", "Sama päeva asendustöö eest pakutakse rohkem.", "Messile sõiduks vajalik kütus odavnes."], 1, "Tulutoovam asendustöö tõstab messi alternatiivkulu. Odavam sõit parandab messi tulemust."],
+      quiz: ["Milline asjaolu vähendaks täna messile mineku eelist?", ["Leidsid kviitungi ja selgus, et eilne tagastamatu kujundustasu oli arvatust suurem.", "Sama päeva asendustöö eest pakutakse rohkem.", "Messile sõiduks vajalik kütus odavnes."], 1, "Tulutoovam asendustöö tõstab messi alternatiivkulu. Odavam sõit parandab messi tulemust."],
       apply: "Müüja väidab, et tema enda tehtud sotsiaalmeediapostitused on tasuta. Kuidas hindaksid selle väite paikapidavust?",
       model: "Selgitaksin välja, mitu tundi postitused võtavad ja mida müüja sel ajal muidu teeks. Kui tellimused jäävad täitmata, hindaksin saamata jäävat puhastulu. Vaba aja puhul küsiksin, kui kõrgelt ta seda väärtustab."
     },
@@ -50,19 +50,19 @@ window.STUDY.push(...[
         ["Leia sobiv vahetussuhe", "Tõlkelehe pakkuja soovib saada rohkem klippe, kui ta lehe tõlkimisega kaotab. Ostja soovib anda vähem klippe, kui tal endal tõlkimisele kuluks. Kahe alternatiivkulu vahele jääv hind annab vahetusest kasu mõlemale, kui tehing ise on tasuta."]
       ],
       formula: "Ühe lehe hind klippides = klippe tunnis / lehti tunnis",
-      example: "Liis tõlgib tunnis 6 lehte või lõikab 12 klippi. Karl jõuab tõlkida 2 lehte või lõigata 6 klippi. Üks leht maksab Liisile 2 ja Karlile 3 klippi. Kui Liis annab Karlile 2 lehte 5 klipi eest, võidab kumbki oma tööga võrreldes ühe klipi.",
+      example: "Liis tõlgib tunnis 6 lehte või lõikab 12 klippi. Karl jõuab tõlkida 2 lehte või lõigata 6 klippi. Üks leht maksab Liisile 2 ja Karlile 3 klippi. Kui Liis annab Karlile 2 lehte 5 klipi eest, kulub tal lehtedele 4 klipi jagu aega ja ta saab vastu 5 klippi. Karlil kuluks endal tõlkimisele 6 klipi jagu aega. Mõlemad võidavad ühe klipi.",
       trap: "Vahetussuhte ühik loeb. Kolm klippi lehe eest tähendab kolmandikku lehest ühe klipi eest.",
       calc: ["Üks stuudio teeb päevas kas 8 reklaamteksti või 36 fotot. Mitu fotot maksab talle üks reklaamtekst, kui tootlikkus on püsiv?", 4.5, "fotot", "Kaheksa teksti valmimiseks tuleb loobuda 36 fotost. Ühe teksti kohta teeb see 36 / 8 = 4,5 fotot."],
       quiz: ["Mõlema stuudio jaoks maksab tekst täpselt neli fotot. Mida ennustab püsiva tootlikkuse mudel?", ["Ainuüksi tööjaotusest ei teki vahetuskasu.", "Kiirem stuudio peaks tegema mõlemat tööd.", "Mõlemad võidavad hinnaga viis fotot teksti eest."], 0, "Sama alternatiivkulu korral puudub hind, mis oleks korraga mõlema jaoks omatootmisest parem."],
       apply: "Liisi ja Karli näites kulub Karlil failide kooskõlastamiseks sama palju aega kui kahe klipi tegemiseks. Kas senine tehing jääb mõlemale kasulikuks?",
-      model: "Karl annaks viie klipi kõrval ära veel kahe klipi jagu aega. Kahe lehe ise tõlkimine maksaks talle kuus klippi, koostöö seitse. Selle tehingu puhul sööb kooskõlastus kogu tema võidu ära."
+      model: "Karl annaks viie klipi kõrval ära veel kahe klipi jagu aega. Kahe lehe ise tõlkimine maksaks talle kuus klippi, koostöö seitse. Karl kaotaks ühe klipi. Isegi nelja klipi suuruse tasu korral oleks mõlema võit null."
     },
     {
       title: "Järgmise ühiku väärtus",
       question: "Reklaamikampaania on siiani kasumit toonud. Kas tasub osta veel üks reklaamipind?",
       parts: [
         ["Sõnasta muutus", "Piiranalüüsis võrdled kahte kõrvutist valikut. Piirkasu on lisakasu, mille saad mahtu ühe ühiku võrra kasvatades. Piirkulu hõlmab kõiki selle sammuga kaasnevaid lisakulusid, sealhulgas töötajate aja alternatiivkulu."],
-        ["Hinda tegelikku lisamüüki", "Reklaami järel sooritatud ostudest oleks osa toimunud ka reklaamita. Hinda lisatellimuste arvu, võrreldes sarnaseid juhuslikult moodustatud rühmi, kellest üks näeb reklaami ja teine ei näe. Lahuta lisamüügist kõigepealt kauba ja tarne muutuvkulud."],
+        ["Hinda tegelikku lisamüüki", "Reklaami järel sooritatud ostudest oleks osa toimunud ka reklaamita. Mõlemas juhuslikult moodustatud rühmas näita seniseid reklaame. Lisa uus pind ainult ühele rühmale. Võrdle tellimusi inimese kohta, seejärel korruta vahe nende inimeste arvuga, kellele lisapind on mõeldud. Lahuta lisamüügist kõigepealt kauba ja tarne muutuvkulud."],
         ["Leia peatumiskoht", "Kui iga lisapind jõuab järjest rohkem juba tuttavate ostjateni, võib piirkasu väheneda. Kahaneva piirkasu ja püsiva või kasvava piirkulu puhul lisa ühikuid, kuni järgmine tooks kahju. Võrdse kasu ja kulu korral on kaks kõrvutist valikut sama tulusad."]
       ],
       formula: "Kasumi muutus = lisatellimused × kate tellimuse kohta − reklaami lisakulu",
@@ -99,7 +99,7 @@ window.STUDY.push(...[
       example: "Lillede päevane nõudlus on Qd = 120 − 4P ja pakkumine Qs = 20 + P. Võrdsustades saad 100 = 5P, seega P = 20 eurot ja Q = 40 kimpu. Kui hind oleks 18 eurot, soovitaks osta 48 kimpu ja pakutaks 38. Puudu jääks 10 kimpu.",
       trap: "Ühe kaubamärgi edu võib tulla konkurentide arvelt. Kogu turu nõudluse kasvu hindamiseks on vaja andmeid ka teiste müüjate kohta.",
       calc: ["Nädalane nõudlus on Qd = 150 − 3P ja pakkumine Qs = 30 + 2P. Mitu eurot on tasakaaluhind?", 24, "€", "Võrrandist 150 − 3P = 30 + 2P saad 120 = 5P ja P = 24. Mõlemad pooled kavandavad siis 78 ühikut."],
-      quiz: ["Mis juhtub, kui sisendi hind tõuseb ning nõudlus jääb samaks? Eelda tavapärase kaldega kõveraid.", ["Hind langeb ja kogus kasvab.", "Hind ja kogus kasvavad.", "Hind tõuseb ja kogus kahaneb."], 2, "Sama hinna juures tasub pakkuda vähem. Uus tasakaal jääb nõudluskõveral kõrgema hinna ja väiksema koguse juurde."],
+      quiz: ["Mis juhtub, kui tootmise piirkulu suureneb igal tootmismahul ja nõudlus püsib? Eelda langevat nõudlus- ja tõusvat pakkumiskõverat.", ["Hind langeb ja kogus kasvab.", "Hind ja kogus kasvavad.", "Hind tõuseb ja kogus kahaneb."], 2, "Sama hinna juures tasub pakkuda vähem. Uus tasakaal jääb nõudluskõveral kõrgema hinna ja väiksema koguse juurde."],
       apply: "Laat müüs tänavu rohkem lilli kõrgema keskmise hinnaga. Kas see tõestab, et reklaam töötas?",
       model: "Tulemus sobib nõudluse kasvuga, kuid samamoodi võis mõjuda lähedal toimunud lõpuaktus. Võrdleksin sarnaseid reklaamiga ja reklaamita turge ning kontrolliksin, kas müüdi samasuguseid kimpe."
     },
@@ -109,7 +109,7 @@ window.STUDY.push(...[
       parts: [
         ["Võrdle suhtelisi muutusi", "Nõudluse hinnaelastsus mõõdab, kui tugevasti muutub ostukogus hinna muutudes, kui muu jääb samaks. Mõõtühikud taanduvad, sest võrdled protsentuaalseid muutusi. Kasutame siin elastsuse absoluutväärtust, nii et vastus on positiivne või null."],
         ["Kasuta keskpunkti", "Kahe hinna võrdlemisel jaga hinnavahe vana ja uue hinna aritmeetilise keskmisega. Arvuta samamoodi koguse suhteline muutus ning jaga see hinna suhtelise muutusega. Nii saad sama suuruse sõltumata sellest, kumba olukorda nimetad alguseks."],
-        ["Seo tundlikkus käibega", "Käive on hinna ja koguse korrutis. Kui nõudlus on vaadeldavas vahemikus elastne ehk elastsus ületab üht, kasvatab hinnaalandus käivet. Alla ühe jääva elastsuse korral käive kahaneb ja täpselt ühe korral püsib sama."]
+        ["Seo tundlikkus käibega", "Käive on hinna ja koguse korrutis. Langeva nõudluskõvera korral kasvatab hinnaalandus käivet siis, kui keskpunkti meetodil leitud elastsus ületab üht. Sel juhul nimetatakse nõudlust elastseks. Alla ühe jääva elastsuse korral käive kahaneb ja täpselt ühe korral püsib sama."]
       ],
       formula: "|E| = |(ΔQ / keskmine Q) / (ΔP / keskmine P)|",
       example: "Piletihind langeb 22 eurolt 18-le ning ostude arv kasvab 80-lt 120-le. Koguse muutus on 40 / 100 = 40% ja hinna muutus −4 / 20 = −20%. Elastsuse absoluutväärtus on 2. Käive kasvab 1760 eurolt 2160-le.",
@@ -125,7 +125,7 @@ window.STUDY.push(...[
       parts: [
         ["Millised ostukorvid on jõukohased?", "Olgu x ja y kahe kauba kogused, nende ühikuhinnad pₓ ja pᵧ ning eelarve M. Kahe koguse maksumus kokku saab olla kõige rohkem M. Eelarvesirgel on kogu raha kasutatud ja üks täiendav x nõuab pₓ / pᵧ ühikust y loobumist."],
         ["Kasulikkus annab eelistusjärjestuse", "Kasulikkusfunktsioon U omistab eelistatumale ostukorvile suurema arvu. Piirkasulikkus MU näitab, kui kiiresti kasulikkus ühe kauba kogust veidi suurendades kasvab. Jagades selle hinnaga, saad võrrelda järgmisest eurost saadavat kasu eri kaupade puhul."],
-        ["Leia parim jaotus", "Kui ühe kauba piirkasulikkus euro kohta on suurem, tasub veidi raha selle kasuks ümber paigutada. Jagatavate kaupade ja sujuvate kumerate eelistuste korral on siselahendis need suhted võrdsed. Näiteks U = xy puhul on MUₓ = y ja MUᵧ = x, seega pₓx = pᵧy ehk kummalegi kulub pool rahast."]
+        ["Leia parim jaotus", "Kui ostad mõlemat kaupa ja üks annab viimase euro eest rohkem kasu, tasub veidi raha selle kasuks ümber paigutada. Jagatavate kaupade ja sujuvate kumerate eelistuste korral on siselahendis need suhted võrdsed. Kui U = xy, siis x suurendamine sammu Δx võrra lisab kasulikkust y × Δx. Seega MUₓ = y ja samal viisil MUᵧ = x. Seosest y / pₓ = x / pᵧ saad pₓx = pᵧy. Kummalegi kulub pool rahast."]
       ],
       formula: "pₓx + pᵧy = M  ja  MUₓ / pₓ = MUᵧ / pᵧ",
       example: "Puuviljakilo maksab 3 ja pähklikilo 12 eurot. Kui eelarve on 24 eurot ja U = xy, läheb mõlemale 12 eurot. Ostukorvi kuulub 4 kg puuvilju ja 1 kg pähkleid. Kontrolliks on 1 / 3 ja 4 / 12 võrdsed.",
@@ -137,14 +137,14 @@ window.STUDY.push(...[
     },
     {
       title: "Tehingukasu ja maksukoormus",
-      question: "Kui müüja kannab iga pileti pealt maksu riigile, siis kelle sissetulek tegelikult väheneb?",
+      question: "Kui müüja kannab iga pileti pealt maksu riigile, siis kui suure osa maksust kannab pileti ostja?",
       parts: [
-        ["Mõõda tehingu kasu", "Tarbija hinnavõit on tema suurima maksevalmiduse ja ostuhinna vahe. Tootja hinnavõit on saadud hinna ja ühiku pakkumiseks vajaliku vähima tasu vahe. Mõlemad võidud kokku näitavad, kui palju väärtust tehing osapooltele loob."],
+        ["Mõõda tehingu kasu", "Tarbija hinnavõit ehk tarbija ülejääk ühe ühiku ostul on tema suurima maksevalmiduse ja ostuhinna vahe. Tootja hinnavõit ehk tootja ülejääk on saadud hinna ja ühiku pakkumiseks vajaliku vähima tasu vahe. Kogukasumi leidmisel tuleb tootja ülejäägist maha arvata ka püsikulud. Mõlemad võidud kokku näitavad, kui palju väärtust tehing osapooltele loob."],
         ["Jälgi kahte hinda", "Ühikumaks t tekitab vahe ostja makstava hinna Pₒ ja müüjale jääva hinna Pₘ vahele. Võrdle mõlemat maksueelse hinnaga. Suurema osa koormusest kannab üldjuhul vähem elastne turupool, sest tal on keerulisem kogust muutes maksust pääseda."],
-        ["Mis saab kogukasust?", "Ühiskonna arvestuses liida hinnavõitudele maksutulu. Kui välismõjudeta konkurentsiturul kaovad kasulikud tehingud, tekib heaolu puhaskadu. Sirgjooneliste nõudlus- ja pakkumiskõverate korral on kaotatud kasu kolmnurga pindala, mille kõrgus on maks ja alus koguse vähenemine."]
+        ["Mis saab kogukasust?", "Ühiskonna arvestuses liida hinnavõitudele maksutulu. Eeldame algul maksudeta konkurentsiturgu, kus välismõjud ja maksu kogumise kulud puuduvad. Ära jäävate tehingute kaotatud kasu nimetatakse heaolu puhaskaoks. Sirgjooneliste nõudlus- ja pakkumiskõverate korral on kaotatud kasu kolmnurga pindala, mille kõrgus on maks ja alus koguse vähenemine."]
       ],
       formula: "Pₒ − Pₘ = t  ja  puhaskadu = t × (Q₀ − Q₁) / 2",
-      example: "Pileti hind oli 15 eurot. Pärast 4-eurost maksu maksab ostja 18 ja müüjale jääb 14 eurot. Ostja kanda jäi 3 eurot ja müüja kanda 1 euro. Müük langes 100-lt 80-le. Sirgete kõverate korral on puhaskadu 4 × 20 / 2 = 40 eurot ja maksutulu 320 eurot.",
+      example: "Pileti hind oli 15 eurot. Pärast 4-eurost maksu maksab ostja 18 ja müüjale jääb 14 eurot. Ostja kanda jäi 3 eurot ja müüja kanda 1 euro. Müük langes 100-lt 80-le. Lineaarse nõudluse ja pakkumise korral on puhaskadu 4 × 20 / 2 = 40 eurot ja maksutulu 320 eurot.",
       trap: "Maksutulu ja puhaskao liitmine hindaks ühiskonna kaotust üle. Maksutulu saab avalike ülesannete täitmiseks kasutada.",
       calc: ["Ühikumaks on 6 eurot ja müük langeb 90 ühikult 72-le. Leia heaolu puhaskadu sirgjooneliste kõverate ja välismõjudeta konkurentsituru korral.", 54, "€", "Ära jääb 18 tehingut. Nende keskmine kaotatud kasu on pool maksust ehk 3 eurot. Puhaskadu on 18 × 3 = 54 eurot."],
       quiz: ["Pakkumine reageerib hinnale tugevalt, nõudlus väga vähe. Kes kannab tavaliselt suurema osa väikesest ühikumaksust?", ["Müüjad, sest nemad koguvad maksu.", "Ostjad, sest neil on raske ostukogust vähendada.", "Koormus jaguneb alati pooleks."], 1, "Tugevalt reageerivad müüjad vähendaksid pakkumist juba väikese netohinna languse korral. Tasakaalus muutub seetõttu rohkem ostuhind."],
@@ -170,7 +170,7 @@ window.STUDY.push(...[
       parts: [
         ["Jaga kulud otsuse järgi", "Lühikese aja jooksul tuleb mõni kulu kanda ka siis, kui toodang on null. Selline püsikulu F võib olla näiteks juba sõlmitud rendilepingu päevatasu. Muutuvkulu VC sõltub toodangust Q ja hõlmab muu hulgas jahu ning ahju kütmist."],
         ["Leia parim kogus", "Täieliku konkurentsi mudelis võtab väike müüja turuhinda P etteantuna. Järgmine müüdud ühik lisab tulule täpselt P. Kui piirkulu MC ehk järgmise ühiku lisakulu kasvab, tasub jätkata seni, kuni järgmine ühik maksaks saadavast hinnast rohkem."],
-        ["Võrdle tootmist ja pausi", "Parima positiivse koguse juures võrdle kogutulu muutuvkuluga. Kui tulu katab selle ja osa vältimatust püsikulust, teeb tootmine kahjumi väiksemaks. Pikemas vaates saab ka ruumidest loobuda ja siis tuleb hinnata kõiki kulusid koos omaniku aja alternatiivkuluga."]
+        ["Võrdle tootmist ja pausi", "Parima positiivse koguse juures võrdle kogutulu muutuvkuluga. Kui avamisel muid kulusid ei teki, võrdle hinda keskmise muutuvkuluga VC / Q. Kõrgem hind jätab raha ka vältimatu püsikulu katteks. Võrdsuse korral annavad tootmine ja paus sama tulemuse. Pikemas vaates saab ka ruumidest loobuda ja siis tuleb hinnata kõiki kulusid koos omaniku aja alternatiivkuluga."]
       ],
       formula: "Kasum = P × Q − VC − F  ja  pausil kasum = −F",
       example: "Päeva parim kogus on 100 saia hinnaga 2 eurot. Muutuvkulu on 150 ja vältimatu rent 80 eurot. Tootes on tulemus 200 − 150 − 80 = −30 eurot. Suletud uste korral oleks tulemus −80 eurot. Avamine vähendab kahjumit 50 euro võrra.",
@@ -185,7 +185,7 @@ window.STUDY.push(...[
       question: "Miks võib saali ainus piletimüüja jätta osa kohtadest teadlikult tühjaks?",
       parts: [
         ["Ostjad seavad hinnale piiri", "Monopol on asjakohasel turul ainus müüja ja uute pakkujate sisenemist piirab mõni takistus. Kui kõigile kehtib sama hind, saab ettevõte tavaliselt müüa rohkem üksnes madalama hinnaga. Pöördnõudlus P(Q) näitab, mis hinnaga ostjad koguse Q ära ostaksid."],
-        ["Üks lisamüük muudab kogu käivet", "Piirtulu MR mõõdab kogutulu muutust toodangu väikese kasvu korral. Madalam hind kehtib ka varasematele ühikutele, seetõttu jääb piirtulu hinnast väiksemaks. Kui P = a − bQ, siis käive on aQ − bQ² ja selle muutumiskiirus on a − 2bQ."],
+        ["Üks lisamüük muudab kogu käivet", "Piirtulu MR mõõdab kogutulu muutust toodangu väikese kasvu korral. Madalam hind kehtib ka varasematele ühikutele, seetõttu jääb piirtulu hinnast väiksemaks. Kui P = a − bQ, näitab a kõrgeimat nõudlushinda ja b > 0 hinna langust ühe lisaühiku kohta. Käive on PQ = aQ − bQ². Selle tuletis on a − 2bQ, sest Q² tuletis on 2Q."],
         ["Esmalt kogus, siis hind", "Käsitle kogust pidevana ja eelda püsivat piirkulu MC ning positiivset siselahendit. Kuni piirtulu ületab piirkulu, suurendab lisamüük kasumit. Leia kogus võrrandist MR = MC ja loe selle koguse hind pöördnõudlusest."]
       ],
       formula: "P = a − bQ  →  MR = a − 2bQ  →  Q* = (a − MC) / (2b)",
@@ -221,7 +221,7 @@ window.STUDY.push(...[
         ["Millist lubadust uskuda?", "Garantii võib anda kvaliteedi kohta usutava signaali, kui rikkis seadme müüjal läheks lubaduse täitmine kalliks. Ostja võib ka ise nõuda sõltumatut kontrolli. Kui pärast lepingu sõlmimist muutub raskesti jälgitav käitumine, näiteks ostja hoiab kindlustatud kaamerat hooletumalt, räägime moraaliriskist."]
       ],
       formula: "Oodatav väärtus = p × hea kaamera väärtus + (1 − p) × vigase kaamera väärtus",
-      example: "Ostja hindab korras kaamera väärtuseks 500 ja vigase väärtuseks 100 eurot. Kui 75% seadmetest on korras, on hinnalagi 0,75 × 500 + 0,25 × 100 = 400 eurot. Kui kõik head müüjad vajavad vähemalt 420 eurot, lahkuvad nad turult. Alles jääva valiku hinnalagi on 100 eurot.",
+      example: "Ostja hindab korras kaamera väärtuseks 500 ja vigase väärtuseks 100 eurot. Kui 75% seadmetest on korras, on hinnalagi 0,75 × 500 + 0,25 × 100 = 400 eurot. Kui kõigi korras kaamerate omanikud küsivad vähemalt 420 eurot, jäävad need seadmed müümata. Vigaste kaamerate eest pakutakse kuni 100 eurot. Tehinguid jääb alles vaid siis, kui mõni omanik on selle hinnaga nõus.",
       trap: "Esialgne kvaliteedijaotus võib pärast hinnapakkumist muutuda. Kontrolli, millised müüjad on selle hinnaga tegelikult nõus müüma.",
       calc: ["Veatu seade on ostjale väärt 800 ja vigane 200 eurot. Veatu seadme tõenäosus on 60%. Milline on riskineutraalse ostja suurim pakkumine enne kontrolli?", 560, "€", "Vigase seadme tõenäosus on 40%. Kaalutud väärtus on 0,6 × 800 + 0,4 × 200 = 560 eurot."],
       quiz: ["Milline olukord kirjeldab moraaliriski?", ["Pärast kindlustamist jätab omanik ratta sagedamini lukustamata.", "Müüja teab enne müüki raami praost rohkem.", "Ostja nõuab enne ostu tehniku arvamust."], 0, "Kindlustus muudab tehingujärgset käitumist. Varem teada olnud pragu on varjatud omadus."],
@@ -247,7 +247,7 @@ window.STUDY.push(...[
       question: "Öine kiirtarne sobib nii ostjale kui ka müüjale. Kui palju kaalub nende tehingus naabri kaotatud uni?",
       parts: [
         ["Too kõrvalised inimesed arvestusse", "Välismõju tekib siis, kui tegevus mõjutab tehingust väljapoole jäävate inimeste heaolu ning see mõju jääb otsustajal hinnas arvestamata. Kuller maksab kütuse eest. Vaiksel tänaval ärkavate elanike ebamugavus võib jääda tema kuludest välja."],
-        ["Leia ühiskonna piirkulu", "Ühe lisasõidu ühiskondlik piirkulu koosneb ettevõtte enda piirkulust ja kõigile teistele tekitatud lisakahjust. Kui piirkasu väheneb ja piirkulu kasvab, tasub sõite lisada nende suuruste võrdsustumiseni. Arvestamata kahju tõttu võib vaba konkurentsi korral sündida liiga palju öiseid tehinguid."],
+        ["Leia ühiskonna piirkulu", "Ühe lisasõidu ühiskondlik piirkulu koosneb ettevõtte enda piirkulust ja kõigile teistele tekitatud lisakahjust. Kui sõitude arvu mõõta pideva keskmisena, annab kahaneva piirkasu ja kasvava piirkulu lõikepunkt tõhusa mahu. Üksikute sõitude puhul võrdle iga lisasõidu kasu ja kulu. Arvestamata kahju tõttu võib vaba konkurentsi korral sündida liiga palju öiseid tehinguid."],
         ["Seo maks kahju põhjustajaga", "Pigou maksu siht on panna otsustaja arvestama lisakahju. Ideaalses mudelis võrdub ühikumaks tõhusa koguse juures tekkiva välise piirkahjuga. Kui müra sõltub ajast ja sõidukist, saab täpsem maks soodustada ühtaegu vaiksemat tehnikat ja tarnete ümberajastamist."]
       ],
       formula: "Ühiskondlik piirkulu = erapiirkulu + väline piirkahju",
@@ -268,7 +268,7 @@ window.STUDY.push(...[
       ],
       formula: "Ühise lisaühiku piirkasu = kõigi kasutajate maksevalmiduste summa selle ühiku eest",
       example: "Kolme talu jaoks on üks lisaminut hoiatusaega väärt vastavalt 40, 35 ja 25 eurot aastas. Kokku on kasu 100 eurot. Kui hooldus kallineb 80 euro võrra aastas, on puhaskasu 20 eurot. Ükski talu ei sooviks siiski üksi kogu arvet tasuda.",
-      trap: "Maksurahast rahastamine ei tee hüvisest automaatselt avalikku hüvist. Ühe õpilase söödud koolilõunat ei saa teine õpilane enam süüa.",
+      trap: "Ka maksudest tasutud hüvis võib olla erahüvis. Ühe õpilase söödud koolilõunat ei saa teine õpilane enam süüa.",
       calc: ["Ühe lisasireeni aastane väärtus on neljale majapidamisele vastavalt 30, 45, 50 ja 25 eurot. Aastane lisakulu on 115 eurot. Kui suur on aastane puhaskasu?", 35, "€", "Ühine kasu on 30 + 45 + 50 + 25 = 150 eurot. Pärast lisakulu jääb 150 − 115 = 35 eurot."],
       quiz: ["Milline hüvis on kõigile kättesaadav, kuid selle kasutamine vähendab teistele jäävat kogust?", ["Vabalt kuulatav raadiosaade.", "Parooliga kaitstud salvestis.", "Piiramata püügiga järve kalavaru."], 2, "Väljapüütud kala jääb teistele kättesaamatuks. Sellist hüvist nimetatakse ühisressursiks."],
       apply: "Kas linnaväljaku tasuta kontsert on puhas avalik hüvis? Võrdle väljaku kasutamist ja raadioülekannet.",
@@ -278,9 +278,9 @@ window.STUDY.push(...[
       title: "Tulude jaotus ja ümberjaotamine",
       question: "Kuidas saab keskmine sissetulek kasvada nii, et enamikul inimestest ei jää sentigi rohkem kätte?",
       parts: [
-        ["Keskmine ja tüüpiline tulu", "Aritmeetiline keskmine jagab kogutulu võrdselt inimeste arvuga. Mediaani leidmiseks järjestad tulud ja valid keskmise liikme või kahe keskmise liikme aritmeetilise keskmise. Suurima sissetuleku kasv võib tõsta keskmist, ilma et mediaan liiguks."],
+        ["Keskmine ja tüüpiline tulu", "Aritmeetilise keskmise saamiseks jaga kogutulu inimeste arvuga. Mediaani leidmiseks järjestad tulud ja valid keskmise liikme või kahe keskmise liikme aritmeetilise keskmise. Suurima sissetuleku kasv võib tõsta keskmist, ilma et mediaan liiguks."],
         ["Vaata ka tulude osakaale", "Järjesta inimesed väikseimast tulust suurimani ja arvuta, millise osa kogutulust saab vaesem pool. Kui märgid iga elanike kumulatiivse osakaalu juurde nende kumulatiivse tuluosa, saad Lorenzi kõvera. Täieliku võrdsuse korral saaks näiteks alumine 40% inimestest täpselt 40% tulust."],
-        ["Võrdle enne ja pärast", "Lihtsas mudelis saad kasutatava tulu, kui lahutad turutulust otsesed maksud ja lisad rahalised toetused. Arvuta osakaalud kummagi jaotuse jaoks uuesti. Esmane arvestus hoiab inimeste käitumise muutumatuna, kuigi toetuse vähenemine lisateenistuse korral võib mõjutada otsust töötunde juurde võtta."]
+        ["Võrdle enne ja pärast", "Lihtsas mudelis saad kasutatava tulu, kui lahutad turutulust otsesed maksud ja lisad rahalised toetused. Järjesta inimesed pärast ümberjaotamist uuesti, sest väikseima sissetulekuga rühma koosseis võib muutuda. Seejärel arvuta kummagi jaotuse tuluosad. Esmane arvestus hoiab inimeste käitumise muutumatuna, kuigi toetuse vähenemine lisateenistuse korral võib mõjutada otsust töötunde juurde võtta."]
       ],
       formula: "Rühma tuluosa = rühma kogutulu / kõigi kogutulu × 100%",
       example: "Nelja inimese tulud on 10, 20, 30 ja 140 ühikut. Keskmine on 50, mediaan 25 ning alumise poole tuluosa 30 / 200 = 15%. Kui suurima tuluga inimene maksab 10 ühikut ja kaks väikseima tuluga inimest saavad kumbki 5, kasvab alumise poole osa 20%-ni. Keskmine püsib 50.",
@@ -295,11 +295,11 @@ window.STUDY.push(...[
       question: "Kas uus jalakäijate sild on linnale väärt oma hinda, kui selle ületamise eest tasu ei küsita?",
       parts: [
         ["Ehita võrdlusolukord", "Alusta sellest, kuidas inimesed liiguksid siis, kui silda ei ehitataks. Kui vana tee paraneks juba kavandatud remondi tõttu, arvesta seda mõlemas variandis. Projekti kasuks loe üksnes sillast endast lisanduv ajavõit, ohutuse paranemine ja muud mõjud."],
-        ["Too eri aastad samale alusele", "Tänased ehituskulud ja tulevased ajavõidud tekivad eri hetkedel. Diskontomäär r väljendab, kuidas teisendada tulevikus saadav väärtus tänasesse väärtusse. Aasta t puhaskasu ehk kasu ja kulude vahe jaga teguriga (1 + r)ᵗ ning liida kõigi aastate tulemused."],
+        ["Too eri aastad samale alusele", "Tänased ehituskulud ja tulevased ajavõidud tekivad eri hetkedel. Diskontomäär r väljendab, kuidas teisendada tulevikus saadav väärtus tänasesse väärtusse. Jaga aasta t lõpu puhaskasu ehk kasu ja kulude vahe teguriga (1 + r)ᵗ ning liida kõigi aastate tulemused. Kasuta püsihindades summadega reaalset ja jooksevhindades summadega nominaalset diskontomäära."],
         ["Hinda ka ebakindlust", "Kui lahutad summast algkulu, saad nüüdispuhasväärtuse ehk NPV. Positiivne tulemus tähendab, et antud eeldustel ületab hinnatud kasu kulusid. Kontrolli, kas tulemus püsib ka väiksema kasutajate arvu või kallima ehituse korral ja kes saab peamise kasu."]
       ],
       formula: "NPV = −algkulu + 1. aasta puhaskasu / (1 + r) + 2. aasta puhaskasu / (1 + r)² + …",
-      example: "Ajutine sild maksab täna 19 000 eurot. Kahe aasta lõpus saadakse vastavalt 11 000 ja 12 100 eurot puhaskasu, hilisemaid mõjusid pole. Õppenäite 10% määra korral on tänane väärtus 11 000 / 1,1 + 12 100 / 1,21 = 20 000 eurot. NPV on 1000 eurot.",
+      example: "Ajutine sild maksab täna 19 000 eurot. Esimese ja teise aasta lõpus saadakse vastavalt 11 000 ja 12 100 eurot puhaskasu, hilisemaid mõjusid pole. Õppenäite 10% määra korral on tänane väärtus 11 000 / 1,1 + 12 100 / 1,21 = 20 000 eurot. NPV on 1000 eurot.",
       trap: "Kui lähedaste kinnistute hinnatõus peegeldab juba arvestatud ajavõitu, tähendaks mõlema liitmine sama kasu kahekordset arvestamist.",
       calc: ["Projekt maksab täna 7500 eurot ja annab aasta lõpus 8820 eurot puhaskasu. Muid mõjusid pole. Kui suur on nüüdispuhasväärtus 5% diskontomäära korral?", 900, "€", "Tulevase kasu praegune väärtus on 8820 / 1,05 = 8400 eurot. Lahuta algkulu 7500 eurot ja saad 900 eurot."],
       quiz: ["Kuidas mõjutab kõrgem diskontomäär projekti, mille ainus kulu on täna ja kogu positiivne kasu tulevikus?", ["Nüüdispuhasväärtus kasvab.", "Nüüdispuhasväärtus väheneb.", "Kasu tänane väärtus jääb samaks."], 1, "Suurem jagaja vähendab tulevase kasu tänast väärtust. Kohe makstav summa jääb samaks."],

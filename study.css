@@ -125,3 +125,34 @@ body[data-academy="1"] #ma-sync-open:is([data-state="error"],[data-state="denied
  body[data-academy="1"] #ma-sync-open{padding-inline:9px;gap:5px;font-size:13px}
 }
 @media(max-width:370px){body[data-academy="1"] #ma-sync-open svg{display:none}}
+
+/* Seminars and independent study */
+.d-band{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:20px 24px;border-radius:14px;background:var(--ac-pale);margin:24px 0}
+.d-band>div{flex:1 1 270px}.d-band small,.d-link small{display:block;color:var(--ac-muted);font:400 15px/1.5 var(--ac-type);margin-top:5px}
+.d-seminars{padding:10px 0 16px}.d-seminars .ac-kicker{padding:8px 0}
+.academy a.d-link{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;align-items:center;gap:10px 16px;text-decoration:none;padding:17px 8px;border-top:1px solid var(--ac-line);line-height:1.35}
+.d-link span{font-size:14px;text-align:center;border-radius:50%;background:var(--ac-pale);line-height:34px}
+.d-link span.d-done{background:var(--ac-green);color:var(--ac-card)}
+.d-link b{font-weight:550;color:var(--ac-ink)}.d-link i{font-style:normal;font-size:21px}
+.d-link:hover,.d-link:focus-visible{background:var(--ac-pale)}
+.d-table{max-width:100%;overflow:auto;background:var(--ac-card);border-radius:12px;border:1px solid var(--ac-line);margin:20px 0 12px}
+.d-table table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+.d-table th,.d-table td{text-align:left;padding:13px;border-bottom:1px solid var(--ac-line);vertical-align:top}
+.d-table thead th{color:var(--ac-green);background:var(--ac-pale)}.d-table tbody th{font-weight:550}
+.d-table tbody tr:last-child>*{border-bottom:0}
+.academy form[data-check]{margin:22px 0}
+.academy form[data-check]+form{margin-top:24px;padding-top:16px;border-top:1px solid var(--ac-line)}
+.academy [data-case] details p{margin:12px 0}
+.academy [data-case] .u-practice button{margin-top:18px}
+.academy #d-regression{min-width:0;max-width:100%}
+.academy .u-article .w-card+.w-card{margin-top:18px}
+#ma-sync #ma-backup-read{font-size:14px;overflow:hidden}
+@media(max-width:600px){
+ .d-table table{font-size:14px}.d-table th,.d-table td{padding:9px}
+ .d-band{padding:16px}.academy a.d-link{grid-template-columns:34px minmax(0,1fr) 15px;gap:10px;padding-inline:0}
+}
+
+.academy .u-article label.paper-score{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:450}
+.academy .u-article .paper-score input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:var(--ac-green)}
+#paper-key section{padding-block:14px;border-bottom:1px solid var(--ac-line)}
+#paper-total{padding:16px;background:var(--ac-pale);font-weight:600}

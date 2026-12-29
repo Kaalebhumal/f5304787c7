@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 
-function createModel(slugs,limits){
+function createModel(slugs,limits,order=slugs){
  const keys=slugs.flatMap(s=>[s+'-c',s+'-q']);
  const allowed=new Set(keys);
  function valid(p){
@@ -39,21 +39,22 @@ function createModel(slugs,limits){
    (p.at>other.at||(p.at===other.at&&p.last>=other.last));
  }
  function resume(state){
-  let start=slugs.indexOf(snapshot(state).last);
-  if(start<0) start=slugs.findIndex(s=>Boolean(state[s+'-c'])!==Boolean(state[s+'-q']));
+  let start=order.indexOf(snapshot(state).last);
+  if(start<0) start=order.findIndex(s=>Boolean(state[s+'-c'])!==Boolean(state[s+'-q']));
   if(start<0)start=0;
-  return slugs.slice(start).concat(slugs.slice(0,start)).find(s=>!state[s+'-c']||!state[s+'-q']);
+  return order.slice(start).concat(order.slice(0,start)).find(s=>!state[s+'-c']||!state[s+'-q']);
  }
  // Explicit, portable, versioned progress copy for offline use. No account or notes.
  function pack(p){
   if(!valid(p))throw Error('invalid progress');
-  const bits=keys.map(k=>+p.steps.includes(k)).join('');
+  const extended=p.steps.some(k=>k.startsWith('seminar-'));
+  const bits=keys.slice(0,extended?160:120).map(k=>+p.steps.includes(k)).join('');
   const flags=bits.match(/.{4}/g).map(s=>parseInt(s,2).toString(16)).join('');
-  return ['OP1',flags,p.tests.map(n=>n+1).join(''),slugs.indexOf(p.last)+1,p.at].join('-');
+  return [extended?'OP2':'OP1',flags,p.tests.map(n=>n+1).join(''),slugs.indexOf(p.last)+1,p.at].join('-');
  }
  function unpack(text){
   const code=text.trim();
-  if(!/^OP1-[0-9a-f]{30}-[0-5]{5}[0-9]-\d{1,2}-\d{1,16}$/.test(code)) throw Error('invalid copy');
+  if(!/^(?:OP1-[0-9a-f]{30}|OP2-[0-9a-f]{40})-[0-5]{5}[0-9]-\d{1,2}-\d{1,16}$/.test(code)) throw Error('invalid copy');
   const [,flags,scores,index,time]=code.split('-');
   const bits=Array.from(flags,c=>parseInt(c,16).toString(2).padStart(4,'0')).join('');
   const result={steps:keys.filter((k,i)=>bits[i]==='1'),tests:Array.from(scores,c=>+c-1),last:+index?slugs[+index-1]:'',at:+time};
@@ -184,14 +185,14 @@ function install({model,read,accept,persistent}){
   box.innerHTML=`
    <div class="ma-head"><h2 id="ma-title">Õpitulemused</h2><button id="ma-close" type="button" aria-label="Sulge">×</button></div>
    <div class="ma-state" id="ma-message" role="status"></div>
-   <p>Seadmed ühendavad 60 õppetüki lahendatud ülesanded, viimase õpikoha ja kuue testi parimad tulemused. Märkmed ja rahasummad jäävad seadmesse.</p>
+   <p>Seadmed ühendavad 60 õppetüki ja 20 seminari lahendatud arvutus- ning valikülesanded, viimase õpikoha ja kuue testi parimad tulemused. Märkmed ja rahasummad jäävad seadmesse.</p>
    <form id="ma-pair-form" autocomplete="off">
     <label for="ma-pair">Seadmete sidumiskood</label>
     <p>Kasuta mõlemas seadmes sama isiklikku MA1-koodi. Juba seotud seadmes vali „Kopeeri sidumiskood“.</p>
     <input id="ma-pair" maxlength="180" required type="password" placeholder="MA1.…" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="ma-connect" type="submit" class="ma-primary">Ühenda ja liida tulemused</button>
-    <small>Sisesta ainult enda loodud kood. Sellega saad ligipääsu õpiseisule Supabase’is. Kood salvestatakse sellesse brauserisse.</small>
-    <details><summary>Kust saan esimese koodi?</summary><p>Kui sul pole veel koodi, <a href="./sync/index.html" rel="noopener noreferrer" target="_blank">seadista esimene seade</a> oma Supabase’i kontoga. Akadeemia avamise parool siia ei sobi.</p></details>
+    <small>Kasuta ainult oma isiklikku koodi. Sellega saad ligipääsu õpiseisule Supabase’is. Kood salvestatakse sellesse brauserisse.</small>
+    <details><summary>Kust saan esimese koodi?</summary><p>Ava Macis oma isiklik sidumisfail ja vajuta „Kopeeri minu sidumiskood“. Teise seadme jaoks saad sama koodi kopeerida juba seotud seadmest. Akadeemia parool on eraldi.</p></details>
    </form>
    <div id="ma-devices" hidden>
     <button id="ma-sync-now" class="ma-primary">Sünkrooni kohe</button>
@@ -202,11 +203,18 @@ function install({model,read,accept,persistent}){
     <small>Senised tulemused jäävad alles nii siin kui ka teises seadmes.</small>
    </div>
    ${hosted?'':`<p>Automaatseks ühendamiseks kasuta <a href="https://kaalebhumal.github.io/f5304787c7/#/academy" rel="noopener noreferrer">akadeemia veebiversiooni</a>. Kohaliku õpiseisu saad sinna kopeerida.</p>`}
+   <details id="ma-backup"><summary>Varukoopia ja taastamine</summary>
+    <p>Fail sisaldab läbitud ülesandeid, poolelioleva tunni tunnust ja parimaid testitulemusi. Sidumiskood ja märkmed jäävad välja. Taastamisel liidetakse tulemused.</p>
+    <button id="ma-backup-save">Laadi õpiseis alla</button>
+    <label for="ma-backup-read">Taasta failist</label>
+    <input id="ma-backup-read" type="file" accept=".json,application/json">
+    <div id="ma-backup-msg" role="status"></div>
+   </details>
    <details id="ma-manual"><summary>Õpiseisu käsitsi ülekandmine</summary>
     <p>Kopeeri õpiseis ja kleebi see teises seadmes siia. See on ühekordne koopia. Varasemad tulemused jäävad alles.</p>
     <button id="ma-export">Kopeeri õpiseis</button>
     <label for="ma-import">Teise seadme õpiseis</label>
-    <input id="ma-import" type="text" autocomplete="off" maxlength="80" placeholder="OP1-…" autocapitalize="off" spellcheck="false">
+    <input id="ma-import" type="text" autocomplete="off" maxlength="80" placeholder="OP1-… või OP2-…" autocapitalize="off" spellcheck="false">
     <button id="ma-merge">Liida tulemused</button>
     <div id="ma-result" role="status"></div>
    </details>`;
@@ -226,6 +234,25 @@ function install({model,read,accept,persistent}){
    try{localStorage.removeItem(accountKey);}catch(_){show('memory');return;}
    cancel();code='';lastOK=0;el('copied').textContent='';show('local');
   };
+  el('backup-save').onclick=()=>{
+   const date=new Date().toISOString();
+   const copy=JSON.stringify({format:'majandusakadeemia-1',saved:date,progress:model.pack(read())},null,2);
+   const url=URL.createObjectURL(new Blob([copy],{type:'application/json'}));
+   const link=document.createElement('a');link.download='akadeemia-opiseis-'+date.slice(0,10)+'.json';
+   link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+  };
+  el('backup-read').onchange=async({target})=>{
+   const file=target.files[0];if(!file)return;
+   try{
+    if(file.size>4096)throw Error();
+    const data=JSON.parse(await file.text());
+    if(data.format!=='majandusakadeemia-1'||typeof data.progress!=='string')throw Error();
+    const added=accept(model.unpack(data.progress));
+    if(added)changed();
+    el('backup-msg').textContent=added?'Õpiseis taastatud.':'Kõik tulemused olid juba olemas.';
+   }catch(_){el('backup-msg').textContent='Vali akadeemiast alla laaditud õpiseisu fail.';}
+   target.value='';
+  };
   el('export').onclick=()=>copy(model.pack(read()),el('result'));
   el('merge').onclick=()=>{
    try{
@@ -233,7 +260,7 @@ function install({model,read,accept,persistent}){
     if(added)changed();
     el('result').textContent=added?'Õpiseis lisatud.':'Kõik tulemused olid juba olemas.';
     el('import').value='';
-   }catch(_){el('result').textContent='Kontrolli, kas kopeerisid terve OP1-koodi.';}
+   }catch(_){el('result').textContent='Kontrolli, kas kopeerisid terve õpiseisu koodi.';}
   };
   show(status);
   if(!hosted)return;

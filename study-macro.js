@@ -22,7 +22,7 @@ window.STUDY.push(...[
         example: 'Sama joogi müügitulu kasvas 10% ja hind 10%. Müüdud koguse kasv oli (1,10 ÷ 1,10 − 1) × 100 = 0%. Kogu käibekasv tuli hinnast.',
         trap: 'Kui inflatsioon aeglustub 7 protsendilt 3 protsendile, tõuseb hinnatase endiselt. Hinnad kasvavad lihtsalt aeglasemalt.',
         calc: ['Nominaalne SKP kasvas 13,4% ja SKP deflaator 8%. Mitu protsenti kasvas reaalne SKP?', 5, '%', 'Jaga 1,134 arvuga 1,08. Saad 1,05, mis tähendab 5% kasvu. Protsentide lahutamine annaks ligikaudse vastuse 5,4%.'],
-        quiz: ['Imporditud bensiin kallineb. Millises indeksis kajastub see vahetult, kui kodumaise toodangu hinnad ei muutu?', ['Ainult SKP deflaatoris', 'Tarbijahinnaindeksis', 'Mõlemas võrdse kaaluga'], 1, 'Leibkonnad ostavad ka välismaal toodetud kütust. Selle impordihind jääb kodumaise toodangu hinnaindeksist välja.'],
+        quiz: ['Imporditud bensiin kallineb leibkondade jaoks. Millises indeksis kajastub see vahetult, kui kodumaise toodangu hinnad ja müüjate juurdehindlused ei muutu?', ['Ainult SKP deflaatoris', 'Tarbijahinnaindeksis', 'Mõlemas võrdse kaaluga'], 1, 'Leibkonnad ostavad ka välismaal toodetud kütust. Selle impordihind jääb kodumaise toodangu hinnaindeksist välja.'],
         apply: 'Kohvik lisas menüüsse kalli hooajajoogi. Kuidas kontrolliksid väidet, et kampaania kasvatas külastatavust?',
         model: 'Võrdleksin külastusi samades kohvikutes ja samadel nädalapäevadel. Kasutaksin võrdluseks sarnaseid kampaaniata kohvikuid. Eraldi näitaksin ostude arvu, jooke ostu kohta ja keskmist hinda, sest kallim joogivalik võib üksi käivet tõsta.'
       },
@@ -35,7 +35,7 @@ window.STUDY.push(...[
           ['Miks leidub korraga vabu kohti ja töötuid?', 'Uue töökoha leidmine võtab aega isegi siis, kui oskused sobivad. Seda nimetatakse siirdetöötuseks. Struktuurse töötuse korral erinevad pakutavad ja vajatavad oskused või asukohad, tsüklilise töötuse korral jätkub tellimusi liiga vähestele töötajatele. Iga põhjus nõuab eri lahendust.']
         ],
         formula: 'Töötuse määr (%) = töötud ÷ (hõivatud + töötud) × 100',
-        example: 'Tuhandest tööealisest töötab 720 ja tööd otsib 80. Tööjõus osaleb 800 ÷ 1000 = 80%, töötuse määr on 80 ÷ 800 = 10% ning tööhõive määr 720 ÷ 1000 = 72%.',
+        example: 'Tuhandest tööealisest on 720 hõivatud ja 80 töötud. Tööjõus osaleb 800 ÷ 1000 = 80%, töötuse määr on 80 ÷ 800 = 10% ning tööhõive määr 720 ÷ 1000 = 72%.',
         trap: 'Vabade töökohtade arvu ja töötute arvu vahe ei ütle, mitu inimest leiaks homme sobiva töö. Kontrolli piirkonda, oskusi ja tööaegu.',
         calc: ['Piirkonnas töötab 570 inimest ja töötuid on 50. Neist 20 loobub tööotsingust. Muu ei muutu. Kui suur on uus töötuse määr?', 5, '%', 'Alles jääb 30 töötut. Tööjõus on 570 + 30 = 600 inimest. Seega 30 ÷ 600 × 100 = 5%. Ükski töökoht ei lisandunud.'],
         quiz: ['Töötuse määr ja tööhõive määr tõusevad korraga. Vanuserühma suurus püsib. Mis võiks seda seletada?', ['Osa töötuid loobub otsimisest', 'Hõivatud lähevad pensionile', 'Paljud sisenevad tööjõudu ja osa neist leiab kohe töö'], 2, 'Hõivatute arv kasvab. Kui tööotsinguid jätkavate tulijate osakaal on piisavalt suur, tõuseb ka töötute osakaal tööjõus.'],
@@ -46,7 +46,7 @@ window.STUDY.push(...[
         title: 'Tootlikkus ja elatustaseme kasv',
         question: 'Kas pikem tööpäev ja parem töökorraldus võivad anda sama toodangu kasvu?',
         parts: [
-          ['Tund kui mõõtühik', 'Tööviljakus näitab, kui palju reaalset toodangut sünnib ühe töötunni jooksul. Kogu majanduses jaga reaalne SKP töötundidega. Ettevõtteid võrreldes kasuta võimalusel reaalset lisandväärtust, sest edasimüüja suur käive võib peegeldada sisseostetud kauba kõrget hinda.'],
+          ['Tund kui mõõtühik', 'Mõõdame tööviljakust reaalse toodanguna töötunni kohta. Hõivatu kohta arvutatud näitajat mõjutab ka tööpäeva pikkus. Kogu majanduses jaga reaalne SKP töötundidega. Ettevõtteid võrreldes kasuta võimalusel reaalset lisandväärtust, sest edasimüüja suur käive võib peegeldada sisseostetud kauba kõrget hinda.'],
           ['Kust tuleb kasv?', 'Reaalne SKP elaniku kohta võrdub toodanguga töötunni kohta, mis on korrutatud töötundidega elaniku kohta. Viimane sõltub nii hõivatute osakaalust kui ka nende keskmisest tööajast. Tööviljakuse kasv lubab sama tööajaga rohkem toota või sama toodangu juures rohkem vaba aega valida.'],
           ['Masinad, oskused ja ideed', 'Kui kolmel pagaril on kasutada üks ahi, võib teine ahi toodangut järsult suurendada. Kümnes ahi aitab vähe, kui tainast rohkem valmistada ei jõuta. See on kapitali kahanev piirtootlikkus muude tingimuste samaks jäädes. Parem tööjaotus või uus tehnoloogia võib muuta kogu tootmisviisi.']
         ],
@@ -64,7 +64,7 @@ window.STUDY.push(...[
         parts: [
           ['Kaks kõverat', 'Kujutle graafikut, mille rõhtteljel on reaalne SKP ja püstteljel üldine hinnatase. Kogunõudlus (AD) näitab, kui palju kodumaist toodangut soovivad eri hinnatasemetel osta tarbijad, ettevõtted, riik ja välisostjad kokku. Lühiajaline kogupakkumine (SRAS) näitab, kui palju ettevõtted neil hinnatasemetel toota soovivad.'],
           ['Mis nihkus?', 'Kui välisostjad kärbivad tellimusi igal hinnatasemel, nihkub AD vasakule. Tavapäraste kõverate korral vähenevad nii toodang kui ka hinnatase võrreldes senise arenguteega. Kui kallineb energia, nihkub SRAS vasakule, sest sama toodangu pakkumiseks vajatakse kõrgemat müügihinda. Toodang väheneb, aga hinnatase tõuseb.'],
-          ['Vaba tootmisvõimsus', 'Potentsiaalne SKP on hinnang toodangule, mida majandus suudab kestlikult luua tavapärase ressursikasutuse juures. Negatiivne SKP lõhe viitab kasutamata võimsusele. Kui tehased töötavad juba mitmes vahetuses ja oskustöölisi napib, võib lisanõudlus kergitada peamiselt hindu.']
+          ['Vaba tootmisvõimsus', 'Potentsiaalne SKP on hinnang toodangule, mida majandus suudab kestlikult luua tavapärase ressursikasutuse juures. Negatiivne SKP lõhe viitab kasutamata võimsusele. Kuna potentsiaalset toodangut ei saa otse vaadelda, võib lõhe hinnang uute andmete saabudes muutuda. Kui tehased töötavad juba mitmes vahetuses ja oskustöölisi napib, võib lisanõudlus kergitada peamiselt hindu.']
         ],
         formula: 'SKP lõhe (%) = (tegelik reaalne SKP ÷ potentsiaalne SKP − 1) × 100',
         example: 'Potentsiaalne SKP on 80 miljardit ja tegelik 76 miljardit eurot samades hindades. Lõhe on (76 ÷ 80 − 1) × 100 = −5%. See mõõdab tasemete vahet, isegi kui majandus aastaga kasvas.',
@@ -97,7 +97,7 @@ window.STUDY.push(...[
           ['Miks pank kõigile ei laena?', 'Kui pagarikoda maksab teise panga kliendile, peavad pangad omavahel arveldama. Selleks vajab pank likviidseid vahendeid, näiteks keskpangas hoitavaid reserve. Tagasi saamata laenud võivad põhjustada kahjumeid, mida aitab katta omakapital. Seega piiravad laenamist nii rahastamise hind, kapitalinõuded kui ka klientide krediidirisk.']
         ],
         formula: 'Panga varad = kohustised + omakapital',
-        example: 'Pangal on vara 900 000 ja kohustisi 820 000 eurot. Pagarikoja laenu väljastamisel kasvavad need vastavalt 940 000 ja 860 000 euroni. Omakapital on endiselt 80 000 eurot. Uus hoius suurendas maksevahendite hulka.',
+        example: 'Pangal on vara 900 000 ja kohustisi 820 000 eurot. Pagarikojale 40 000 euro laenamisel kasvavad need vastavalt 940 000 ja 860 000 euroni. Omakapital on endiselt 80 000 eurot. Uus hoius suurendas maksevahendite hulka.',
         trap: 'Laenu väljastamine ei lisa kliendile iseenesest netovara. Kontojäägi kõrval tuleb arvestada sama suure võlaga.',
         calc: ['Pangas on hoiuseid 600 000 eurot. Pank väljastab kontole 70 000 eurot laenu ja teised kliendid tasuvad sama panga kontodelt põhiosa 15 000 eurot. Kui suured on nüüd hoiused kokku?', 655000, '€', 'Hoiused suurenevad 70 000 võrra ja vähenevad tagasimaksete tõttu 15 000 võrra. Kokku on kontodel 655 000 eurot.'],
         quiz: ['Pagar maksab seadme eest müüjale samas pangas. Mis juhtub kohe pärast ülekannet?', ['Hoiuste kogusumma säilib, muutub nende jaotus', 'Pagarikoja laen kustub', 'Panga omakapital suureneb ostusumma võrra'], 0, 'Ostja hoius väheneb ja müüja oma suureneb võrdselt. Panga laenunõue pagarikoja vastu jääb alles.'],
@@ -109,13 +109,13 @@ window.STUDY.push(...[
         question: 'Kuidas saab laen muutuda reaalselt kallimaks isegi siis, kui pank intressimäära langetab?',
         parts: [
           ['Intressi teekond', 'Euroopa Keskpanga otsused mõjutavad lühiajalisi rahaturuintresse. Pikemate tähtaegade puhul loevad ka ootused tulevaste intresside suhtes. Panga pakutav laenuintress sõltub lisaks rahastamiskulust, tagatisest ja laenusaaja riskist. Seetõttu muutuvad klientidele pakutavad intressid eri tempos.'],
-          ['Ostujõu hind', 'Nominaalne intress näitab, mitu eurot tuleb lisaks põhiosale maksta. Oodatav reaalintress näitab tagasimakse koormust tänases ostujõus. Jaga ühe aasta nominaalne tagasimaksetegur oodatava hinnataseme kasvuteguriga. Pärast aasta lõppu saab tegeliku reaalintressi arvutada mõõdetud inflatsiooni põhjal.'],
+          ['Ostujõu hind', 'Aastane nominaalintressimäär i näitab intressi osa laenusummast. Kui kogu laen tasutakse aasta lõpus, tuleb ühe euro eest tagasi maksta 1 + i eurot. Jaga see summa prognoositava hinnataseme kasvuteguriga 1 + πᵉ ja lahuta algne euro. Saad ühe inflatsiooniprognoosi põhjal hinnatud reaalintressimäära. Hiljem asenda prognoos tegeliku hinnatõusuga.'],
           ['Miks mõju viibib?', 'Kõrgem reaalintress muudab osa investeeringuid vähem tasuvaks ja võib vähendada laenuga ostetavate kestvuskaupade nõudlust. Nõrgem nõudlus vähendab aja jooksul ettevõtete võimalust hindu tõsta. Fikseeritud intressiga laenud, varasemad tellimused ja lepingud lükkavad osa mõjust edasi.']
         ],
-        formula: 'Oodatav reaalintress (%) = ((1 + i) ÷ (1 + πᵉ) − 1) × 100',
+        formula: 'Prognoosipõhine reaalintress (%) = ((1 + i) ÷ (1 + πᵉ) − 1) × 100',
         example: 'Aastaintress i on 7,1% ja oodatav inflatsioon πᵉ on 2%. Arvuta kümnendmurdudega. 1,071 ÷ 1,02 = 1,05, seega reaalintress on 5%. Lihtne lahutamine annaks ligikaudu 5,1%.',
         trap: 'Üldine hinnatõus ei taga, et ettevõtte müügitulu kasvab samas tempos. Laenumakseks peab õigel kuupäeval jätkuma eurosid.',
-        calc: ['Aastase laenu nominaalintress on 6,08% ja oodatav aastainflatsioon 4%. Kui suur on täpne oodatav reaalintress?', 2, '%', '1,0608 ÷ 1,04 = 1,02. Lahuta üks ja korruta sajaga. Laenu oodatav reaalne hind on 2%.'],
+        calc: ['Aastase laenu nominaalintress on 6,08% ja oodatav aastainflatsioon 4%. Kui suur on reaalintress selle prognoosi täitumisel?', 2, '%', '1,0608 ÷ 1,04 = 1,02. Lahuta üks ja korruta sajaga. Laenu oodatav reaalne hind on 2%.'],
         quiz: ['Nominaalintress langeb 6 protsendilt 5 protsendile ja oodatav inflatsioon 4 protsendilt 1 protsendile. Kuidas muutub oodatav reaalintress?', ['Langeb ligikaudu ühe protsendipunkti', 'Püsib sama', 'Tõuseb ligikaudu kaks protsendipunkti'], 2, 'Alguses on reaalintress umbes 1,92% ja hiljem 3,96%. Inflatsiooniootus langes intressist rohkem.'],
         apply: 'Jalgrattapood tahab uurida, kas intressitõus pärsib elektrirataste müüki. Milliseid ostjaid ja näitajaid võrdleksid?',
         model: 'Jälgiksin järelmaksupakkumiste kuumakseid, taotluste heakskiitu ja ostuni jõudmist. Võrdleksin muutust kohe tasuvate ostjatega samade mudelite ja hooaegade lõikes. Arvestaksin, et ostjad võivad ka makseviisi vahetada.'
@@ -125,14 +125,14 @@ window.STUDY.push(...[
         question: 'Kuidas saab miljoni euro suurune kooliremont kasvatada SKPd rohkem kui miljoni võrra?',
         parts: [
           ['Esimene ring', 'Kui riik tellib täiendava remondi kohalikult ettevõttelt, kasvab nõudlus ehitusteenuse järele. Vaba tööjõu ja seadmete olemasolul saab ettevõte toodangut suurendada. Loodud lisandväärtus jõuab palkade ja muude tuludena inimesteni, kes kulutavad osa lisatulust omakorda.'],
-          ['Järgmised ringid', 'Tarbimise piirkalduvus näitab, kui palju järgmisest kasutatava tulu eurost tarbitakse. Tähistame tähega a seda osa igast lisatulu eurost, mis pärast makse, säästmist ja impordioste suundub kodumaise toodangu ostuks. Kui a jääb igas ringis samaks ja alla ühe, saab kahanevad kuluringid kokku liita.'],
+          ['Järgmised ringid', 'Tarbimise piirkalduvus näitab, kui palju järgmisest kasutatava tulu eurost tarbitakse. Tähistame tähega a seda osa igast lisatulu eurost, mis pärast makse, säästmist ja impordioste suundub kodumaise toodangu ostuks. Kui 0 ≤ a < 1 on püsiv, on kogu lisatoodang Y algse kodumaise ostu G ja järgmiste ringide summa. Järgmised ringid kokku on aY, seega Y = G + aY. Tõsta aY vasakule ja saad (1 − a)Y = G.'],
           ['Millal mudel eksib?', 'Lihtsas mudelis on hinnad paigal ja erasektor ei kärbi algse riigiostu tõttu oma muud nõudlust. Kui kõik kohalikud ehitajad on juba hõivatud, võib riik konkureerida eratellijatega. Siis tõusevad pakkumiste hinnad või lükatakse mõni eraprojekt edasi ning lisatoodang jääb väiksemaks.']
         ],
         formula: 'Kulutuste kordaja = 1 ÷ (1 − a)   ·   SKP muutus = täiendav kodumaine riigiost × kordaja',
-        example: 'Kui a = 0,5, lisab miljoniline remont esimeses ringis miljoni, järgmises 500 000 ja seejärel 250 000 eurot. Kõigi ringide summa on 1 000 000 ÷ (1 − 0,5) = 2 000 000 eurot.',
+        example: 'Kui remondi kõik sisendid on kodumaised ja a = 0,5, lisab miljoniline remont esimeses ringis miljoni, järgmises 500 000 ja seejärel 250 000 eurot. Kõigi ringide summa on 1 000 000 ÷ (1 − 0,5) = 2 000 000 eurot.',
         trap: 'Rahaline toetus leibkonnale jõuab nõudlusse alles siis, kui leibkond seda kulutab. Toetuse enda maksmine ei ole riigi toodanguost.',
         calc: ['Täiendav kodumaine riigiost on 120 000 eurot. Igas järgmises ringis läheb 60% lisatulust kodumaisele toodangule. Kui palju suureneb SKP lihtsa mudeli järgi kokku?', 300000, '€', 'Kordaja on 1 ÷ 0,40 = 2,5. Kogumõju on 120 000 × 2,5 = 300 000 eurot. Esialgne ost sisaldub summas.'],
-        quiz: ['Milline muutus vähendab lihtsas mudelis kodumaist kordajat?', ['Suurem osa lisatulust kulub impordile', 'Suurem osa lisatulust kulub kohalikele teenustele', 'Algne tellimus kahekordistub, a püsib sama'], 0, 'Impordile minev osa ei tekita samas mahus uut kodumaist tulu. Väiksem a vähendab iga järgmist kuluringi.'],
+        quiz: ['Milline muutus vähendab lihtsas mudelis kodumaist kordajat?', ['Osa kodumaiseid oste asendatakse impordiga', 'Suurem osa lisatulust kulub kohalikele teenustele', 'Algne tellimus kahekordistub, a püsib sama'], 0, 'Impordile minev osa ei tekita samas mahus uut kodumaist tulu. Väiksem a vähendab iga järgmist kuluringi.'],
         apply: 'Linn väidab, et festivali külastajate kogu käive on piirkonna lisatulu. Mida tuleks enne mõju hindamist maha arvata?',
         model: 'Uuriksin, kui palju kulutanuks kohalikud niigi samas linnas ja kui palju tavakliente rahvamassi tõttu tulemata jäi. Eraldaksin väljast ostetud sisendid. Järgmisi kuluringe hindaksin alles kohaliku lisandväärtuse põhjal.'
       },
@@ -141,14 +141,14 @@ window.STUDY.push(...[
         question: 'Kas riigi võlg eurodes võib kasvada samal ajal, kui võlakoormus väheneb?',
         parts: [
           ['Võlavaru ja aastane puudujääk', 'Võlg on kindlal hetkel tasumata kohustiste summa. Eelarvepuudujääk mõõdab aasta kulude ülekaalu tuludest. Esmane eelarvesaldo võrdub tulude ja intressideta kulude vahega. Positiivne esmane saldo ehk ülejääk vähendab vajadust uut laenu võtta.'],
-          ['Kaks kasvutempot', 'Lihtsustatud arvutuses lisa aasta alguse võlale selle intressikulu ja lahuta esmane ülejääk. Jaga tulemus aasta uue nominaalse SKPga. Kui SKP kasvab võla keskmisest intressimäärast kiiremini, võib võlasuhe väheneda ka nullise esmase saldo juures.'],
+          ['Kaks kasvutempot', 'Lihtsustatud arvutuses lisa aasta alguse võlale selle intressikulu ja lahuta esmane ülejääk. Jaga tulemus aasta uue nominaalse SKPga. Kui nominaalse SKP kasvumäär ületab võla keskmist nominaalintressimäära, võib võlasuhe väheneda ka nullise esmase saldo juures.'],
           ['Mis juhtub halval aastal?', 'Aeglasem majanduskasv pidurdab nimetaja suurenemist ja võib vähendada maksutulu. Turuintressi tõus kandub keskmisse intressikulusse järk-järgult, kui vanad fikseeritud intressiga laenud tuleb asendada. Mudel jätab kõrvale näiteks valuutakursi muutuse ja riigi finantsvarade ostud, mis võivad samuti võlga muuta.']
         ],
         formula: 'Uus võlasuhe (%) = (algvõlg × (1 + intressimäär) − esmane ülejääk) ÷ uus nominaalne SKP × 100',
         example: 'Algvõlg on 60 ja SKP 100 miljardit eurot. Intress on 3% ja esmane saldo null. Võlg kasvab 61,8 miljardini. Kui SKP kasvab 106 miljardini, langeb võlasuhe 60 protsendilt ligikaudu 58,3 protsendile.',
         trap: 'Uue võlakirja intress ei näita automaatselt kogu võlaportfelli keskmist kulu. Uuri ka seda, kui suur osa võlast jõuab lähiajal tähtajani.',
         calc: ['Algvõlg on 50 miljardit eurot ja aastaintress 4%. Esmane ülejääk on 1 miljard ning uus nominaalne SKP 102 miljardit eurot. Kui suur on uus võlasuhe?', 50, '%', 'Võlg on 50 × 1,04 − 1 = 51 miljardit. Võlasuhe on 51 ÷ 102 × 100 = 50%.'],
-        quiz: ['Nominaalne SKP kasvab 2%, võla keskmine intress on 5% ja algvõlg on positiivne. Mis hoiaks lihtsas mudelis võlasuhte muutumatuna?', ['Esmane puudujääk', 'Piisavalt suur esmane ülejääk', 'Nulline esmane saldo'], 1, 'Intress kasvatab võlga suhteliselt kiiremini kui kasvab SKP. Esmane ülejääk peab katma nende kasvutempode vahest tuleneva summa.'],
+        quiz: ['Nominaalne SKP kasvab 2%, võla keskmine intress on 5% ja algvõlg on positiivne. Mis hoiaks lihtsas mudelis võlasuhte muutumatuna?', ['Esmane puudujääk', 'Piisavalt suur esmane ülejääk', 'Nulline esmane saldo'], 1, 'Intress kasvatab võlga suhteliselt kiiremini kui kasvab SKP. Algvõla iga 100 euro kohta tuleb tasuda 5 eurot intressi. Muutumatu võlasuhte korral tohib võlg kasvada 2 eurot. Esmane ülejääk peab seega olema 3 eurot iga 100 euro algvõla kohta.'],
         apply: 'Valitsus kaalub sadama laiendamist laenuga. Milliseid eeldusi tooksid avalikus mõjuanalüüsis eraldi välja?',
         model: 'Näitan ehituskulu, hoolduskulu ja laenude tähtaegu. Eristan eksportijate ajavõitu riigile laekuvatest tasudest ja maksudest. Arvutan võlasuhte ka väiksema kaubavoo, hilisema valmimise ja kallima refinantseerimise korral.'
       }
@@ -173,11 +173,11 @@ window.STUDY.push(...[
         parts: [
           ['Loeb loobutud alternatiiv', 'Absoluutne eelis tähendab, et sama tööajaga saab valmistada rohkem toodangut. Suhteline eelis on tootjal, kelle alternatiivkulu on väiksem. Selle leidmiseks küsi, mitmest muust tootest tuleb ühe lisaühiku valmistamiseks loobuda.'],
           ['Kus tekib kauplemisruum?', 'Üks töökoda teeb päevaga kas 6 lauda või 12 tooli, teine kas 2 lauda või 8 tooli. Esimeses maksab üks laud 2 tooli, teises 4 tooli. Kui vahetada laud 3 tooli vastu, saab esimene rohkem toole, kui ta ise laua arvelt teeks. Teine saab laua ühe tooli võrra odavamalt.'],
-          ['Kui piiril lisandub maks', 'Väikeriik, kelle ostumaht maailmaturuhinda ei mõjuta, kehtestab impordile protsendilise tollimaksu. Täieliku hinnaülekande korral tõuseb hind koduturul maksu võrra. Kohalikud tootjad müüvad rohkem ja tarbijad ostavad vähem. Riik saab maksutulu allesjäänud impordilt ning osa varem kasulikke tehinguid jääb ära.']
+          ['Kui piiril lisandub maks', 'Väikeriik, kelle ostumaht maailmaturuhinda ei mõjuta, kehtestab impordile protsendilise tollimaksu. Kui import jätkub ja kodumaine kaup on impordituga samaväärne, tõuseb kodumaine hind täieliku hinnaülekande korral maksu võrra. Tõusva pakkumis- ja langeva nõudluskõvera korral müüvad kohalikud tootjad rohkem ja tarbijad ostavad vähem. Riik saab maksutulu allesjäänud impordilt ning osa varem kasulikke tehinguid jääb ära.']
         ],
         formula: 'Tollitulu = tolliväärtus ühiku kohta × maksumäär × impordikogus pärast maksu',
         example: 'Tooli tolliväärtus on 50 eurot. Kümneprotsendiline toll lisab 5 eurot tooli kohta. Import väheneb tuhandelt toolilt kaheksasajale, mistõttu riik kogub 5 × 800 = 4000 eurot.',
-        trap: 'Maksu tasuja ja majandusliku koormuse kandja võivad erineda. Kui eksportija teeb hinnas järeleandmise, jääb osa koormusest tema kanda.',
+        trap: 'Maksu tasuja ja majandusliku koormuse kandja võivad erineda. Kui ostjariik on piisavalt suur, võib nõudluse vähenemine suruda välismaise müüja hinda alla. Sel juhul kannab ta osa maksukoormusest.',
         calc: ['Laua tolliväärtus on 120 eurot ja tollimäär 15%. Enne maksu imporditi 600 lauda, pärast 450. Kui suur on tollitulu?', 8100, '€', 'Ühelt laualt laekub 120 × 0,15 = 18 eurot. Pärast maksu imporditud 450 laualt koguneb 8100 eurot.'],
         quiz: ['Ülal kirjeldatud töökodades saab toodangut vabalt jagada. Kummal on suhteline eelis toolide valmistamisel?', ['Esimesel, sest seal valmib rohkem toole', 'Mõlemal on sama alternatiivkulu', 'Teisel, sest ühe tooli jaoks loobutakse väiksemast osast lauast'], 2, 'Esimeses töökojas maksab tool pool lauda. Teises maksab see veerand lauda. Teisel töökojal on toolide valmistamisel väiksem alternatiivkulu.'],
         apply: 'Sihtriik kehtestab mööblile tolli. Kuidas otsustaksid, kas teha edasimüüjale hinnasoodustust?',
@@ -188,8 +188,8 @@ window.STUDY.push(...[
         question: 'Euro nõrgeneb. Kas Rootsis müüva Eesti ettevõtte ühikukate kasvab tingimata?',
         parts: [
           ['Loe kursi ühikuid', 'Väljendame kurssi Rootsi kroonides ühe euro kohta. Kui euro eest saab varasema 12 krooni asemel 11, on euro krooni suhtes nõrgenenud. Eurohinna kroonideks teisendamisel korruta kursiga. Kroonide eurodeks teisendamisel jaga sama kursiga.'],
-          ['Kumb hind jääb paigale?', 'Kui hind püsib eurodes, muutub kaup Rootsi ostjale odavamaks ja müüdav kogus võib suureneda. Kui pood hoiab kroonihinna paigal, saab müüja iga müüdud eseme eest rohkem eurosid. Kroonides ostetud materjalid kallinevad samal ajal eurodes, mistõttu sõltub tulemus ka kulude valuutast.'],
-          ['Reaalne hinnakonkurents', 'Ostja võrdleb kodumaist ja imporditud toodet samas valuutas. Eesti kauba suhtelise hinna leidmiseks jaga selle kroonihind Rootsi konkureeriva kauba kroonihinnaga. Kui Eesti hinnad tõusevad Rootsi hindadest kiiremini, võib see euro nõrgenemisest saadud eelise kaotada. Laiemate hinnakorvide võrdlus annab reaalkursi ühe mõõdu.']
+          ['Kumb hind jääb paigale?', 'Kui hind püsib eurodes, muutub kaup Rootsi ostjale odavamaks ja müüdav kogus võib suureneda. Kui Eesti ettevõte müüb otse Rootsi ostjale püsiva kroonihinnaga ja vahetab laekumise kohe eurodeks, saab ta iga müüdud eseme eest rohkem eurosid. Kroonides ostetud materjalid kallinevad samal ajal eurodes, mistõttu sõltub tulemus ka kulude valuutast.'],
+          ['Reaalne hinnakonkurents', 'Ostja võrdleb kodumaist ja imporditud toodet samas valuutas. Eesti kauba suhtelise hinna leidmiseks jaga selle kroonihind Rootsi konkureeriva kauba kroonihinnaga. Kui Eesti hinnad tõusevad Rootsi hindadest kiiremini, võib see euro nõrgenemisest saadud eelise kaotada. Kui E on kroonide arv euro kohta ja võrreldavate ostukorvide hinnad on vastavalt Pₑ eurodes ja Pᵣ kroonides, on üks reaalkursi mõõt E × Pₑ / Pᵣ. Selle tõus tähistab siin Eesti korvi suhtelist kallinemist.']
         ],
         formula: 'Ühikukate eurodes = (kroonitulu − muutuvkulu kroonides) ÷ (SEK/EUR) − muutuvkulu eurodes',
         example: 'Lamp maksab 1320 krooni, kohalik tarne 120 krooni ja tootmine 75 eurot. Kursiga 12 on kate (1320 − 120) ÷ 12 − 75 = 25 eurot. Kursiga 10 on kate 45 eurot, kui kõik lepinguhinnad püsivad.',
@@ -204,8 +204,8 @@ window.STUDY.push(...[
         question: 'Kuidas võib riik aastaid välismaalt rohkem osta kui sinna müüa?',
         parts: [
           ['Jooksevkonto ulatub kaubast kaugemale', 'Maksebilanss koondab riigi residentide tehingud muu maailmaga kindlal perioodil. Jooksevkonto algab kaupade ja teenuste ekspordi ning impordi vahest. Lisa välismaalt saadud ja sinna makstud esmaste tulude vahe, sealhulgas palgad ja investeerimistulu. Seejärel lisa jooksvate siirete, näiteks rahaülekannete netosumma.'],
-          ['Tehingu teine pool', 'Kui ettevõte ostab välismaalt seadme ja saab välispangalt laenu, kajastub import jooksevkontol ja kohustise kasv finantskontol. Puudujääki võib katta ka varem kogutud välisvara müügiga. Eraldi kapitalikonto hõlmab muu hulgas kapitalisiirdeid. Tavapärased piiriülesed laenud ja aktsiatehingud kuuluvad finantskontole.'],
-          ['Säästud ja investeeringud', 'Rahvamajanduse sääst on kasutatav kogutulu, mis jääb pärast era- ja avalikku lõpptarbimist alles. Kui riigis investeeritakse rohkem, kui seal säästetakse, on jooksevkonto puudujäägis. See arvestuslik seos jätab lahtiseks põhjuse. Uus eksporditehas ja lühiajalise võlaga rahastatud tarbimisbuum võivad anda sama saldo.']
+          ['Tehingu teine pool', 'Kui ettevõte ostab välismaalt seadme ja saab välispangalt laenu, kajastub import jooksevkontol ja kohustise kasv finantskontol. Puudujääki võib katta ka varem kogutud välisvara müügiga. Eraldi kapitalikonto hõlmab muu hulgas kapitalisiirdeid. Kui finantskonto saldo on välisvarade netosoetus miinus väliskohustiste netokasv, võrdub see arvestusvigadeta jooksev- ja kapitalikonto saldode summaga.'],
+          ['Säästud ja investeeringud', 'Rahvamajanduse kogusääst on kasutatav kogutulu, mis jääb pärast era- ja avalikku lõpptarbimist alles. Koguinvesteeringud hõlmavad siin ka varude muutust. Kui riigis investeeritakse rohkem, kui seal säästetakse, on jooksevkonto puudujäägis. See arvestuslik seos jätab lahtiseks põhjuse. Uus eksporditehas ja lühiajalise võlaga rahastatud tarbimisbuum võivad anda sama saldo.']
         ],
         formula: 'Jooksevkonto saldo = netoeksport + esmase tulu netolaekumine + jooksvad netosiirded = kogusääst − koguinvesteeringud',
         example: 'Eksport on 90 ja import 100 miljonit eurot. Esmast tulu laekub netona 4 miljonit ja jooksvaid siirdeid makstakse netona 1 miljon. Saldo on 90 − 100 + 4 − 1 = −7 miljonit eurot.',
@@ -221,7 +221,7 @@ window.STUDY.push(...[
         parts: [
           ['Reeglid muudavad valikuid', 'Institutsioonid on ühiskonnas kehtivad formaalsed ja mitteametlikud reeglid ning nende jõustamise viisid. Kui müüja saab lepingu rikkumise korral mõistliku kuluga õigust nõuda, julgeb ta müüa ka tundmatule ostjale. See avardab turgu ning võib muuta uude tootmisse investeerimise tasuvaks.'],
           ['Mida ajalugu võimaldab?', 'USA ja Mehhiko piiril asuva Nogalese kahte poolt on kasutatud näitena sellest, kuidas lähedase geograafiaga piirkonnad võivad eri institutsioonide all areneda. Piir eraldab korraga paljusid reegleid, turge ja avalikke teenuseid. Üks selline võrdlus ei erista kohtusüsteemi mõju hariduse või transpordi mõjust.'],
-          ['Puuduv arengutee', 'Reformi mõju hindamiseks tahaksime teada, mis oleks samas linnas juhtunud reformita. Erinevuste vahe meetodis kasutame ligikaudse vastusena sarnase võrdluslinna muutust. Põhieeldus on paralleelsed trendid ehk reformita oleks näitaja mõlemas linnas muutunud võrdselt. Algne tase võib erineda.']
+          ['Puuduv arengutee', 'Reformi mõju hindamiseks tahaksime teada, mis oleks samas linnas juhtunud reformita. Erinevuste vahe meetodis kasutame ligikaudse vastusena sarnase võrdluslinna muutust. Põhieeldus on paralleelsed trendid ehk reformita oleks näitaja mõlemas linnas muutunud võrdselt. Algne tase võib erineda. Veel eeldame, et ettevõtjad ei reageerinud reformile juba enne algmõõtmist ja reform ei mõjutanud võrdluslinna.']
         ],
         formula: 'Hinnang reformi mõjule = muutus reformilinnas − muutus võrdluslinnas',
         example: 'Väljamõeldud ajalooandmetes kasvas registreeritud ettevõtete arv reformilinnas 80-lt 110-le ja võrdluslinnas 60-lt 72-le. Hinnang on (110 − 80) − (72 − 60) = 18 ettevõtet. Neist arvudest üksi ei selgu, kas eeldus kehtib.',

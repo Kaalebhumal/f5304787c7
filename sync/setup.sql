@@ -11,7 +11,7 @@ revoke all on schema academy_private from public, anon, authenticated, service_r
 create table if not exists academy_private.progress (
   singleton boolean primary key default true check (singleton),
   pairing_sha256 bytea not null check (pg_catalog.octet_length(pairing_sha256) = 32),
-  steps text[] not null default '{}' check (pg_catalog.cardinality(steps) <= 120),
+  steps text[] not null default '{}' check (pg_catalog.cardinality(steps) <= 160),
   tests integer[] not null default '{-1,-1,-1,-1,-1,-1}' check (pg_catalog.cardinality(tests) = 6),
   last_slug text not null default '',
   last_ms bigint not null default 0 check (last_ms >= 0),
@@ -50,12 +50,12 @@ drop policy if exists academy_read on academy_private.progress;
 drop policy if exists academy_merge on academy_private.progress;
 create policy academy_read on academy_private.progress for select to anon
   using (pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(
-    nullif(pg_catalog.current_setting('academy.request_key', true), ''), 'UTF8')));
+    nullif((select pg_catalog.current_setting('academy.request_key', true)), ''), 'UTF8')));
 create policy academy_merge on academy_private.progress for update to anon
   using (pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(
-    nullif(pg_catalog.current_setting('academy.request_key', true), ''), 'UTF8')))
+    nullif((select pg_catalog.current_setting('academy.request_key', true)), ''), 'UTF8')))
   with check (pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(
-    nullif(pg_catalog.current_setting('academy.request_key', true), ''), 'UTF8')));
+    nullif((select pg_catalog.current_setting('academy.request_key', true)), ''), 'UTF8')));
 
 create or replace function public.academy_sync(
   p_key text, p_steps text[], p_tests integer[], p_last text, p_at bigint
@@ -63,12 +63,11 @@ create or replace function public.academy_sync(
 language plpgsql
 volatile security invoker
 set search_path = ''
-set academy.request_key = ''
 as $sync$
 declare
   progress_row record;
   step_pattern constant text :=
-    '^(alused|andmed|klient|mikro|arvestus|pakkumine|turud|mootmine|turundus|makro|rahandus|finants|avalik|maailm|strateegia)-[1-4]-[cq]$';
+    '^((alused|andmed|klient|mikro|arvestus|pakkumine|turud|mootmine|turundus|makro|rahandus|finants|avalik|maailm|strateegia)-[1-4]|seminar-([1-9]|1[0-9]|20))-[cq]$';
   now_ms constant bigint := pg_catalog.floor(extract(epoch from pg_catalog.statement_timestamp()) * 1000)::bigint;
 begin
   -- 24 juhuslikku baiti annavad 32 base64url-märki. Vale võti ei lukusta rida.
@@ -88,7 +87,7 @@ begin
     raise sqlstate 'PT403' using message = 'Sidumisvõti ei kehti.';
   end if;
 
-  if p_steps is null or pg_catalog.cardinality(p_steps) > 120
+  if p_steps is null or pg_catalog.cardinality(p_steps) > 160
      or (pg_catalog.cardinality(p_steps) > 0 and
          (pg_catalog.array_ndims(p_steps) <> 1 or pg_catalog.array_lower(p_steps, 1) <> 1))
      or p_tests is null or pg_catalog.cardinality(p_tests) <> 6
@@ -132,6 +131,7 @@ begin
       last_slug = progress_row.last_slug, last_ms = progress_row.last_ms
   where s.singleton and (s.steps, s.tests, s.last_slug, s.last_ms)
     is distinct from (progress_row.steps, progress_row.tests, progress_row.last_slug, progress_row.last_ms);
+  perform pg_catalog.set_config('academy.request_key', '', true);
   return pg_catalog.jsonb_build_object(
     'steps', progress_row.steps, 'tests', progress_row.tests,
     'last', progress_row.last_slug, 'at', progress_row.last_ms

@@ -2,7 +2,7 @@ window.STUDY_EXAMS = [
   [
     [
       'alused', 1,
-      'Disainer saab teha laupäeval ühe töö. Plakati tasu on 280 € ja trükiproov maksab 60 €. Teise töö puhastulu oleks 195 €. Stuudio eest juba makstud 40 € ei saa kummagi valiku korral tagasi. Kui suur on plakati majanduslik eelis?',
+      'Disainer saab teha laupäeval ühe töö. Plakati tasu on 280 € ja trükiproov maksab 60 €. Teisest tööst jääks pärast selle lisakulusid 195 €. Stuudio eest juba makstud 40 € ei saa kummagi valiku korral tagasi. Kui suur on plakati majanduslik eelis?',
       ['−15 €', '25 €', '85 €'], 1,
       'Plakat jätab pärast trükiproovi 220 €. Parimast alternatiivist loobumine maksab 195 €, seega jääb eeliseks 25 €. Varasem stuudiomakse on mõlema valiku puhul sama.'
     ],
@@ -14,7 +14,7 @@ window.STUDY_EXAMS = [
     ],
     [
       'klient', 3,
-      'Tõlkebürool on müüa veel kaks tõlketundi. Tootetutvustuse tõlge jätab 30 minutiga 27 € katet ja lepingu tõlge tunniga 48 €. Mõlemat tööd jagub ja töövahetus aega ei võta. Millist segmenti tasub selleks ajaks eelistada?',
+      'Tõlkebürool on müüa veel kaks tõlketundi. Tootetutvustuse tõlge jätab 30 minutiga 27 € katet ja lepingu tõlge tunniga 48 €. Mõlemat tööd jagub ja ühelt tellimuselt teisele üleminek aega ei võta. Milline valik maksimeerib kahe tunni kogukatte?',
       ['Lepinguid, sest ühe tellimuse kate on suurem', 'Mõlemat võrdselt, sest aeg saab igal juhul täis', 'Tootetutvustusi, sest kahe tunniga jääb 12 € rohkem katet'], 2,
       'Nelja tootetutvustuse kate on 4 × 27 = 108 €. Kahe lepingu kate on 2 × 48 = 96 €. Kui piirav ressurss on töötund, määrab valiku kate tunni kohta.'
     ],
@@ -28,7 +28,7 @@ window.STUDY_EXAMS = [
   [
     [
       'mikro', 2,
-      'Piletihinna langetamine 14 eurolt 12 eurole tõi kontserdile 600 inimese asemel 720. Iga külastaja teenindamine maksab 7 €. Milline järeldus kehtib, kui muud kulud ei muutu?',
+      'Piletihinnaga 14 € müüdi 600 piletit, hinnaga 12 € müüdi teisele samalaadsele kontserdile 720 piletit. Iga ostja ostis ühe pileti ja tuli kohale. Iga külastaja teenindamine maksab 7 €. Milline järeldus kehtib, kui muud kulud ei muutu?',
       ['Käive ja kogukate kasvasid mõlemad', 'Käive kahanes 240 €, kogukate kasvas 600 €', 'Käive kasvas 240 €, kogukate kahanes 600 €'], 2,
       'Käive kasvas 8400 eurolt 8640 eurole. Ühikukate kahanes 7 eurolt 5 eurole, nii et kogukate langes 4200 eurolt 3600 eurole. Piisav koguse kasv käibe suurendamiseks ei pruugi säilitada kasumit.'
     ],
@@ -40,13 +40,13 @@ window.STUDY_EXAMS = [
     ],
     [
       'pakkumine', 2,
-      'Tootja tahab mõõta, kui palju lisab kohvi nime nägemine ostja maksevalmidusele. Milline katse eristab nime mõju kõige paremini?',
-      ['Võrrelda nimega mahekohvi ja nimeta tavakohvi samas kohvikus', 'Jagada ostjad juhuslikult kahte rühma ja näidata sama kohvi puhul ühele rühmale nime', 'Küsida nimega kohvi hinda püsiklientidelt ja nimeta kohvi hinda uutelt ostjatelt'], 1,
+      'Tootja tahab hinnata, kuidas kaubamärgi nägemine mõjutab ostja maksevalmidust sama kohvi eest. Milline katse eristab nime mõju kõige paremini?',
+      ['Võrrelda nimega mahekohvi ja nimeta tavakohvi samas kohvikus', 'Jagada ostjad juhuslikult kahte rühma, näidata nime ainult ühele ja mõõta mõlema maksevalmidust samal viisil', 'Küsida nimega kohvi hinda püsiklientidelt ja nimeta kohvi hinda uutelt ostjatelt'], 1,
       'Sama kohv ja samad tingimused jätavad kavandatud erinevuseks nime nähtavuse. Juhuslik rühmadesse jagamine aitab tasakaalustada ostjate varasemaid eelistusi.'
     ],
     [
       'mikro', 1,
-      'Kohalikul marjaturul on päevane nõudlus kilogrammides 200 − 10P ja pakkumine 20 + 5P, kus P on kilohind eurodes. Mis juhtub hinnaga 10 € kilogrammi eest, kui hind saab vabalt muutuda?',
+      'Kohalikul marjaturul on päevane nõudlus kilogrammides 200 − 10P ja pakkumine 20 + 5P, kus P on kilohind eurodes. Milline on olukord kilohinna 10 € juures ja mis suunas tekib surve hinda muuta?',
       ['Tekib 30 kg ülejääk ja surve hinda langetada', 'Tekib 20 kg puudujääk ja surve hinda tõsta', 'Tekib 30 kg puudujääk ja surve hinda tõsta'], 2,
       'Ostjad soovivad 100 kg ja müüjad pakuvad 70 kg. Nõudlus ületab pakkumist 30 kg võrra. Hinna tõustes nõutav kogus väheneb ja pakutav kogus suureneb kuni tasakaaluni hinnaga 12 €.'
     ]
@@ -54,7 +54,7 @@ window.STUDY_EXAMS = [
   [
     [
       'turud', 3,
-      'Kaks kino otsustavad eraldi, kas teha kupongikampaania. Ilma kampaaniata teenib kumbki 900 €. Kui kampaania teeb üks kino, teenib see 1050 € ja teine 600 €. Kui mõlemad teevad kampaania, teenib kumbki 720 €. Milline on Nashi tasakaal ühekordses mängus?',
+      'Kaks kino valivad ühel ajal teineteise otsust teadmata, kas teha kupongikampaania. Ilma kampaaniata teenib kumbki 900 €. Kui kampaania teeb üks kino, teenib see 1050 € ja teine 600 €. Kui mõlemad teevad kampaania, teenib kumbki 720 €. Milline on Nashi tasakaal ühekordses mängus?',
       ['Mõlemad teevad kampaania', 'Kumbki ei tee kampaaniat', 'Täpselt üks teeb kampaania'], 0,
       'Kui teine loobub, on kampaania kasulikum, sest 1050 ületab 900. Kui teine osaleb, ületab 720 eurot 600 eurot. Kumbki ei võida üksi loobudes, kuigi ühine loobumine annaks kummalegi suurema kasumi.'
     ],
@@ -66,7 +66,7 @@ window.STUDY_EXAMS = [
     ],
     [
       'turundus', 3,
-      'Uue tellija esimese ostu kate on 18 €. Täpselt aasta pärast ostab ta 55% tõenäosusega veel korra ja jätab siis 30 € katet. Diskontomäär on 10% ja kliendi hankimine maksab täna 31 €. Kui suur on oodatav nüüdisväärtus pärast hankekulu?',
+      'Uue tellija tänase ostu kate on 18 €. Täpselt aasta pärast ostab ta 55% tõenäosusega veel korra ja jätab siis 30 € katet. Teisi oste ei tule. Diskontomäär on 10% ja kliendi hankimine maksab täna 31 €. Kui suur on oodatav nüüdisväärtus pärast hankekulu?',
       ['−13 €', '3,50 €', '2 €'], 2,
       'Teise ostu oodatav kate on 0,55 × 30 = 16,50 €. Selle tänane väärtus on 16,50 ÷ 1,10 = 15 €. Kahe ostuvõimaluse väärtusest lahuta hankekulu üks kord. Alles jääb 18 + 15 − 31 = 2 €.'
     ],
@@ -86,7 +86,7 @@ window.STUDY_EXAMS = [
     ],
     [
       'rahandus', 3,
-      'Riik tellib juurde ehitustöid. Kõik kohalikud brigaadid on juba hõivatud ja ettevõtted lükkavad osa eramajade ehitust edasi. Miks võib lihtne kulutuste kordaja SKP kasvu üle hinnata?',
+      'Riik tellib juurde ehitustöid. Kõik kohalikud brigaadid on juba hõivatud ja ettevõtted lükkavad osa eramajade ehitust edasi. Miks võib lihtne kulutuste kordaja selle perioodi reaalse SKP kasvu üle hinnata?',
       ['Ehitustöid saab SKPs arvestada alles pärast hoone müüki', 'Kõik riigi tellitud tööd vähendavad majapidamiste sääste sama summa võrra', 'Osa riigi tellimustest asendab varem kavandatud eratöid'], 2,
       'Kordaja lihtversioon eeldab, et suurenenud nõudluse rahuldamiseks jagub vabu ressursse ja muud ostud ei vähene. Siin jääb osa erasektori töid samal perioodil tegemata.'
     ],
@@ -99,8 +99,8 @@ window.STUDY_EXAMS = [
     [
       'rahandus', 2,
       'Intressitõusu järel väheneb järelmaksuga müüdavate diivanite tellimuste arv. Milline tähelepanek toetaks kõige otsesemalt oletust, et põhjuseks on kallim rahastamine?',
-      ['Kõigis müügikanalites vähenes samal ajal veebikülastuste arv', 'Sama diivani kuumakse tõusis ja tellimusi jäi vähemaks eeskätt järelmaksu valinud ostjate seas', 'Kõige rohkem kallines tootjal puidu sisseost'], 1,
-      'Suurem kuumakse muudab järelmaksu kasutavate klientide ostuotsust vahetult. Võrdlus kohe tasuvate ostjatega aitab hinnata selle kanali rolli, kuigi rühmade erinevused võivad samuti tulemust mõjutada.'
+      ['Kõigis müügikanalites vähenes samal ajal veebikülastuste arv', 'Sama diivani kuumakse tõusis muutumatu tähtaja ja sissemakse juures ning eeskätt vähenes järelmaksuga tellimuste arv', 'Kõige rohkem kallines tootjal puidu sisseost'], 1,
+      'Sama tähtaja ja sissemaksega lepingu suurem kuumakse muudab järelmaksu ostjale kallimaks. Võrdlus kohe tasuvate ostjatega aitab hinnata selle kanali rolli, kuigi rühmade erinevused võivad samuti tulemust mõjutada.'
     ]
   ],
   [
@@ -112,7 +112,7 @@ window.STUDY_EXAMS = [
     ],
     [
       'maailm', 3,
-      'Veinimaja impordib 400 000 € eest villimisliini ja rahastab kogu ostu välispanga uue laenuga. Milline on nende kahe tehingu vahetu mõju riigi maksebilansile?',
+      'Kodumaine veinimaja impordib 400 000 € eest villimisliini ja rahastab kogu ostu uue laenuga välisriigis tegutsevalt mitteresidendist pangalt. Milline on nende kahe tehingu vahetu mõju riigi maksebilansile?',
       ['Jooksevkonto saldo väheneb ja väliskohustised suurenevad', 'Jooksevkonto saldo ei muutu, sest laen ja ost on võrdsed', 'Jooksevkonto saldo suureneb laenu laekumisel'], 0,
       'Seadme import vähendab jooksevkonto saldot 400 000 €. Sama suur laen suurendab väliskohustisi finantskontol. Laekunud laenusumma ei ole kaupade ega teenuste eksporditulu.'
     ],
@@ -124,7 +124,7 @@ window.STUDY_EXAMS = [
     ],
     [
       'maailm', 4,
-      'Ühes maakonnas lihtsustus ettevõtte registreerimine. Seal kasvas uute firmade arv 8 võrra, võrdlusmaakonnas vähenes see 5 võrra. Varasemad trendid olid sarnased. Milline on erinevuste vahe hinnang, kui muud vajalikud eeldused kehtivad?',
+      'Ühes maakonnas lihtsustus ettevõtte registreerimine. Võrreldes reformieelse aastaga kasvas seal järgmisel aastal uute firmade arv 8 võrra, võrdlusmaakonnas vähenes see 5 võrra. Varasemad trendid olid sarnased. Milline on reformi hinnanguline mõju erinevuste erinevuse meetodil, kui vajalikud eeldused kehtivad?',
       ['3 lisandunud firmat', '8 lisandunud firmat', '13 lisandunud firmat'], 2,
       'Reformita oleks ka esimeses maakonnas oodata viie firma võrra väiksemat tulemust. Tegelik muutus ületas seda 8 − (−5) = 13 võrra. Tõlgendus eeldab muu hulgas, et reform ei mõjutanud võrdlusmaakonda.'
     ]
@@ -150,13 +150,13 @@ window.STUDY_EXAMS = [
     ],
     [
       'pakkumine', 4,
-      'Tootja valib kuuks ühe müügikanali. Oma poes müüks ta 140 toodet ühikukattega 18 € ja kanali püsikuluga 900 €. Edasimüüja ostaks 210 toodet ühikukattega 10 € ja selle kanali püsikulu oleks 300 €. Kumb valik jätab tootjale rohkem raha?',
+      'Tootja valib kuuks ühe müügikanali ja kannab ainult valitud kanali püsikulu. Oma poes müüks ta 140 toodet ühikukattega 18 € ja kanali püsikuluga 900 €. Edasimüüja ostaks 210 toodet ühikukattega 10 € ja selle kanali püsikulu oleks 300 €. Kumb valik annab pärast kanali püsikulu mahaarvamist suurema tulemuse?',
       ['Oma poes jääb 420 € rohkem', 'Edasimüüja kaudu jääb 180 € rohkem', 'Edasimüüja kaudu jääb 600 € rohkem'], 1,
       'Oma poe tulemus on 140 × 18 − 900 = 1620 €. Edasimüüja puhul on see 210 × 10 − 300 = 1800 €. Pärast kummagi valikuga kaasnevat püsikulu on edasimüüja eelis 180 €.'
     ],
     [
       'turundus', 4,
-      'Juhuslikus katses ostis 2000 reklaami saanud inimesest 180 ja 1000 kontrollrühma liikmest 70. Iga ostja jättis 16 € katet. Reklaam maksis 540 €. Milline on kampaania hinnanguline lisatulemus reklaami saanud rühmas?',
+      'Juhuslikus katses ostis reklaamirühma määratud 2000 inimesest 180 ja kontrollrühma määratud 1000 inimesest 70. Iga ostja jättis 16 € katet. Reklaam maksis 540 €. Milline on kampaania hinnanguline lisatulemus reklaamirühmas pärast reklaamikulu?',
       ['100 €', '−220 €', '1220 €'], 0,
       'Ostumäärad olid 9% ja 7%. Kahe protsendipunkti suurune vahe tähendab 2000 inimese seas hinnanguliselt 40 lisaostjat. Nende kate miinus reklaamikulu on 40 × 16 − 540 = 100 €. Rühmade suurused erinevad, mistõttu ostjate arvude otsene lahutamine eksitab.'
     ],
@@ -168,9 +168,9 @@ window.STUDY_EXAMS = [
     ],
     [
       'finants', 3,
-      'Talvekauba maaletooja peab valima teise tootesarja. Kahe kandidaadi oodatav kate ja eraldi mõõdetud riski tase on võrdsed. Milline valik vähendaks tõenäolisemalt kogu ettevõtte tulemuse kõikumist?',
-      ['Mõlemad valikud hajutavad riski samavõrra, sest kummagi eraldi mõõdetud risk on sama', 'Sari, mille müük kasvab koos põhitootega külmadel talvedel', 'Sari, mille müük paraneb enamasti just pehmetel talvedel, kui põhitoode müüb halvasti'], 2,
-      'Ühe sarja nõrk tulemus võib teise tugeva tulemusega osaliselt tasanduda. Ühise riski määrab lisaks kummagi sarja kõikumisele ka see, kui sageli liiguvad nende tulemused samas suunas.'
+      'Talvekauba maaletooja peab valima teise tootesarja. Kahe kandidaadi oodatav kogukate ja kogukatte standardhälve on võrdsed. Milline valik vähendaks tõenäolisemalt kogu ettevõtte tulemuse kõikumist?',
+      ['Mõlemad valikud hajutavad riski samavõrra, sest kummagi eraldi mõõdetud risk on sama', 'Sari, mille kate kasvab külmadel talvedel koos põhitoote kattega', 'Sari, mille kate suureneb pehmetel talvedel, kui põhitoote kate kahaneb'], 2,
+      'Ühe sarja nõrk tulemus võib teise tugeva tulemusega osaliselt tasanduda. Seda koosliikumist mõõdab kovariatsioon. Kahe sarja kogukatte dispersioon on nende dispersioonide summa pluss kahekordne kovariatsioon. Mida väiksem on samade üksikriskide juures kovariatsioon, seda väiksem on kogurisk.'
     ],
     [
       'avalik', 1,
