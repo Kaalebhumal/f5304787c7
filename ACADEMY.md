@@ -16,7 +16,7 @@ Open the academy over HTTPS and use **Seo seadmed**. The first device needs a de
 
 The endpoint accepts only the 120 completion flags, the best scores for the six assessments and a timestamped identifier of the last answered lesson. Merge is additive. The home link continues from that lesson or advances and wraps to the next unfinished one. The app checks at startup, on return, when going online, on new answers, and every 30 seconds in the visible academy. Reopen an offline device online to let it send pending results. Notes, figures, project drafts and legacy courses stay local. The offline preview supports explicit OP1 progress transfer only.
 
-Use a dedicated project and leave `academy_private` unexposed. The browser only accepts a publishable API key. The RPC verifies the separate pairing secret, uses a single locked row, and grants no direct table access. A rerun with a different secret fails rather than overwriting progress. Never add personalized SQL, actual device codes or credentials to this repository.
+Use a dedicated project and leave `academy_private` unexposed. The browser only accepts a publishable API key. The RPC runs with invoker rights. RLS checks the separate, function-scoped pairing key before the one row is locked. The anonymous role can only use the progress columns with a valid key. It cannot retrieve or replace the stored verifier. A rerun with a different secret fails rather than overwriting progress. Never add personalized SQL, actual device codes or credentials to this repository.
 
 ## Maintained files
 

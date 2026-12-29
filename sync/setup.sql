@@ -40,27 +40,49 @@ begin
 end;
 $setup$;
 
+-- Sisendi võti on nähtav ainult funktsiooni kestel. Tabeli kontrollväärtust
+-- ega kirje tunnust ei saa klient muuta. Funktsioon ei päri omaniku õigusi.
+grant usage on schema academy_private to anon;
+grant select (singleton, steps, tests, last_slug, last_ms),
+      update (steps, tests, last_slug, last_ms)
+  on academy_private.progress to anon;
+drop policy if exists academy_read on academy_private.progress;
+drop policy if exists academy_merge on academy_private.progress;
+create policy academy_read on academy_private.progress for select to anon
+  using (pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(
+    nullif(pg_catalog.current_setting('academy.request_key', true), ''), 'UTF8')));
+create policy academy_merge on academy_private.progress for update to anon
+  using (pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(
+    nullif(pg_catalog.current_setting('academy.request_key', true), ''), 'UTF8')))
+  with check (pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(
+    nullif(pg_catalog.current_setting('academy.request_key', true), ''), 'UTF8')));
+
 create or replace function public.academy_sync(
   p_key text, p_steps text[], p_tests integer[], p_last text, p_at bigint
 ) returns jsonb
 language plpgsql
-volatile security definer
+volatile security invoker
 set search_path = ''
+set academy.request_key = ''
 as $sync$
 declare
-  progress_row academy_private.progress%rowtype;
+  progress_row record;
   step_pattern constant text :=
     '^(alused|andmed|klient|mikro|arvestus|pakkumine|turud|mootmine|turundus|makro|rahandus|finants|avalik|maailm|strateegia)-[1-4]-[cq]$';
   now_ms constant bigint := pg_catalog.floor(extract(epoch from pg_catalog.statement_timestamp()) * 1000)::bigint;
 begin
   -- 24 juhuslikku baiti annavad 32 base64url-märki. Vale võti ei lukusta rida.
+  if current_user <> 'anon' or not pg_catalog.row_security_active('academy_private.progress'::regclass) then
+    raise sqlstate 'PT403' using message = 'Kontrolli andmebaasi juurdepääsu.';
+  end if;
   if p_key is null or pg_catalog.octet_length(p_key) <> 32 or p_key collate "C" !~ '^[A-Za-z0-9_-]{32}$' then
     raise sqlstate 'PT403' using message = 'Sidumisvõti ei kehti.';
   end if;
   -- Kahe seadme samaaegse kirjutuse korral liidab teine oma tulemused esimese omadega.
-  select s.* into progress_row
+  perform pg_catalog.set_config('academy.request_key', p_key, true);
+  select s.steps, s.tests, s.last_slug, s.last_ms into progress_row
   from academy_private.progress as s
-  where s.singleton and s.pairing_sha256 = pg_catalog.sha256(pg_catalog.convert_to(p_key, 'UTF8'))
+  where s.singleton
   for update;
   if not found then
     raise sqlstate 'PT403' using message = 'Sidumisvõti ei kehti.';
