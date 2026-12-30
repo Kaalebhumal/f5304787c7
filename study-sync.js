@@ -47,14 +47,15 @@ function createModel(slugs,limits,order=slugs){
  // Explicit, portable, versioned progress copy for offline use. No account or notes.
  function pack(p){
   if(!valid(p))throw Error('invalid progress');
+  const advanced=p.steps.some(k=>k.startsWith('econ-'));
   const extended=p.steps.some(k=>k.startsWith('seminar-'));
-  const bits=keys.slice(0,extended?160:120).map(k=>+p.steps.includes(k)).join('');
+  const bits=keys.slice(0,advanced?176:extended?160:120).map(k=>+p.steps.includes(k)).join('');
   const flags=bits.match(/.{4}/g).map(s=>parseInt(s,2).toString(16)).join('');
-  return [extended?'OP2':'OP1',flags,p.tests.map(n=>n+1).join(''),slugs.indexOf(p.last)+1,p.at].join('-');
+  return [advanced?'OP3':extended?'OP2':'OP1',flags,p.tests.map(n=>n+1).join(''),slugs.indexOf(p.last)+1,p.at].join('-');
  }
  function unpack(text){
   const code=text.trim();
-  if(!/^(?:OP1-[0-9a-f]{30}|OP2-[0-9a-f]{40})-[0-5]{5}[0-9]-\d{1,2}-\d{1,16}$/.test(code)) throw Error('invalid copy');
+  if(!/^(?:OP1-[0-9a-f]{30}|OP2-[0-9a-f]{40}|OP3-[0-9a-f]{44})-[0-5]{5}[0-9]-\d{1,2}-\d{1,16}$/.test(code)) throw Error('invalid copy');
   const [,flags,scores,index,time]=code.split('-');
   const bits=Array.from(flags,c=>parseInt(c,16).toString(2).padStart(4,'0')).join('');
   const result={steps:keys.filter((k,i)=>bits[i]==='1'),tests:Array.from(scores,c=>+c-1),last:+index?slugs[+index-1]:'',at:+time};
@@ -185,7 +186,7 @@ function install({model,read,accept,persistent}){
   box.innerHTML=`
    <div class="ma-head"><h2 id="ma-title">Õpitulemused</h2><button id="ma-close" type="button" aria-label="Sulge">×</button></div>
    <div class="ma-state" id="ma-message" role="status"></div>
-   <p>Seadmed ühendavad 60 õppetüki ja 20 seminari lahendatud arvutus- ning valikülesanded, viimase õpikoha ja kuue testi parimad tulemused. Märkmed ja rahasummad jäävad seadmesse.</p>
+   <p>Seadmed ühendavad 60 põhitunni, 8 ökonomeetriatunni ja 20 seminari lahendatud arvutus- ning valikülesanded, viimase õpikoha ja kuue testi parimad tulemused. Märkmed ja rahasummad jäävad seadmesse.</p>
    <form id="ma-pair-form" autocomplete="off">
     <label for="ma-pair">Seadmete sidumiskood</label>
     <p>Kasuta mõlemas seadmes sama isiklikku MA1-koodi. Juba seotud seadmes vali „Kopeeri sidumiskood“.</p>
@@ -214,7 +215,7 @@ function install({model,read,accept,persistent}){
     <p>Kopeeri õpiseis ja kleebi see teises seadmes siia. See on ühekordne koopia. Varasemad tulemused jäävad alles.</p>
     <button id="ma-export">Kopeeri õpiseis</button>
     <label for="ma-import">Teise seadme õpiseis</label>
-    <input id="ma-import" type="text" autocomplete="off" maxlength="80" placeholder="OP1-… või OP2-…" autocapitalize="off" spellcheck="false">
+    <input id="ma-import" type="text" autocomplete="off" maxlength="80" placeholder="OP1-…, OP2-… või OP3-…" autocapitalize="off" spellcheck="false">
     <button id="ma-merge">Liida tulemused</button>
     <div id="ma-result" role="status"></div>
    </details>`;

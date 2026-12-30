@@ -22,7 +22,7 @@ test('Fifteen subjects, each with four complete lessons and public readings',()=
   assert.equal(c.lessons.length,4);assert.ok(c.reading.length>=2);
   for(const [name,url] of c.reading){assert.ok(name.length>3);assert.equal(new URL(url).protocol,'https:');}
   for(const l of c.lessons){
-   assert.equal(l.parts.length,3);for(const [title,words] of l.parts)assert.ok(title&&words.length>65,l.title);
+   assert.ok(l.parts.length>=3);for(const [title,words] of l.parts)assert.ok(title&&words.length>65,l.title);
    assert.ok(l.question&&l.formula&&l.example&&l.trap&&l.apply&&l.model);
    assert.equal(l.calc.length,4);assert.ok(Number.isFinite(l.calc[1]));
    check(...l.quiz);

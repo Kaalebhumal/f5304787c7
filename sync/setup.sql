@@ -11,7 +11,7 @@ revoke all on schema academy_private from public, anon, authenticated, service_r
 create table if not exists academy_private.progress (
   singleton boolean primary key default true check (singleton),
   pairing_sha256 bytea not null check (pg_catalog.octet_length(pairing_sha256) = 32),
-  steps text[] not null default '{}' check (pg_catalog.cardinality(steps) <= 160),
+  steps text[] not null default '{}' check (pg_catalog.cardinality(steps) <= 176),
   tests integer[] not null default '{-1,-1,-1,-1,-1,-1}' check (pg_catalog.cardinality(tests) = 6),
   last_slug text not null default '',
   last_ms bigint not null default 0 check (last_ms >= 0),
@@ -67,7 +67,7 @@ as $sync$
 declare
   progress_row record;
   step_pattern constant text :=
-    '^((alused|andmed|klient|mikro|arvestus|pakkumine|turud|mootmine|turundus|makro|rahandus|finants|avalik|maailm|strateegia)-[1-4]|seminar-([1-9]|1[0-9]|20))-[cq]$';
+    '^((alused|andmed|klient|mikro|arvestus|pakkumine|turud|mootmine|turundus|makro|rahandus|finants|avalik|maailm|strateegia)-[1-4]|seminar-([1-9]|1[0-9]|20)|econ-[1-8])-[cq]$';
   now_ms constant bigint := pg_catalog.floor(extract(epoch from pg_catalog.statement_timestamp()) * 1000)::bigint;
 begin
   -- 24 juhuslikku baiti annavad 32 base64url-märki. Vale võti ei lukusta rida.
@@ -87,7 +87,7 @@ begin
     raise sqlstate 'PT403' using message = 'Sidumisvõti ei kehti.';
   end if;
 
-  if p_steps is null or pg_catalog.cardinality(p_steps) > 160
+  if p_steps is null or pg_catalog.cardinality(p_steps) > 176
      or (pg_catalog.cardinality(p_steps) > 0 and
          (pg_catalog.array_ndims(p_steps) <> 1 or pg_catalog.array_lower(p_steps, 1) <> 1))
      or p_tests is null or pg_catalog.cardinality(p_tests) <> 6

@@ -5,55 +5,126 @@ const course=(id,title,goal,reading,lessons)=>({id,title,goal,reading,lessons});
 const L=(title,question,parts,formula,example,trap,calc,quiz,apply,model)=>({title,question,parts,formula,example,trap,calc,quiz,apply,model});
 const os=(title,path)=>['OpenStax · '+title,'https://openstax.org/books/'+path];
 window.STUDY.push(
-course('andmed','Matemaatika ja statistika','Leia mudeli parim lahendus, arvesta määramatusega ja tunnista, millal andmetest jääb väheks.',[
+course('andmed','Matemaatika ja statistika','Jälgi ühe fotostuudio otsuseid. Kuidas hinnata e-poe tulemusi, valida hinda ja otsustada, kui palju võib küsitluse vastuseid usaldada?',[
+['OpenIntro · Simpsoni paradoks, lk 52–53','https://www.openintro.org/go/?id=biostat0#page=52'],
+['Stanford Encyclopedia of Philosophy · Millal võrrelda rühmi ja millal tervikut?','https://plato.stanford.edu/entries/paradox-simpson/'],
 os('Funktsiooni maksimum ja miinimum','calculus-volume-1/pages/4-7-applied-optimization-problems'),
 os('Tõenäosuse põhimõisted','introductory-statistics-2e/pages/3-1-terminology'),
 os('Osakaalu usaldusvahemik','introductory-statistics-2e/pages/8-3-a-population-proportion')],[
-L('Millist keskmist usaldada?','Kas veebipood paranes, kui mõlemal seadmel osteti sagedamini, aga üldine ostumäär langes?',[
-['Mida üks vaatlus tähistab?','Enne keskmise leidmist otsusta, kas loendad inimesi, külastusi või tellimusi. Kui sama inimene tuleb viis korda ja ostab korra, on tema külastuste ostumäär 20%, inimeste oma selles üheliikmelises rühmas 100%. Mõlemad vastavad oma küsimusele.'],
-['Kaal tuleb nimetajast','Kogu poe ostumäära leiad kõigi ostuga lõppenud külastuste ja kõigi külastuste suhtena. Sama tulemuse saad rühmade määrade kaalumisel nende külastuste osakaaluga. Lihtkeskmine annaks 100 ja 900 külastusega rühmale kummalegi poole kaalust. Kogu poe määra arvutamisel on nende kaalud 0,1 ja 0,9.'],
-['Kui koosseis muutub','Arvuta mõlema perioodi tulemus ka esimese perioodi kaaludega. Nii eraldad koosseisu muutuse rühmasisestest muutustest. Kui koondpilt läheb rühmadega vastassuunas, on see Simpsoni paradoksi näide. Põhjust tuleb siiski eraldi uurida.']],
-'Koondmäär = Σ (rühma osakaal × rühma määr). Märk Σ käsib tulemused kokku liita.',
-'Esimesel kuul tehakse arvutist 900 ja telefonist 100 külastust. Ostuga lõpeb neist vastavalt 10% ja 2%. Kokku on ostuga külastusi 90 + 2 = 92 ehk 9,2%. Teisel kuul on määrad 11% ja 3%, külastusi vastavalt 100 ja 900. Kokku 11 + 27 = 38 ehk 3,8%. Vanade kaaludega oleks määr 0,9 × 11% + 0,1 × 3% = 10,2%. Rühmasisene paranemine andis juurde ühe protsendipunkti ja koosseisu muutus võttis ära 6,4 protsendipunkti.',
-'Protsendipunkt mõõdab kahe protsendi vahet. Tõus 2%-lt 3%-le on üks protsendipunkt ehk suhteliselt 50%.',
-['Esimesest kanalist tuli 800 inimest ja ostis 4%. Teisest kanalist tuli veel 200 inimest, kellest ostis 14%. Keegi ei tulnud mõlemast kanalist. Mitu protsenti kõigist ostis?',6,'%','32 + 28 = 60. Jaga 60 tuhandega ja korruta sajaga.'],
-['Kuidas võrrelda kahte kuud sama kanalijaotuse korral?',['Jaga määrade summa kahega.','Kasuta mõlemas kuus samu kanalikaale.','Jäta suurem kanal välja.'],1,'Ühised kaalud hoiavad koosseisu paigal. Eraldi tuleb põhjendada, miks valitud jaotus küsimusele sobib.'],
-'Millal sobib tüüpilise ostu kirjeldamiseks mediaan paremini kui aritmeetiline keskmine?',
-'Järjesta ostud 10, 11, 12, 13 ja 454 eurot. Keskmine on 100, keskmisel kohal olev ost 12 eurot. Tüüpilist ostusummat kirjeldab siin paremini mediaan. Klientide võrdlemiseks koonda esmalt iga kliendi ostud. Kogukäibe arvutamisel on tarvis keskmist ja ostude arvu.'),
-L('Kasumifunktsioon ja tuletis','Kas kõige suurema käibega hind on ka parim hind?',[
-['Ehita funktsioon','Olgu p hind ja q ostetav kogus. Kirjuta esmalt üles, kuidas üks teist mõjutab. Lineaarne nõudlus q = a − bp tähendab, et hind null annaks mudelis a ühikut ning iga lisanduv euro vähendab kogust b võrra. Väljaspool vaadeldud hinnavahemikku võib mudel eksida.'],
-['Kuhu kasum liigub?','Kui tüki muutuvkulu on c ja püsikulu F, korruta iga ühiku kate müüdud kogusega ning lahuta püsikulu. Saad ruutfunktsiooni. Tuletis näitab, kui kiiresti muutub kasum hinna väga väiksel tõstmisel. Ava sulud ja saad π = −bp² + (a + bc)p − ac − F. Kui p kasvab h võrra, on ruudu muutus (p + h)² − p² = 2ph + h². Jaga h-ga ja lase h-l läheneda nullile. Alles jääb 2p. Lineaarliikme tuletis on selle kordaja ja konstandi oma null.'],
-['Kontrolli lahendit','Sisemises tipus on tuletis null. Kui b on positiivne, on teine tuletis −2b ja kõver avaneb allapoole. Võrrandist π′ = 0 saad p = (a + bc)/(2b). Kontrolli, et nõudlus oleks mittenegatiivne. Võrdle ka lubatud hindade otspunkte ja hinda, millel nõudlus võrdub tootmisvõimsusega. Kui müüa saab vaid täisarvu tooteid, võrdle lähedasi teostatavaid valikuid.']],
-'π(p) = (p − c)(a − bp) − F  ·  π′(p) = a + bc − 2bp',
-'Kui q = 100 − 5p, c = 4 ja F = 50, on tuletis 120 − 10p. Hind 12 annab 40 ostu ning kasumi 270 €. Käibe tipp oleks hinnal 10 ja kasum siis 250 €. Rohkem müüdud ühikuid nõuab rohkem tootmiskulu.',
-'Hinnatõus ja müügilangus samas kuus ei tõesta veel nõudluskõvera kuju. Muutus võis tulla hooajast.',
-['Kui q = 120 − 4p ja ühikukulu on 6 €, leia kasumit maksimeeriv hind. Hinnad on lubatud 0–30 € ja tootmispiiri pole.',18,'€','120 + 4 × 6 − 8p = 0. Seega p = 18 ja q = 48.'],
-['Mis juhtub optimaalse hinnaga, kui suureneb ainult vältimatu püsikulu?',['Hind tõuseb sama palju.','Hind langeb.','Sama nõudluse ja ühikukulu korral jääb hind samaks.'],2,'Püsikulu nihutab kogu kasumikõverat allapoole. Tipp jääb sama hinna juurde, kuigi võib tekkida küsimus, kas tootmist jätkata.'],
-'Poe hinnalagi on 11 € ja arvutus andis tipuks 12 €. Kuidas teeksid otsuse?',
-'Kui kasum kasvab kuni hinnani 12 ja muid piire pole, on parim lubatud hind 11 €. Kontrolliksin ka müügimahtu, kulusid ja võimalust üldse turule tulla.'),
-L('Tõenäosus ja kliendi valik','Kui hea on müügivihje, mille tarkvara märgib paljulubavaks?',[
-['Kumba tingimust mõtled?','Võimalus saada märge ostja puhul erineb võimalusest olla ostja märke korral. Esimene võtab aluseks kõik päris ostjad. Teine võtab aluseks kõik märgitud inimesed. Müügiinimese aega aitab planeerida just teine.'],
-['Alusta sagedustest','Joonista tabel. Read on ostja ja mitteostja, veerud märgitud ja märkimata. Kanna esmalt sisse rühmade suurused. Korruta need vastava rühma märkimise tõenäosusega ja märgi ülejäänud inimesed teise veergu. Selline tabel teeb nähtavaks ka valepositiivsed.'],
-['Oodatav väärtus','Korruta iga võimaliku tulemuse rahaline väärtus selle tõenäosusega ja liida. Kui tahad hinnata kõne kasu, vajad just kõne tõttu lisanduva ostu tõenäosust. Ostja tunnuste äratundmisest üksi jääb väheks.']],
-'P(ost | märge) = märgitud ostjate arv / kõigi märgitute arv',
-'Tuhandest inimesest ostab sada. Süsteem märgib 80 ostjat ja ekslikult 90 mitteostjat. Ostja märkimise tõenäosus on 80 / 100 = 80%. Märgitud inimeste seas ostab 80 / 170 ehk umbes 47%. Kui ostjaid oleks tuhandest ainult 50 ja süsteem märgiks endiselt 80% ostjaid ning 10% teisi, oleks märgitute seas ostjaid 40 / (40 + 95) ehk 29,6%. Kui kõne lisab ostu tõenäosusele 4 protsendipunkti ja ostu kate on 50 €, on oodatav lisakate 2 € enne kõnekulu.',
-'Täpsus kogu andmestikus võib varjata seda, et mudel haruldasi ostjaid üldse ei leia.',
-['2000 huvilisest ostab 200. Süsteem märgib pooled ostjad ja 300 mitteostjat. Kui suur on ostjate osakaal märgitute seas?',25,'%','100 märgitud ostjat jagatud 400 märgitud inimesega annab 25%.'],
-['Kellele on kõne majanduslikult kasulikum, kui kate ja kõnekulu on võrdsed?',['Kelle ostutõenäosust kõne suurendab rohkem.','Kelle ostutõenäosus oli juba varem suurem.','Kelle ost on kindel isegi kõneta.'],0,'Huvi ennustamine ja sekkumise mõju on kaks erinevat ülesannet.'],
-'Kuidas testiksid seda oma müügimeeskonnas?',
-'Jagaksin sama hinnanguga sobivad kontaktid juhuslikult kõne ja tavaprotsessi vahel. Võrdleksin rühmade ostude katet inimese kohta sama perioodi jooksul ning lahutaksin lisakulu.'),
-L('Valim ja mõõtemääramatus','Kas 12% küsitletutest tähendab, et 12% linnaelanikest ostaks su toodet?',[
-['Kes võis vastata?','Üldkogum on rühm, mille kohta tahad järeldada. Valim on see osa, keda mõõtsid. Oma jälgijate küsitlus jätab kõrvale inimesed, kelleni sa veel jõudnud ei ole. Suurem jälgijate valim seda viga iseenesest ei lahenda.'],
-['Juhuslik kõikumine','Valimi osakaal p̂ on jah-vastuste arv jagatud sõltumatute vaatluste arvuga n. Selle kõikumist korduvates valimites mõõdab standardviga. Hinda seda valemiga √(p̂(1−p̂)/n). Sama osakaalu juures vähendab valimi neljakordistamine standardviga poole võrra.'],
-['Mida 95% tähendab?','Kui kordaksid sobivatel eeldustel valimi võtmist ja intervalli arvutamist väga palju kordi, kataks ligikaudu 95% vahemikke tegelikku osakaalu. Lihtsa normaaljaotuse lähendi korral kontrolli rusikareeglina, et nii jah- kui ka ei-vastuseid oleks vähemalt kümme. Väikeste arvude korral kasuta näiteks Wilsoni vahemikku.']],
-'Ligikaudne 95% usaldusvahemik = p̂ ± 1,96 × √(p̂(1 − p̂) / n)',
-'400 juhuslikult valitud inimese seas on 48 huvilist. Hinnang on 0,12, standardviga 0,0162 ja vahemik umbes 8,8–15,2%. Äriplaani koostades katseta ka vahemiku alumist piiri. Seejärel kontrolli päris tellimustega, kui sageli huvist saab ost.',
-'Usaldusvahemik ei paranda kallutatud valikut ega seda, kui huvi küsimus mõõdab viisakust.',
-['Sõltumatu juhuvalimi suurus on 400 ja pool vastas jah. Kui suur on ligikaudse 95% vahemiku poollaius protsendipunktides ühe komakohaga?',4.9,'pp','√(0,5 × 0,5 / 400) = 0,025. Korruta 1,96 ja seejärel sajaga.'],
-['Milline muudatus vähendab enim valikunihet linnaelanike kohta järeldades?',['Küsi samas fänniklubis veel tuhandelt inimeselt.','Võta linnaelanikest tõenäosusvalim ja uuri mittevastamist.','Näita protsenti rohkemate komakohtadega.'],1,'Võimalus valimisse sattuda peab ulatuma uuritava rühmani. Ka juhuvalimis võib vastamata jätmine olla süstemaatiline.'],
-'Koosta üks parem küsimus kui „Kas ostaksid ilusat ja soodsat kotti?”.',
-'„Millal ostsid viimati poekoti ja palju selle eest maksid?” Küsimus mõõdab varasemat käitumist. Uue hinna proovimiseks võrdleksin järgmisena päris pakkumiste vastuvõttu.')
+L('Miks tuli aprillis 54 tellimust vähem?', 'Liis tegi oma fotostuudio e-poes tellimise lihtsamaks. Märtsis sai ta 92 tellimust, aprillis ainult 38. Kas ta peaks vana ostuvormi tagasi panema?',[
+['Mida Liis oma poe aruandest näeb?',`Liis müüb enda tehtud fotodega postkaarte. Varem tuli ostjal täita kaks lehekülge lahtreid. Aprilli algul asendas Liis need ühe lühikese vormiga. Samal ajal hakkas ta postkaarte tutvustama telefonis vaadatavates videotes.
+
+Kui tellimuste arv langes, oli Liisi esimene mõte, et äkki tuli aprillis poodi vähem rahvast. Ta vaatas külastuste arvu. Mõlemal kuul oli see täpselt 1000. Ta otsustab uurida, kui sageli lõppes üks poekülastus ostuga. Miks just külastus?
+
+Kujuta ette, et avad lõunapausil telefonis Liisi poe, vaatad kaarte ja paned lehe kinni. Õhtul tuled arvutist tagasi ja tellid ühe komplekti. Liis teenindas üht ostjat, aga poe aruandes on kaks külastust. Neist üks lõppes ostuga. Külastustest lõppes ostuga seega 50%. Kui küsida hoopis, kui suur osa selle näite inimestest lõpuks ostis, oleks vastus 100%. Statistikas nimetatakse seda, mille kohta tabelisse üks rida kirjutatakse, vaatlusühikuks. Kui iga rida tähistab külastust, on sinu kohta kaks rida. Kui iga rida tähistab klienti, on sinu kohta üks rida.
+
+Selles näites saab ühe külastuse jooksul esitada ühe tellimuse. Liis jagab tellimuste arvu külastuste arvuga. Tulemust nimetab ta ostumääraks. Märtsis oli see 92 ÷ 1000 ehk 9,2%. Aprillis oli see 38 ÷ 1000 ehk 3,8%. Liis avab nüüd aruande, kus on kirjas ka külastuseks kasutatud seade.`],
+['Kas telefonis oli raskem tellida?',`Liis kahtlustab, et uus vorm ei tööta väiksel ekraanil. Selle kontrollimiseks jagab ta kummagi kuu külastused kaheks. Kõigepealt võrdleb ta arvutikasutajate märtsi ja aprilli, seejärel teeb sama telefoniga. Vaata tabeli esimest rida. Kui 900 külastusest lõppes ostuga 90, siis osteti igal kümnendal külastusel.`,
+[['Kuu ja seade','Külastusi','Tellimusi','Ostumäär'],['Märts · arvuti','900','90','10%'],['Aprill · arvuti','100','11','11%'],['Märts · telefon','100','2','2%'],['Aprill · telefon','900','27','3%']],
+'Arvutis tõusis ostumäär 10%-lt 11%-le ning telefonis 2%-lt 3%-le. Mõlemal seadmel tähendas see üht ostu rohkem saja külastuse kohta.'],
+['Mis muutus siis, kui kõik külastused kokku liita?',`Vaata nüüd külastuste veergu. Märtsis tuli üheksa külastust kümnest arvutist, kus osteti üsna sageli. Aprillis tuli üheksa kümnest telefonist, kus osteti ka pärast paranemist palju harvemini.
+
+Kujutle, et asendame aruandes sada arvutikülastust saja telefonikülastusega. Aprilli määrade juures annaks sada arvutikülastust 11 tellimust ja sada telefonikülastust 3. Vahe on 8 tellimust. Märtsiga võrreldes oli aprillis selliseid sajaseid rühmi kaheksa. Nii võib jaotuse muutus üksi tähendada 8 × 8 ehk 64 tellimust vähem. Kuidas saab see vahe olla suurem kui tegelik langus? Selle juurde tuleme kohe tagasi.
+
+Aga miks ei võiks aprilli tulemuse leidmiseks lihtsalt võtta 11% ja 3% keskmist? Saaksime 7%. Sellega kujutaksime ette, et mõlemast seadmest tuli täpselt 500 külastust. Proovi allpool, mis juhtub, kui paned 500 asemele tegeliku arvu.`,null,null,'mix'],
+['Miks annab üks seade tulemusse suurema panuse?',`Aprillis tuli arvutist kümnendik külastustest. Seepärast läheb kogu poe tulemusse kümnendik arvuti ostumäärast ehk 0,1 × 11% = 1,1 protsendipunkti. Telefonist tuli üheksa kümnendikku külastustest. Sealt lisandub 0,9 × 3% = 2,7 protsendipunkti. Kokku saamegi 3,8%.
+
+Kümnendik ja üheksa kümnendikku on siin kaalud. Need näitavad, kui suure osa kõigist külastustest kumbki rühm moodustab. Sellist arvutust nimetatakse kaalutud keskmiseks. Sama tulemus tuli juba siis, kui jagasime kõik 38 tellimust tuhande külastusega.
+
+Siin paranes tulemus kummaski rühmas eraldi, kuid rühmade ühendamisel pöördus muutuse suund vastupidiseks. Seda nähtust nimetatakse Simpsoni paradoksiks.`]],
+'Poe ostumäär = ostuga lõppenud külastuste arv ÷ kõigi külastuste arv. Protsendi saamiseks korruta jagatis sajaga.',
+`Mis oleks juhtunud, kui aprillis oleks endiselt tulnud 900 külastust arvutist ja 100 telefonist? Aprilli ostumääradega oleks arvutist tulnud 900 × 0,11 = 99 tellimust ning telefonist 100 × 0,03 = 3. Kokku 102. Märtsis sai Liis sama jaotusega 92 tellimust.
+
+Nüüd saame kogu vahe lahti seletada. Kui jätta külastuste jaotus esialgu samaks, annavad paremad ostumäärad juurde 10 tellimust. Kui seejärel kasutada aprilli tegelikku jaotust, kaob neist arvestuslikult 64. Kokku 92 + 10 − 64 = 38. Esialgne küsimus 54 puuduva tellimuse kohta on vastatud.
+
+Kas vana vorm tagasi panna? Liis jätab selle praegu tegemata. Ta näeb, et mõlemal seadmel osteti sagedamini, kuid aprillis võisid poodi tulla ka teistsuguste ostusoovidega külastajad. Vormi mõju hindamiseks saaks ta samal ajal juhuslikult osale külastajatest näidata vana ja osale uut vormi, hoida iga inimese puhul versiooni samana ning võrrelda tulemusi kummalgi seadmel eraldi.`,
+'Telefonis tõusis ostumäär 2%-lt 3%-le. Kahe protsendi vahet mõõdetakse protsendipunktides, nii et tõus oli üks protsendipunkt. Suhtelise kasvu leidmiseks jaga see muutus algse 2%-ga. Saad ½ ehk 50%. Väide „ostumäär kasvas 50%“ võib seega tähendada vaid üht lisatellimust saja külastuse kohta.',
+['Mais tuli 800 külastust uudiskirjast ja 200 reklaamist. Uudiskirjast tulnud külastustest lõppes ostuga 4%, reklaamist tulnutest 14%. Mitu protsenti kõigist külastustest lõppes ostuga?',6,'%','Uudiskirjast saadi 800 × 0,04 = 32 tellimust ja reklaamist 200 × 0,14 = 28. Kokku 60 tellimust 1000 külastuse kohta ehk 6%.'],
+['Liis tahab teada, kuidas oleks ostumäär muutunud, kui seadmete osakaal oleks jäänud märtsiga samaks. Mida ta peab tegema?',['Võtma kummagi kuu kahe ostumäära lihtkeskmise.','Arvutama mõlema kuu tulemuse nii, nagu oleks 90% külastusi tulnud arvutist ja 10% telefonist.','Võrdlema ainult telefonist tehtud tellimuste arvu.'],1,'Märtsi jaotust kasutades jäävad rühmade suurused samaks. Arvutuses muutuvad üksnes kummagi seadme ostumäärad.'],
+'Liis sai aprillis vähem tellimusi. Kas sellest järeldub, et videoreklaam tekitas talle kahju? Kirjuta, mida sa juba tead ja millist võrdlust vajad.',
+'Tean, et aprillis tuli telefonist rohkem külastusi ja telefonis osteti harvem kui arvutis. Ma ei tea, kui palju oleks aprillis tellitud ilma reklaamita. Võrdleksin sarnaseid juhuslikult moodustatud rühmi, kellest vaid üks näeb reklaami. Lisatellimustest saadavast tulust lahutaksin nende täitmise kulud ja reklaamikulu. Järgmises tunnis vaatame, kui palju ühest müügist üldse üle jääb.'),
+
+L('Miks suurim müügitulu ei tähenda suurimat kasumit?', 'Liis tahab pakkuda uut postkaardikomplekti. Kümneeurose hinnaga ostaksid seda rohkemad inimesed. Mis põhjusel võiks ta ikkagi küsida 12 eurot?',[
+['Mida iga müük Liisile annab?',`Eelmises tunnis luges Liis kokku tellimusi. Nüüd peab ta otsustama, mis hinnaga panna müüki uus, väiksem komplekt. Ühe komplekti trükkimine ja pakkimine maksab 4 eurot. Lisaks tuleb uue kujunduse eest maksta 50 eurot, olgu tellimusi kümme või sada. Teeme õppimiseks lihtsustuse ja jätame ülejäänud tulud ja kulud kõrvale.
+
+Kümneeurosest müügist jääb pärast trükki ja pakkimist alles 6 eurot. Seda nimetatakse ühe komplekti katteks. Esmalt tuleb kattega tagasi teenida 50 eurot kujunduskulu. Alles pärast seda hakkab Liis kasumit teenima.
+
+Oletame, et Liis on eri hindadega pakkumisi katsetanud. Ta prognoosib, et 10 euro juures ostetaks 50 komplekti ja iga lisanduv euro vähendaks müüki viie komplekti võrra. Esialgu võtame selle oletuse arvutuse aluseks.`,
+[['Hind','Kogus','Müügitulu','Kasum'],['10 €','50','500 €','6 × 50 − 50 = 250 €'],['11 €','45','495 €','7 × 45 − 50 = 265 €'],['12 €','40','480 €','8 × 40 − 50 = 270 €'],['13 €','35','455 €','9 × 35 − 50 = 265 €']],
+'Hinnaga 12 € laekuks 20 € vähem kui hinnaga 10 €. Samas kuluks kümne komplekti võrra vähem trükile ja pakkimisele. Sääst oleks 40 €, nii et kasum kasvaks 20 €.'],
+['Kuidas saada sama vastus kõiki hindu läbi proovimata?',`Tabelis võitis 12 eurot. Ent Liis võiks küsida ka 11,90 või 12,20. Et võrrelda kõiki võimalusi korraga, kirjutame tabeli arvutuse lühidalt üles. Tähistame ühe komplekti hinda tähega p ja ostetavat kogust tähega q.
+
+Meie oletuse järgi kehtib q = 50 − 5 × (p − 10). Sulgudes on kirjas, kui palju küsitud hind kümnest eurost erineb. Kui p on 12, siis q = 50 − 5 × 2 = 40. Sulge avades saame sama seose lühemalt kujul q = 100 − 5p.
+
+Ühelt komplektilt jääb alles p − 4 eurot. Korrutame selle müüdava kogusega ja lahutame kujunduskulu. Kasum sõltub nüüd ainult hinnast. Sellist reeglit nimetatakse kasumifunktsiooniks ja kasumit tähistatakse sageli kreeka tähega π.
+
+π(p) = (p − 4)(100 − 5p) − 50 = −5p² + 120p − 450.
+
+Sama avaldise saab kirjutada kujul 270 − 5(p − 12)². Arvu ruut ei saa olla negatiivne. Seega ei saa tulemus olla üle 270 ja täpselt nii palju saab teenida siis, kui p = 12. Proovi näiteks hinnaga 11,90. Vahe ruut on 0,01 ja arvutuslik kasum on 269,95 eurot.`],
+['Mida näitab tuletis?',`Sama tippu saab otsida ka kasvu kiiruse järgi. Tabelis suurendas esimene hinnatõus kasumit 15 euro võrra, järgmine veel vaid 5 euro võrra. Ühel hetkel muutub kasv languseks. Kui vaatame järjest väiksemaid hinnasamme, saame mõõta kasumi muutumise kiirust ühe konkreetse hinna juures. Seda kirjeldab tuletis.
+
+Olgu hinnasamm h. Kui asendada kasumivalemis p arvuga p + h, lahutada senine kasum ja jagada vahe sammuga h, saame 120 − 10p − 5h. See tuleb sellest, et (p + h)² − p² = 2ph + h². Kui samm läheneb nullile, kaob viimane liige. Tuletis on seega π′(p) = 120 − 10p.
+
+Hinnal 11 on see +10 ja hinnal 13 juba −10. Nende vahel, hinnal 12, on tuletis null. Et märk vahetub plussist miinuseks, ongi seal kasumi maksimum. Sama võtet saab kasutada ka keerulisema nõudluse puhul, kus sobivat ruutu ei paista kusagilt.`]],
+'Kasum = (hind − ühe ühiku muutuvkulu) × müüdud kogus − püsikulu.',
+`Mis siis, kui Liis jõuab valmistada vaid 35 komplekti? Hinnaga 12 € soovitaks osta 40, aga müüa saab ainult 35. Kasum oleks 8 × 35 − 50 = 230 €. Hinnaga 13 € ostetakse täpselt 35 ja kasum on 265 €.
+
+Madalam hind enam mahtu ei kasvata, sest trükivõimsus on täis. Kõrgemal hinnal on kasum juba languses. Seega on uue piiranguga parim hind 13 €.`,
+'Mudel lubab müüa ka pool komplekti. Päris poes tuleb arvestada täisarvude, võimalike hindade ja sellega, kui hästi katsed nõudlust kirjeldavad. Kui kümne euro lähedal sobib lineaarne seos, ei pruugi see kehtida kõigi hindade korral.',
+['Teise komplekti puhul ostetaks q = 120 − 4p ühikut. Ühe ühiku muutuvkulu on 6 €. Leia kasumit maksimeeriv hind, kui hinnad jäävad 0 ja 30 € vahele ning tootmispiiri pole.',18,'€','(p − 6)(120 − 4p) = −4p² + 144p − 720. Tuletis 144 − 8p on null hinnal 18 € ja läheb seal positiivsest negatiivseks. Siis müüakse 48 ühikut.'],
+['Mis saab parimast hinnast, kui üksnes juba kokku lepitud kujunduskulu kasvab?',['Hind tõuseb sama palju.','Hind langeb.','Sama nõudluse ja ühikukulu korral jääb parim hind samaks.'],2,'Igast hinnavalikust jääb sama palju vähem raha alles. Hindade paremusjärjestus sellest ei muutu.'],
+'Liis saab küsida kõige rohkem 11 eurot ja tootmispiirangut ei ole. Millise hinna valiksid algse komplekti jaoks?',
+'Kuni 12 euroni kasum kasvab. Suurim lubatud hind on 11 eurot ja prognoositud kasum 265 eurot. See eeldab, et Liisi prognoos ostjate käitumise kohta peab paika. Järgmises tunnis uurime, kui hästi saab ostu ette näha.'),
+L('Kas „tõenäoline ostja“ lõpuks ka ostab?', 'Poe tarkvara tunneb ära 80% tulevastest ostjatest. Liis tahab saata pakkumise ainult neile, kelle tarkvara välja valib. Kuidas on võimalik, et neist ostab alla poole?',[
+['Millise lubaduse tarkvara müüja andis?',`Liisil on varasemast katsest tuhat uudiskirja tellijat. Ta teab, kes neist järgmise kuu jooksul ostis. Enne ostude toimumist andis tarkvara mõne nime juurde soovituse „Tõenäoline ostja“. Nüüd saab Liis vaadata, kui hästi soovitus paika pidas.
+
+Sajast inimesest, kes lõpuks ostsid, oli tarkvara üles leidnud 80. Sellest tuleb müüja lubatud 80%. Kui Liis kavatseb aga pühendada igale märgitud inimesele paar minutit, tahab ta teada, kui palju on tööd kogu nimekirjaga. Seni pole me küsinud, kui sageli tarkvara eksis.
+
+Ülejäänud 900 inimest ei ostnud. Tarkvara märkis neist ekslikult iga kümnenda ehk 90 inimest. Nii sattus nimekirja rohkem inimesi, kes ei ostnud, kui neid, kes ostsid.`,
+[['Mis juhtus kuu jooksul?','Sai märke','Jäi märketa','Kokku'],['Ostis','80','20','100'],['Ei ostnud','90','810','900'],['Kokku','170','830','1000']]],
+['Sama arv, kaks küsimust',`Loe kõigepealt tabeli esimest andmerida. Kui tead, et inimene ostis, siis kui sageli oli tal märge? Vastus on 80 inimest sajast ehk 80%.
+
+Loe nüüd esimest arvudega veergu ülevalt alla. Kui tead, et inimene sai märke, siis kui sageli ta ostis? Neid oli 80 inimest 170-st ehk ligikaudu 47%. See on Liisi jaoks oluline arv.
+
+Mõlemas arvutuses on üleval 80. Jagaja muutus, sest muutus see, mida me inimese kohta juba teame. Tõenäosust, mis arvestab etteantud teadmist, nimetatakse tinglikuks tõenäosuseks. Kirjutises P(ost | märge) tähendab püstkriips „eeldusel, et“. Selles näites hindame tõenäosust varasema kuu osakaaluga.`],
+['Kas pakkumise saatmine tasub ära?',`Liis võib nüüd arvata, et iga saja märgitud inimese kohta toob tema kiri 47 ostu. Ent osa neist ostaks niikuinii. Seepärast jagab ta järgmises katses märgitud inimesed juhuslikult kahte rühma. Ühele saadab ta pakkumise, teisele jätab saatmata.
+
+Oletame, et pakkumise saajatest ostab 51% ja ülejäänutest 47%. Kui katse on usaldusväärne, lisanduks iga saja pakkumise kohta keskmiselt neli ostu. Kui komplektilt jääb pärast trükki ja pakkimist 8 eurot, oleks sellest kasu 32 eurot saja kirja kohta ehk 32 senti ühe kirja kohta.
+
+Seda keskmist tulemust nimetatakse oodatavaks väärtuseks. Üks konkreetne kiri võib jääda vastuseta. Paljude sarnaste kirjade puhul annab keskmine Liisile piiri, millega võrrelda ühe pakkumise saatmise kulu.`]],
+'P(ost | märge) = märke saanud ostjate arv ÷ kõigi märke saanud inimeste arv.',
+'Järgmisel kuul ostab tuhandest inimesest vaid 50. Tarkvara leiab endiselt 80% ostjatest ning eksib iga kümnenda mitteostjaga. Nimekirja saab 40 ostjat ja 95 inimest, kes ei osta. Seega ostab märgitutest 40 ÷ 135 ehk 29,6%. Tulemus halvenes, sest ostjaid oli algusest peale vähem.',
+'Tarkvara oskus tulevast ostjat ära tunda ja kirja võime ostuotsust muuta on eri küsimused. Pakkumise tasuvuse jaoks tuleb hinnata teist.',
+['2000 huvilisest ostis 200. Tarkvara märkis pooled ostjad ja veel 300 inimest, kes ei ostnud. Mitu protsenti märgitutest ostis?',25,'%','Nimekirjas on 100 ostjat ja 300 teist inimest. 100 ÷ 400 = 0,25 ehk 25%.'],
+['Kellele on kasulikum teha personaalne pakkumine, kui tellimuse kate ja kirja saatmise kulu on samad?',['Kelle ostutõenäosust pakkumine suurendab rohkem.','Kelle ostutõenäosus oli juba varem suurem.','Kelle ost on kindel isegi kirjata.'],0,'Tulu lisandub siis, kui pakkumine muudab käitumist. Kindel ostja võib osta ka ilma kirjata.'],
+'Personaalse kirja ettevalmistamine maksab 50 senti. Kas saadaksid selle näites kirjeldatud tulemuse põhjal? Mis muudaks sinu otsust?',
+'Lisakate on hinnanguliselt 32 senti. Praeguse hinnaga kaotaksin oodatavalt 18 senti kirja kohta. Kui kirja kulu langeks alla 32 sendi, võiks katset jätkata. Enne laiemat kasutamist uuriksin ka seda, kui kindel on mõõdetud neljaprotsendipunktiline vahe.'),
+
+L('Kui täpselt saab 400 vastuse põhjal nõudlust hinnata?', 'Liis kaalub kohaliku vaatega postkaartide uut trükki. Ta küsis 400 linnaelanikult, kas nad ostaksid komplekti. Neist 48 vastas jah. Kui palju saab sellele tulemusele toetuda?',[
+['Kelle kohta tahab Liis midagi teada saada?',`Eelmises tunnis leidis Liis oma nimekirjast võimalikke ostjaid. Seekord tahab ta jõuda ka inimesteni, kes tema poest veel kuulnud ei ole. Ta kavatseb komplekte pakkuda linnas mitmes müügikohas ja tahab teada, kui suurt osa täiskasvanud linnaelanikest pakkumine huvitab.
+
+Kõik linna täiskasvanud elanikud kokku moodustavad tema uuringu üldkogumi. Kõigilt küsida oleks kallis. Seetõttu valib Liis välja osa inimesi ehk valimi. Esimene mõte on saata küsimustik oma püsiklientidele. Kui suur võiks siis olla nende inimeste võimalus vastata, kes pole kunagi Liisi poest ostnud? Täpselt null.
+
+Ka kümme korda suurem püsiklientide küsitlus jätaks samad inimesed kõrvale. Seda tüüpi viga nimetatakse valikunihkeks. Selle vältimiseks oletame edaspidi, et uuringufirma valib kõigi täiskasvanud linnaelanike hulgast juhuslikult 400 inimest, igaühel on ühesugune võimalus valituks osutuda ning kõik vastavad.`],
+['Miks teise neljasaja vastus veidi erineks?',`Kui 48 inimest vastas jah, oli huviliste osakaal valimis 48 ÷ 400 = 0,12 ehk 12%. Oletame, et homme valitaks uued 400 inimest. Võib sattuda mõni postkaartide koguja rohkem või mõni vähem. Seetõttu võiks uus tulemus olla näiteks 11% või 14%, kuigi linnaelanike eelistused pole üleöö muutunud.
+
+Kui palju need tulemused tavaliselt kõiguksid? Seda kirjeldab standardviga. Üks võimalus sellest aru saada on asendada iga jah-vastus arvuga 1 ja iga ei-vastus arvuga 0. Nende keskmine ongi 48 ÷ 400. Kui kõik vastaks ühtemoodi, ei kõiguks keskmine üldse. Mida lähemal on osakaal poolele, seda ebakindlam on ühe juhuslikult valitud inimese vastus.
+
+Tähistame mõõdetud osakaalu märgiga p̂ ja inimeste arvu tähega n. Suure üldkogumi ja sõltumatute vastuste korral on keskmise standardvea hinnang √(p̂ × (1 − p̂) ÷ n). Siin on see √(0,12 × 0,88 ÷ 400) ≈ 0,0162 ehk 1,62 protsendipunkti. Kui inimesi oleks neli korda rohkem, oleks standardviga sama osakaalu korral poole väiksem.`],
+['Kuidas tulemuse ebakindlust edasi anda?',`Ühe arvu kõrvale saame panna vahemiku. Kui jah- ja ei-vastuseid on piisavalt, kirjeldab korduvatest valimitest saadud osakaalude jaotust ligikaudu kellukakujuline normaaljaotus. Selle keskse 95% piirid asuvad keskmisest umbes 1,96 standardhälbe kaugusel. Siit tuleb alloleva valemi arv 1,96.
+
+Korruta 1,62 protsendipunkti arvuga 1,96. Saad ligikaudu 3,2 protsendipunkti. Lahuta see 12%-st ja liida 12%-le. Tulemuseks on ligikaudne 95% usaldusvahemik 8,8% kuni 15,2%.
+
+Mida 95% kirjeldab? Kujutle, et paljud uurijad teeksid igaüks uue juhuvalimi ja arvutaksid oma vahemiku. Sobivatel eeldustel sisaldaks ligikaudu 95% neist vahemikest tegelikku osakaalu. Ühe uuringu puhul ei tea me, kas just meie vahemik selle tabas. Väga väheste jah- või ei-vastuste korral töötab see lihtne lähend halvasti.`]],
+'Ligikaudse 95% usaldusvahemiku piirid saad, kui lahutad mõõdetud osakaalust 1,96 standardviga ja liidad sellele 1,96 standardviga.',
+'Liisil on kasumliku trüki jaoks vaja vähemalt kümmet ostu iga saja inimeseni jõudva pakkumise kohta. Isegi huvi hinnangu alumine piir jääb alla kümne. Pealegi ei pruugi kõik huvilised kaarti osta. Liis otsustab enne suure tiraaži tellimist proovida väikest tasulist eelmüüki ning võrrelda lubatud huvi ja tegelikke oste.',
+'Kui Liis oleks küsitlenud ainult oma püsikliente, ei muudaks kitsas usaldusvahemik neid kõigi linnaelanike esindajaks. Samuti ei tee täpsem arvutus ostusoovist tasutud tellimust.',
+['Teises juhuvalimis on 400 inimest. Pooled vastavad jah. Mitu protsendipunkti tuleb osakaalule liita, et saada ligikaudse 95% usaldusvahemiku ülemine piir? Ümarda ühe komakohani.',4.9,'protsendipunkti','√(0,5 × 0,5 ÷ 400) = 0,025. Korruta 1,96 ja seejärel sajaga. Ülemine piir on 54,9%.'],
+['Kuidas vähendaksid linnaelanike huvi hindamisel valikunihet?',['Küsiksin samas fänniklubis veel tuhandelt inimeselt.','Võtaksin linnaelanikest juhuvalimi ja uuriksin, kes jättis vastamata.','Näitaksin protsenti rohkemate komakohtadega.'],1,'Juhuvalim võimaldab kaasata ka neid, kes Liisi veel ei tunne. Kui just nemad jätavad sageli vastamata, võib kallutatus siiski alles jääda.'],
+'Üks võimalik müügikoht on jaamakohvik. Liis tahab teada, kas reisijad sealt postkaarte ostaksid. Keda peaks ta nüüd uurima ja mida võiks tegelikult mõõta?',
+'Uuriksin kohviku külastajaid eri nädalapäevadel ja kellaaegadel. Paljud reisijad elavad teistes linnades ning osa linnaelanikest ei satu kunagi jaama. Pakuksin komplekti kindla hinnaga ja loeksin kokku, mitu külastust sajast lõpeb ostuga. Järgmises peatükis vaatame lähemalt, miks inimene üldse jaamakohvikusse astub.')
 ]),
+
 course('arvestus','Majandusarvestus','Loe bilanssi, seo kasum rahaga ning leia tellimuse, laovaru ja reklaami tegelik kulu.',[
 os('Raamatupidamise põhiaruanded','principles-financial-accounting/pages/2-summary'),
 os('Aruannete analüüs','principles-financial-accounting/pages/a-financial-statement-analysis'),

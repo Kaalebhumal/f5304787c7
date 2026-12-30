@@ -156,3 +156,52 @@ body[data-academy="1"] #ma-sync-open:is([data-state="error"],[data-state="denied
 .academy .u-article .paper-score input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:var(--ac-green)}
 #paper-key section{padding-block:14px;border-bottom:1px solid var(--ac-line)}
 #paper-total{padding:16px;background:var(--ac-pale);font-weight:600}
+/* Chapters: a single readable text column with tables and numerical experiments. */
+.academy .u-article p{max-width:70ch;line-height:1.72;overflow-wrap:anywhere}
+.u-article .u-header h1{max-width:26ch;text-wrap:balance;overflow-wrap:anywhere}
+.academy .u-article>.u-header+section{margin-top:24px}
+.academy .u-article>.u-header+section>h2:first-child{margin-top:0}
+.academy .u-article>section:not([class])>p{margin:0 0 1.05em}
+.academy .u-article>section:not([class])>h2{margin-top:1.4em}
+.ec-data,.ec-lab,.ec-math{margin:22px 0;max-width:100%;min-width:0}
+.ec-data>div{border:1px solid var(--ac-line);border-radius:12px;overflow:auto}
+.ec-data table{border-collapse:collapse;font:500 16px/1.45 var(--ac-type);font-variant-numeric:tabular-nums;width:100%;border:0}
+.ec-data tr+tr{border-top:1px solid var(--ac-line)}
+.ec-data tbody th{font-weight:550}
+.ec-data thead{background:var(--ac-pale)}
+.ec-data td,.ec-data th{text-align:right;padding:12px 14px;vertical-align:top}
+.ec-data th:first-child{text-align:left}
+.ec-data figcaption{font-size:16px;line-height:1.56;margin:12px 0;color:var(--ac-muted)}
+.ec-math{background:var(--ac-pale);padding:16px;border-inline-start:4px solid var(--ac-green);font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+.ec-lab{border:1px solid var(--ac-line);border-radius:18px;padding:clamp(16px,3vw,30px);background:var(--ac-card);font-size:17px}
+.ec-lab output{float:right;color:var(--ac-green);font-size:17px;font-weight:650}
+.academy .ec-lab input[type="range"]{display:block;cursor:pointer;min-height:44px;background:transparent;accent-color:var(--ac-green);border:0;padding:0}
+.ec-presets,.ec-label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ec-label{justify-content:space-between;font-size:15px}
+.ec-stack{height:16px;border-radius:10px;overflow:hidden;background:#d89439;margin-top:24px}
+.ec-stack i{display:block;background:var(--ac-green);height:100%}
+.ec-lab strong{font:650 clamp(20px,3vw,26px)/1.35 var(--ac-title);color:var(--ac-green)}
+.academy .ec-presets button,.academy #ec-check button{margin:4px 0;min-height:43px;white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:15px;padding:9px 14px}
+.academy .ec-presets button[aria-pressed=true]{background:#164f42;color:#fff4db}
+.ec-svg{display:block;width:100%;height:auto;max-width:610px;margin:12px auto}
+.ec-svg text{fill:currentColor;font:500 17px var(--ac-type)}
+.academy #ec-check button{margin-top:14px}
+@media(max-width:600px){
+.ec-data td,.ec-data th{padding:10px 6px;overflow-wrap:anywhere}
+.ec-data table{font-size:14px}
+.ec-data figcaption{font-size:15px}
+.ec-label{font-size:14px}
+.ec-lab output{display:block;float:none}
+.ec-presets button{flex-grow:1}
+.academy .u-article{font-size:17px}
+.ec-math{font-size:16px}
+}
+@media(max-width:520px){
+.ec-data table,.ec-data tbody,.ec-data tbody tr{display:block;width:100%}
+.ec-data thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ec-data tbody th{display:block;background:var(--ac-pale);padding:10px 12px}
+.ec-data tbody td{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:5px 12px;font-variant-numeric:tabular-nums}
+.ec-data tbody td::before{content:attr(data-label);font-weight:550;text-align:left;color:var(--ac-muted)}
+.ec-data tbody tr{padding-bottom:6px}
+.ec-data tbody td span{overflow-wrap:anywhere}
+}

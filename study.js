@@ -9,7 +9,7 @@ const terms=[
  ['Poliitika ja uued turud','Kuidas valida eksporditurgu ja hinnata mõju ühiskonnale?',['avalik','maailm','strateegia'],'Võrdle kaht turgu. Põhjenda, kuidas muudavad sinu valikut ostujõud, valuutarisk, regulatsioon, konkurendid ja tehingu mõju kõrvalistele inimestele.']
 ];
 const ids=terms.flatMap(t=>t[2]), courses=ids.map(id=>window.STUDY.find(c=>c.id===id));
-const all=courses.flatMap((c,i)=>c.lessons.map((l,n)=>({...l,c,n,i,slug:c.id+'-'+(n+1)})));
+const all=courses.flatMap((c,i)=>c.lessons.map((l,n)=>({...l,lead:window.STUDY_LEADS?.[c.id+'-'+(n+1)],c,n,i,slug:c.id+'-'+(n+1)})));
 const marketing=['klient','pakkumine','turundus','strateegia'];
 const pairs=[
  ['alused-1','klient-1'],['alused-2','pakkumine-1'],['alused-3','strateegia-2'],['alused-4','turundus-2'],
@@ -28,7 +28,9 @@ const e=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const href=id=>'#/academy'+(id?'/'+id:'');
 const a=(id,txt,cls='u-text')=>`<a class="${cls}" href="${href(id)}">${e(txt)}</a>`;
 const btn=(id,txt,on=false)=>a(id,txt,'ac-button'+(on?' ac-primary':''));
-const find=slug=>all.find(l=>l.slug===slug);
+const ec=window.EconTools;
+const econ=(window.ECON||[]).map((l,n)=>({...l,n,slug:'econ-'+(n+1),econ:true,c:{title:'Ökonomeetria',id:'econ',reading:l.reading}}));
+const find=slug=>all.find(l=>l.slug===slug)||econ.find(l=>l.slug===slug);
 const num=n=>String(n).padStart(2,'0');
 const unit=n=>['I','II','III','IV','V'][n];
 const fmt=(n,d=0)=>n.toLocaleString('et-EE',{maximumFractionDigits:d});
@@ -38,8 +40,9 @@ try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&typeof raw==='object
 // Only the two checks per lesson and the best exam scores cross devices.
 const depth=window.makeAcademyDepth?.({e,a,btn,href,header:(...v)=>header(...v),reads:v=>reads(v),num,unit,terms,courses,all,modelState:state,store,done:l=>done(l)});
 const seminars=depth?.cases||[];
-const work=[...all,...seminars];
-const ordered=terms.flatMap((t,i)=>[...all.filter(l=>t[2].includes(l.c.id)),...seminars.filter(c=>c.term===i)]);
+// Keep the first 80 slots fixed so older offline backups remain valid.
+const work=[...all,...seminars,...econ];
+const ordered=terms.flatMap((t,i)=>[...all.filter(l=>t[2].includes(l.c.id)),...seminars.filter(c=>c.term===i),...(i===2?econ:[])]);
 const model=window.StudySync?.createModel(work.map(l=>l.slug),window.STUDY_EXAMS.map(q=>q.length),ordered.map(l=>l.slug));
 const done=l=>!!state[l.slug+'-q']&&!!state[l.slug+'-c'];
 function next(){
@@ -89,6 +92,7 @@ window.addEventListener?.('storage',evt=>{
 });
 function update(){
  depth?.update();
+ document.querySelectorAll('[data-ecount]').forEach(x=>x.textContent=econ.filter(done).length+' / '+econ.length);
  document.querySelectorAll('[data-ucount]').forEach(x=>x.textContent=count()+' / '+all.length);
  document.querySelectorAll('[data-ubar]').forEach(x=>x.style.width=count()/all.length*100+'%');
  document.querySelectorAll('[data-step]').forEach(x=>{
@@ -153,12 +157,12 @@ function art(){
 }
 function front(h){
  const n=next(),started=work.some(l=>state[l.slug+'-c']||state[l.slug+'-q']);
- h.innerHTML=`<div class="u-hero"><div><div class="ac-kicker">Majandusakadeemia &nbsp; / &nbsp; 60 õppetükki · 20 seminari</div>
+ h.innerHTML=`<div class="u-hero"><div><div class="ac-kicker">Majandusakadeemia &nbsp; / &nbsp; 60 põhitundi · 8 ökonomeetriatundi · 20 seminari</div>
  <h1>Majandus ja<br> turundus</h1><p>Kuidas kujuneb hind? Miks inimesed ostavad? Õpi turgu analüüsima, katset kavandama ja oma otsust arvudega kaitsma.</p>
  <div id="ma-continue" class="w-actions">${btn(n?n.slug:'test-6',n?(started?'Jätka õppimist →':'Alusta esimest tundi →'):'Tee lõpueksam →',true)}${a('oppekava','Kõik õppeained')}</div>
  <p class="ac-small" id="ma-next" hidden></p></div>
  <section class="u-cafe">${art()}<div class="u-counter"><div class="ac-kicker">Hinnakatse · vali lõuna hind</div><div class="u-prices">${[6,8,10].map(v=>`<button data-price="${v}" aria-pressed="false">${v} €</button>`).join('')}</div><div id="u-cafe-result" aria-live="polite"></div></div></section></div>
- <div class="d-band"><div><b>Kuidas õppida ja oma taset kontrollida?</b><small>Alusta esimese tunni näitest ning liigu arvutustest iseseisva uurimuseni.</small></div>${a('opijuhis','Õpijuhis →')}${a('seminarid','Seminarid →')}</div>
+ <div class="d-band"><div><b>Kuidas õppida ja oma taset kontrollida?</b><small>Alusta esimese tunni näitest ning liigu arvutustest iseseisva uurimuseni.</small></div>${a('opijuhis','Õpijuhis →')}${a('okonomeetria','Ökonomeetria →')}${a('seminarid','Seminarid →')}</div>
  <div class="u-rule"><div><div class="ac-kicker">Õpitee</div><h2>Viis õppemoodulit</h2></div>${a('turundusrada','Turunduse õpitee →')}</div>
  ${terms.map((t,i)=>`<a class="u-term" href="${href('moodul-'+(i+1))}"><span class="u-no">${num(i+1)}</span><div><h3>${t[0]}</h3><span>${t[1]}</span></div><b><span data-term="${i}"></span> ${window.AcademyArt.icon('arrow')}</b></a>`).join('')}
  <div class="u-extra">${a('projekt','Uurimisprojekt · otsus päris andmete põhjal →')}${a('allikad','Õppekava alus ja õpikud →')}</div>`;
@@ -179,37 +183,49 @@ function card(c){
  return `<section class="w-card u-course" data-course="${c.id}"><div class="ac-kicker">Aine ${num(i+1)}${marketing.includes(c.id)?' · Turundus':''}</div>
  <h2>${e(c.title)}</h2><p>${e(c.goal)}</p>${all.filter(l=>l.c===c).map(row).join('')}</section>`;
 }
+function economics(h){
+ h.innerHTML=`<article class="u-article">${header('Süvaõpe pärast III moodulit · 8 peatükki','Ökonomeetria','Kui reklaamile kulub sada eurot rohkem ja pood saab kolm tellimust juurde, kas need ostud tõi reklaam?')}
+ <p>Ökonomeetria ühendab majandusteooria, andmed ja statistika, et kontrollida, kas arvud toetavad meie seletust. Ühe väljamõeldud e-poe näitel alustad viiest müüginädalast. Lõpuks hindad ise kampaania mõju ja koostad müügiprognoosi.</p>
+ <div class="d-band"><div><b>Enne alustamist</b><small>Kui tunned end keskmiste ja valimite juures ebakindlalt, korda kahte esimese mooduli näidet.</small></div>${a('andmed-1','Kaalutud keskmine')}${a('andmed-4','Usaldusvahemik')}</div>
+ ${['1. nädal · Küsimusest sirgeni','2. nädal · Millal hinnangut usaldada?','3. nädal · Mudeli valik ja kontroll','4. nädal · Mõju ja prognoos'].map((title,i)=>`<section><h2>${title}</h2>${econ.slice(i*2,i*2+2).map(row).join('')}</section>`).join('')}
+ <section class="u-practice"><b>Lahendatud peatükke <span data-ecount></span></b><p>Iga nädal lahenda kaks peatükki. Kirjuta oma soovitus enne näidisvastuse avamist. Viimasel nädalal kontrolli, kas prognoos edestab lihtsat võrdlusreeglit.</p>
+ <div class="w-actions">${btn(econ.find(l=>!done(l))?.slug||'econ-praktika',econ.every(done)?'Ava andmepraktikum →':'Jätka ökonomeetriaga →',true)}${a('econ-praktika','Andmepraktikum')}${a('seminar-12','Regressiooniseminar')}</div></section></article>`;
+}
 function catalogue(h,mode){
  const promo=mode==='turundusrada',one=mode.startsWith('moodul-'),i=+mode.split('-')[1]-1;
  const t=terms[i];
- h.innerHTML=(one?header('Moodul '+unit(i)+' / V',t[0],t[1]):promo?header('4 ainet · 16 õppetükki','Turunduse õpitee','Alusta kliendi käitumisest. Kujunda pakkumine, vali kanal, mõõda mõju ja otsusta, kas kasvada. Iga õppetüki lõpus on seotud majandusteema.'):header('5 moodulit · 15 ainet','Kõik õppeained','Igas aines on neli õppetükki. Vali teema või liigu järjekorras turu uurimisest iseseisva analüüsini.'))+
+ h.innerHTML=(one?header('Moodul '+unit(i)+' / V',t[0],t[1]):promo?header('4 ainet · 16 õppetükki','Turunduse õpitee','Alusta kliendi käitumisest. Kujunda pakkumine, vali kanal, mõõda mõju ja otsusta, kas kasvada. Iga õppetüki lõpus on seotud majandusteema.'):header('5 moodulit · 15 ainet + ökonomeetria','Kõik õppeained','Igas põhiaines on neli õppetükki. III mooduli järel on kaheksa ökonomeetriatundi. Vali teema või liigu järjekorras turu uurimisest iseseisva analüüsini.'))+
  (one?`<div class="w-actions">${a('oppekava','← Õppekava')}${btn('test-'+(i+1),'Mooduli kontrolltöö')}</div>`:
  `<label class="u-search">Otsi õppetükki<input type="search" id="u-query" autocomplete="off" placeholder="Näiteks hinnaelastsus, regressioon või kaubamärk"></label><div id="u-search-results" aria-live="polite"></div>`)+
  `<div id="u-list">${terms.map(([name,sub,group],x)=>one&&x!==i?'':`<div class="u-coursegroup">
  ${one?'':`<div class="u-rule"><h2>${unit(x)} · ${name}</h2>${a('moodul-'+(x+1),'Ava moodul →')}</div>`}
- ${group.filter(k=>!promo||marketing.includes(k)).map(k=>card(courses[ids.indexOf(k)])).join('')}${!promo||x!==3?depth.strip(x,promo):''}${promo&&x===3?`<p>Turunduseelarve on investeering. ${a('finants-2','Õpi võrdlema uue müügikanali tulevasi rahavooge →')}</p>`:''}</div>`).join('')}</div>`+
- (one?`<section class="u-practice"><div class="ac-kicker">Iseseisev töö</div><h2>Rakenda õpitut</h2><p>${t[3]}</p><div class="w-actions">${btn('test-'+(i+1),'Kontrolltöö →',true)}${btn(i===4?'projekt':'moodul-'+(i+2),i===4?'Uurimisprojekt':'Järgmine moodul')}</div></section>`:'');
+ ${group.filter(k=>!promo||marketing.includes(k)).map(k=>card(courses[ids.indexOf(k)])).join('')}${!promo||x!==3?depth.strip(x,promo):''}${x===2&&!promo?'<section class="d-band"><div><b>Ökonomeetria · <span data-ecount></span></b><small>Uuri, millal reklaami ja müügi seos näitab tegelikku mõju. Õpi andmetest müüki prognoosima.</small></div>'+btn('okonomeetria','Kaheksa peatükki →',true)+'</section>':''}${promo&&x===3?`<p>Turunduseelarve on investeering. ${a('finants-2','Õpi võrdlema uue müügikanali tulevasi rahavooge →')}</p>`:''}</div>`).join('')}</div>`+
+ (one?`<section class="u-practice"><div class="ac-kicker">Iseseisev töö</div><h2>Rakenda õpitut</h2><p>${t[3]}</p><div class="w-actions">${btn('test-'+(i+1),'Kontrolltöö →',true)}${btn(i===2?'okonomeetria':i===4?'projekt':'moodul-'+(i+2),i===2?'Ökonomeetria':i===4?'Uurimisprojekt':'Järgmine moodul')}</div></section>`:'');
  if(one)return;
  const q=h.querySelector('#u-query'),res=h.querySelector('#u-search-results');
  q.oninput=()=>{
   const text=q.value.trim().toLocaleLowerCase('et');
   h.querySelector('#u-list').hidden=!!text;
-  const found=all.filter(l=>(!promo||marketing.includes(l.c.id))&&[l.title,l.c.title,l.question,l.formula,...l.parts.flat(),l.example].join(' ').toLocaleLowerCase('et').includes(text));
+  const found=[...all,...econ].filter(l=>(!promo||marketing.includes(l.c.id))&&[l.title,l.c.title,l.question,l.formula,...(l.parts||[]).flat(),l.example,l.lead,...(l.sections||[]).flatMap(p=>[p.title,...p.paragraphs])].join(' ').toLocaleLowerCase('et').includes(text));
   res.innerHTML=text?`<p>${found.length} vastet</p>`+found.map(row).join(''):'';
  };
 }
 function lesson(h,l){
- const term=Math.floor(l.i/3),idx=all.indexOf(l),after=all[idx+1],before=all[idx-1],last=idx%12===11;
+ const series=l.econ?econ:all,term=Math.floor(l.i/3),idx=series.indexOf(l),after=series[idx+1],before=series[idx-1],last=!l.econ&&idx%12===11;
+ const back=l.econ?'okonomeetria':'moodul-'+(term+1);
+ const onward=l.econ&&!after?'econ-praktika':last?depth.group(term)[0].slug:after.slug;
  const related=[...new Set(pairs.filter(g=>g.includes(l.slug)).flat())].filter(k=>k!==l.slug).map(find);
  const hasLab=['mikro-1','mikro-2','mikro-4','andmed-2','arvestus-3','pakkumine-3','turundus-4','mootmine-3','avalik-1','turud-2'].includes(l.slug);
  const note='note-'+l.slug;
  const nextMarketing=marketing.includes(l.c.id)&&last?all.slice(idx+1).find(x=>marketing.includes(x.c.id)):null;
  h.innerHTML=`<article class="u-article">
- <div class="w-between">${a('moodul-'+(term+1),'← '+l.c.title)}<small>${l.n+1} / 4</small></div>
- ${header('Moodul '+unit(term)+' · Õppetükk '+(idx+1)+' / 60',l.title,l.question)}
- ${l.parts.map(([s,p],i)=>`<section><h2>${e(s)}</h2><p>${e(p)}</p></section>`).join('')}
+ <div class="w-between">${a(back,'← '+l.c.title)}</div>
+ ${header(l.econ?'Ökonomeetria · Peatükk '+(idx+1)+' / 8':'Moodul '+unit(term)+' · Peatükk '+(idx%12+1)+' / 12',l.title,l.question)}
+ ${ec.book(l)}
+ ${l.econ?`<aside class="u-formula"><div class="ac-kicker">Mida otsustamiseks kaasa võtta?</div>${ec.prose(l.takeaway)}</aside>`:`
  <aside class="u-formula"><div class="ac-kicker">Põhiseos</div><strong>${e(l.formula)}</strong></aside>
- <section class="u-example"><h2>Lahendatud näide</h2><p>${e(l.example)}</p><h3>Kus võib eksida?</h3><p>${e(l.trap)}</p></section>
+ <section class="u-example"><h2>${l.slug==='andmed-1'?'Kontrollime, kuhu kadusid 54 tellimust':'Lahendatud näide'}</h2>${ec.prose(l.example)}<h3>Kus võib eksida?</h3>${ec.prose(l.trap)}</section>`}
+ ${l.slug==='mootmine-3'||l.slug==='mootmine-4'?a('okonomeetria','Kuidas seost ja mõju eristada? Õpi ökonomeetriat →'):''}
  ${hasLab?`<p>${a(['turundus-4','mootmine-3'].includes(l.slug)?'projekt':['andmed-2','arvestus-3','turud-2'].includes(l.slug)?'hinnakatse':'turukatse','Katseta interaktiivse mudeliga →')}</p>`:''}
  <section class="w-card u-task"><div class="ac-kicker">01 · Arvuta ise</div><h3>${e(l.calc[0])}</h3>
  <form><label for="u-val">Sinu vastus (${e(l.calc[2])})</label><div class="u-form"><input id="u-val" required placeholder="${l.calc[1]<0?'Näiteks −3':'Sisesta arv'}" type="text" inputmode="${l.calc[1]<0?'text':'decimal'}" autocomplete="off" maxlength="24"><button class="ac-primary" type="submit">Kontrolli</button></div></form>
@@ -219,10 +235,11 @@ function lesson(h,l){
  <section class="u-practice"><div class="ac-kicker">03 · Rakenda uues olukorras</div><h3>${e(l.apply)}</h3>
  <label for="u-note">Kirjuta oma põhjendus</label><textarea id="u-note" maxlength="4500" placeholder="Millisele eeldusele sinu vastus toetub?"></textarea><small id="u-save">Märge jääb sellesse brauserisse.</small>
  <details><summary>Võrdle näidisvastusega</summary><p>${e(l.model)}</p></details></section>
- <details class="w-src"><summary>Õpikud ja lisalugemine</summary>${reads(l.c.reading)}</details>
+ <details class="w-src"><summary>Õpikud ja lisalugemine</summary>${reads(l.slug==='andmed-1'?l.c.reading.slice(0,2):l.c.id==='andmed'?l.c.reading.slice(2):l.c.reading)}</details>
  ${related.length?`<section class="u-near"><div class="ac-kicker">Seotud õppetükid</div>${related.map(row).join('')}</section>`:''}
  ${nextMarketing?`<p>${a(nextMarketing.slug,'Järgmine turundustund · '+nextMarketing.title+' →')}</p>`:''}
- <p class="ac-small" id="u-status" data-current="${l.slug}" role="status"></p><nav class="w-between w-end">${a(before?before.slug:'oppekava','← Tagasi')}${btn(last?depth.group(term)[0].slug:after.slug,last?'Esimene seminar →':'Järgmine tund →',true)}</nav></article>`;
+ <p class="ac-small" id="u-status" data-current="${l.slug}" role="status"></p><nav class="w-between w-end">${a(before?before.slug:l.econ?back:'oppekava','← Tagasi')}${btn(onward,onward==='econ-praktika'?'Andmepraktikum →':last?'Esimene seminar →':'Järgmine tund →',true)}</nav></article>`;
+ ec.mount(h);
  const el=s=>h.querySelector(s);
  el('#u-note').value=typeof state[note]==='string'?state[note]:'';
  el('#u-note').oninput=evt=>{store(note,evt.target.value);el('#u-save').textContent=durable?'Salvestatud selles brauseris.':'Märget ei saanud salvestada.';};
@@ -257,7 +274,7 @@ function test(h,i){
    store('test'+i,Math.max(score,state['test'+i]||0));
    h.innerHTML=header(i===5?'Lõputest':'Kontrolltöö',score+' / '+data.length+' õiget',score===data.length?'Kõik otsused olid õiged. Proovi sama arutluskäiku iseseisvas töös.':'Vaata oma vastused ja põhjendused üle. Parim tulemus jääb meelde.')+
    data.map(([id,no,q,choices,correct,why],k)=>`<section class="w-card"><div class="ac-kicker">${ok(k)?'✓ Õige':'Korda'} · ${k+1}</div><h3>${e(q)}</h3><p>Sinu vastus oli „${e(choices[picks[k]])}”.</p>${ok(k)?'':`<p><b>Õige vastus on „${e(choices[correct])}”.</b></p>`}<p>${e(why)}</p>${a(id+'-'+no,find(id+'-'+no).title+' →')}</section>`).join('')+
-   `<div class="w-actions"><button id="restart">Proovi uuesti</button>${btn(i<4?'moodul-'+(i+2):i===4?'test-6':'kirjalik',i<4?'Järgmine moodul →':i===4?'Lõputest →':'Kirjalik lõpueksam →',true)}</div>`;
+   `<div class="w-actions"><button id="restart">Proovi uuesti</button>${btn(i===2?'okonomeetria':i<4?'moodul-'+(i+2):i===4?'test-6':'kirjalik',i===2?'Ökonomeetria →':i<4?'Järgmine moodul →':i===4?'Lõputest →':'Kirjalik lõpueksam →',true)}</div>`;
    h.querySelector('#restart').onclick=()=>{picks.length=0;draw();};window.scrollTo(0,0);return;
   }
   h.innerHTML=`<div class="u-article">${a('eksamid','← Kõik kontrolltööd')}${header(i===5?'Lõpueksam':'Moodul '+unit(i),'Juhtum '+(j+1)+' / '+data.length,t[2])}<div class="w-answers">${t[3].map((text,k)=>`<button data-answer="${k}" aria-pressed="false"><span>${'ABCDEF'[k]}</span>${e(text)}</button>`).join('')}</div>
@@ -337,30 +354,30 @@ function priceLab(h){
  sliders.forEach(x=>x.oninput=draw);draw();
 }
 function labs(h){
- const labs=[['hinnakatse','Hind, nõudlus ja kasum','Katseta kohvikus hinna ja omahinna mõju müügile.'],['turukatse','Reklaam ja turu tasakaal','Vaata, kuidas liiguvad nõudlus, pakkumine ja maksukoormus.'],['projekt','Turunduskatse ja uurimus','Hinda lisamüüki ja võrdle andmeid Statistikaametist.'],['reklaam','Reklaamikanalite võrdlus','Neli juhtumit kampaania mõõtmisest.'],['lisamang','Korralda kontsert','Leia kolme õhtu jooksul sobiv hind ja reklaamikulu.'],['pank','Pank ja intress','Võrdle kaht laenupakkumist.'],['firma','Ettevõtte esimene arve','Jälgi raha palga ja dividendini.'],['tulu','Viis tuludeklaratsiooni','Mängi läbi annetused ja 2026. aasta tulu deklareerimine.'],['kool','Koolimaja raharing','Uuri üüri ja maksustamise tegelikku majanduslikku sisu.'],['maailm','Kolme riigi ettevõttemaks','Võrdle Eesti, Soome ja USA näiteid.'],['algus','Esimese kliendini','Võrdle kolme teenimisviisi.'],['raha','Raha ja inflatsioon','Proovi liitkasvu ja ostujõu mudelit.'],['votted','Suurinvestorite otsused','Võrdle ettevõtete kapitali kasutamise viise.'],['maja','Lisaharjutus · maja ehitamine','Vabatahtlik näide laenu ja tagatise piiridest.']];
+ const labs=[['andmed-1','Ostumäär ja seadmete osakaal','Muuda seda, kuidas külastused arvuti ja telefoni vahel jagunevad.'],['econ-2','Regressioonisirge','Leia väikseim jääkide ruutude summa.'],['econ-praktika','Andmepraktikum','Uuri reklaamikulu ja tellimuste seost.'],['hinnakatse','Hind, nõudlus ja kasum','Katseta kohvikus hinna ja omahinna mõju müügile.'],['turukatse','Reklaam ja turu tasakaal','Vaata, kuidas liiguvad nõudlus, pakkumine ja maksukoormus.'],['projekt','Turunduskatse ja uurimus','Hinda lisamüüki ja võrdle andmeid Statistikaametist.'],['reklaam','Reklaamikanalite võrdlus','Neli juhtumit kampaania mõõtmisest.'],['lisamang','Korralda kontsert','Leia kolme õhtu jooksul sobiv hind ja reklaamikulu.'],['pank','Pank ja intress','Võrdle kaht laenupakkumist.'],['firma','Ettevõtte esimene arve','Jälgi raha palga ja dividendini.'],['tulu','Viis tuludeklaratsiooni','Mängi läbi annetused ja 2026. aasta tulu deklareerimine.'],['kool','Koolimaja raharing','Uuri üüri ja maksustamise tegelikku majanduslikku sisu.'],['maailm','Kolme riigi ettevõttemaks','Võrdle Eesti, Soome ja USA näiteid.'],['algus','Esimese kliendini','Võrdle kolme teenimisviisi.'],['raha','Raha ja inflatsioon','Proovi liitkasvu ja ostujõu mudelit.'],['votted','Suurinvestorite otsused','Võrdle ettevõtete kapitali kasutamise viise.'],['maja','Lisaharjutus · maja ehitamine','Vabatahtlik näide laenu ja tagatise piiridest.']];
  h.innerHTML=header('Praktika','Katsed ja juhtumid','Kõik mudelid töötavad näidisandmetega. Vali õpitava teema juurde sobiv katse ja võrdle tulemust seminari järeldustega.')+labs.map(([id,t,s],i)=>`<a class="u-term" href="${href(id)}"><span class="u-no">${num(i+1)}</span><div><h3>${t}</h3><span>${s}</span></div>${window.AcademyArt.icon('arrow')}</a>`).join('')+`<div class="u-extra">${a('teemad','16 lühiteemat ja maksuõpetus')}${a('proov','Raha ja maksude lisatest')}</div>`;
 }
 function bibliography(h){
  h.innerHTML=header('Õppimise alus','Õppekava ja lugemisvara','Õpitee ühendab bakalaureuseõppe põhiteemad ja iseseisva turunduspraktika. Allolevad õpikud aitavad liikuda lühitunnist põhjalikuma analüüsini.')+
  `<section class="w-card"><h2>Kuidas õppida?</h2><p>Loe õppetükk läbi, lahenda arvutus, põhjenda valikut ja kirjuta oma vastus rakendusülesandele enne näidise avamist. Tee mooduli töö abita. Lõpus kaitse üht väidet andmetega ning otsi tõendeid, mis selle ümber lükkaksid.</p><p>Teemade valikul on eeskujuks Tartu Ülikooli majandusteaduse õppekava ning MIT majandusteooria, empiiriliste meetodite ja uurimistöö nõuded. Akadeemia on iseseisev õppevahend. Täielik bakalaureuseõpe hõlmab veel põhjalikumaid kursusi, juhendatud uurimistööd ja praktikat.</p>
  ${reads([['Tartu Ülikool · majandusteaduse õppekava','https://majandus.ut.ee/et/sisu/majandusteaduse-oppekava-ulesehitus'],['MIT · Economics 14-1','https://catalog.mit.edu/degree-charts/economics-course-14/'],['OpenStax · Principles of Marketing','https://openstax.org/details/books/principles-marketing'],['CORE Econ · Doing Economics','https://www.core-econ.org/project/doing-economics/'],['Statistikaamet · Eesti jaemüük',statsUrl]])}</section>`+
- courses.map((c,i)=>`<details class="w-src"><summary>${num(i+1)} · ${e(c.title)}</summary>${reads(c.reading)}</details>`).join('');
+ courses.map((c,i)=>`<details class="w-src"><summary>${num(i+1)} · ${e(c.title)}</summary>${reads(c.reading)}</details>`).join('')+`<details class="w-src"><summary>Ökonomeetria · õpikud peatükkide kaupa</summary>${econ.map(l=>'<h3>'+e(l.title)+'</h3>'+reads(l.reading)).join('')}</details>`;
 }
 
 
-const titles={kirjalik:'Kirjalik lõpueksam',opijuhis:'Õpijuhis',seminarid:'Seminarid','':'Majandus ja turundus',oppekava:'Õppekava',turundusrada:'Turunduse õpitee',projekt:'Uurimisprojekt',eksamid:'Kontrolltööd',hinnakatse:'Hinnakatse',turukatse:'Turu tasakaal',katsed:'Katsed ja juhtumid',allikad:'Õpikud',proov:'Raha ja maksude lisatest',lisamang:'Kontserdimäng',reklaam:'Reklaamikatse',teemad:'Lühiteemad',eksam:'Aluste test'};
+const titles={okonomeetria:'Ökonomeetria','econ-praktika':'Andmepraktikum',kirjalik:'Kirjalik lõpueksam',opijuhis:'Õpijuhis',seminarid:'Seminarid','':'Majandus ja turundus',oppekava:'Õppekava',turundusrada:'Turunduse õpitee',projekt:'Uurimisprojekt',eksamid:'Kontrolltööd',hinnakatse:'Hinnakatse',turukatse:'Turu tasakaal',katsed:'Katsed ja juhtumid',allikad:'Õpikud',proov:'Raha ja maksude lisatest',lisamang:'Kontserdimäng',reklaam:'Reklaamikatse',teemad:'Lühiteemad',eksam:'Aluste test'};
 function side(id){
  const nav=document.getElementById('acSidebar'),icon=window.AcademyArt.icon;
  const page=find(id),seminar=seminars.find(s=>s.slug===id);
  const legacy=window.WealthContent.route.find(v=>v[0]===id);
  const term=terms.findIndex((t,k)=>id==='moodul-'+(k+1)||(page&&t[2].includes(page.c.id)));
- const active=seminar?'seminarid':page||term!==-1?'oppekava':legacy?'katsed':id.startsWith('test-')?'eksamid':id;
- const items=[['','home','Avaleht'],['oppekava','book','Õppekava'],['seminarid','book','Seminarid'],['turundusrada','ads','Turunduse õpitee'],['katsed','flash','Katsed ja juhtumid'],['eksamid','exam','Kontrolltööd'],['projekt','tax','Uurimisprojekt']];
+ const active=page?.econ||id==='econ-praktika'?'okonomeetria':seminar?'seminarid':page||term!==-1?'oppekava':legacy?'katsed':id.startsWith('test-')?'eksamid':id;
+ const items=[['','home','Avaleht'],['oppekava','book','Õppekava'],['okonomeetria','book','Ökonomeetria'],['seminarid','book','Seminarid'],['turundusrada','ads','Turunduse õpitee'],['katsed','flash','Katsed ja juhtumid'],['eksamid','exam','Kontrolltööd'],['projekt','tax','Uurimisprojekt']];
  nav.hidden=false;
  nav.innerHTML=`<div class="w-navmain">${items.map(([k,svg,n])=>`<a href="${href(k)}"${active===k?' aria-current="page"':''}>${icon(svg,19)}${n}</a>`).join('')}</div>
  <div class="w-navmore"><small>Moodulid</small>${['Valik ja ostukäitumine','Hind ja kasum','Konkurents ja mõju','Majandustsükkel','Poliitika ja uued turud'].map((t,i)=>`<a href="${href('moodul-'+(i+1))}"${term===i?' aria-current="page"':''}><span class="u-n">${num(i+1)}</span>${t}</a>`).join('')}</div>
  <div class="w-navmore">${a('opijuhis','Õpijuhis')}${a('teemad','Lühiteemad ja maksud')}${a('allikad','Õpikud ja allikad')}</div>
- <div class="w-navfoot"><b>Tunnid <span data-ucount></span></b>${progress()}<b>Seminarid <span data-dcount></span></b><a href="${window.localAcademy?'https://kaalebhumal.github.io/f5304787c7/':''}#/courses">Ingliskeelsed loengud ↗</a></div>`;
+ <div class="w-navfoot"><b>Põhitunnid <span data-ucount></span></b>${progress()}<b>Ökonomeetria <span data-ecount></span></b><b>Seminarid <span data-dcount></span></b><a href="${window.localAcademy?'https://kaalebhumal.github.io/f5304787c7/':''}#/courses">Ingliskeelsed loengud ↗</a></div>`;
  nav.onclick=evt=>{if(evt.target.closest('a'))document.body.setAttribute('data-rail','closed');};
  document.querySelector('#wordmark').innerHTML=`<a href="${href('')}">${icon('logo',27)}Majandusakadeemia</a>`;
  const title=seminar?seminar.title:page?page.title:term!==-1?terms[term][0]:legacy?legacy[1]:Object.hasOwn(titles,id)?titles[id]:id.startsWith('test-')?'Teadmiste kontroll':window.AcademyData.lessons.find(l=>l.id===id)?.title||'Õpitee';
@@ -377,6 +394,8 @@ function render(h,id){
  else if(id==='seminarid')depth.index(h);
  else if(id==='opijuhis')depth.guide(h);
  else if(id==='kirjalik')depth.written(h);
+ else if(id==='okonomeetria')economics(h);
+ else if(id==='econ-praktika')ec.practical(h,{a,btn,header,reads});
  else if(l)lesson(h,l);
  else if(!id)front(h);
  else if(id==='oppekava'||id==='turundusrada'||/^moodul-[1-5]$/.test(id))catalogue(h,id);
