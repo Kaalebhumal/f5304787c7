@@ -70,16 +70,16 @@ function pairing(input){
  return m?{url:'https://'+m[1]+'.supabase.co/rest/v1/rpc/academy_sync',apiKey:m[2],secret:m[3]}:null;
 }
 
-function install({model,read,accept,persistent}){
+function install({model,read,accept,persistent,portfolio}){
  const accountKey='ma.pair.v1';
  const hosted=location.protocol==='https:'&&!window.localAcademy;
  const saved=()=>{try{return localStorage.getItem(accountKey)||'';}catch(_){return '';}};
  const allowed=()=>{try{return !window.TMS_GATE||localStorage.getItem('tms.key')===window.TMS_GATE;}catch(_){return false;}};
  let code=hosted&&pairing(saved())?saved():'';
  let running=null, retry=false, lastOK=0, status=code?'wait':'local';
- let open,box;
+ let open,box,timer,portfolioText;
  const el=id=>document.getElementById('ma-'+id);
- const labels={local:'Seo seadmed',wait:'Ootel',busy:'Sünkroonin',ok:'Sünkroonis',offline:'Võrguta',error:'Proovi uuesti',denied:'Kontrolli koodi',memory:'Selles vaates'};
+ const labels={local:'Seo seadmed',wait:'Ootel',busy:'Sünkroonin',ok:'Sünkroonis',offline:'Võrguta',error:'Proovi uuesti',denied:'Kontrolli koodi',memory:'Selles vaates',missing:'Õpimapp ootel',large:'Õpimapp liiga suur',partial:'Õpimapp ootel'};
  function show(value){
   status=value;
   const time=lastOK?new Date(lastOK).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'}):'';
@@ -87,12 +87,20 @@ function install({model,read,accept,persistent}){
    local:'Õpitulemused on praegu ainult selles brauseris.',
    wait:'Uued tulemused ootavad ühendust.',
    busy:'Ühendan seadmete tulemusi…',
-   ok:'Tulemused on sünkroonis · '+time,
+   ok:'Õpitulemused ja õpimapp on sünkroonis · '+time,
+   missing:'Õpitulemused on üle kantud. Õpimapp ootab andmebaasi uuendust.',
+   large:'Õpimapp on automaatseks ülekandeks liiga suur. Salvesta õpimapist koopia ja vaata üle teised versioonid.',
+   partial:'Õpitulemused on üle kantud. Õpimapi muudatused on ootel. Proovin uuesti.',
    offline:'Internetiühendus puudub. Proovin uuesti, kui ühendus taastub.',
    error:'Sünkroonimine ei õnnestunud. Proovin uuesti, kui leht on avatud.',
    denied:'Sidumiskood ei kehti või ühendus on keelatud. Kontrolli koodi.',
    memory:'Brauser ei lubanud sidumist salvestada. Järgmisel avamisel sisesta kood uuesti.'
   };
+  const u=portfolio?.();
+  portfolioText=!hosted?'Kohalik õppeversioon. Seadmed saad siduda akadeemia veebis.':value==='local'?'Õpimapp on selles brauseris. Ühendamiseks vali ülal „Seo seadmed“.':lines[value];
+  document.querySelectorAll('.ut-save').forEach(node=>{
+   if(u?.writable())node.textContent=portfolioText;
+  });
   if(open){
    open.dataset.state=value;
    const title=hosted?labels[value]:'Õpiseis';
@@ -100,6 +108,7 @@ function install({model,read,accept,persistent}){
    open.setAttribute('aria-label','Õpitulemused · '+title);
    open.title=lines[value];
    el('message').textContent=lines[value];
+   el('conflicts').hidden=!u?.conflicts();
    el('pair-form').hidden=!!code||!hosted;
    el('devices').hidden=!code;
    el('connect').disabled=value==='busy';
@@ -109,12 +118,14 @@ function install({model,read,accept,persistent}){
    'Brauser ei salvesta tulemusi. Kopeeri õpiseis enne lehe sulgemist.':lines[value]);
  }
  function cancel(){
+  clearTimeout(timer);
   if(running)running.abort();
   running=null;retry=false;
  }
  async function refresh(candidate=''){
   if(!hosted||!allowed()||!(candidate||code))return;
   if(running){retry=true;return;}
+  clearTimeout(timer);
   const target=candidate||code, cfg=pairing(target);
   if(!cfg){show('denied');return;}
   if(navigator.onLine===false){show('offline');return;}
@@ -122,6 +133,7 @@ function install({model,read,accept,persistent}){
   running=controller;
   const timeout=setTimeout(()=>controller.abort(),12500);
   const p=read();
+  let progressSaved=false;
   if(status!=='ok'||!lastOK||box?.open)show('busy');
   try{
    const res=await fetch(cfg.url,{
@@ -141,13 +153,20 @@ function install({model,read,accept,persistent}){
     el('pair').value='';
    }
    accept(remote);
+   progressSaved=true;
+   const channel=portfolio?.()?.channel;
+   if(channel){
+    const active=()=>running===controller&&allowed()&&target===code&&(!saved()||saved()===target);
+    if(!await channel.sync(cfg,controller.signal,active))retry=true;
+    if(!active())return;
+   }else if(portfolio?.())throw Error('portfolio unavailable');
    lastOK=Date.now();
    if(!model.contains(remote,read()))retry=true;
    show(retry?'wait':saved()===code?'ok':'memory');
   }catch(err){
    if(running===controller){
     retry=false;
-    show(err.denied?'denied':navigator.onLine===false?'offline':'error');
+    show(err.denied?'denied':navigator.onLine===false?'offline':err.unavailable?'missing':err.tooBig?'large':progressSaved?'partial':'error');
    }
   }finally{
    clearTimeout(timeout);
@@ -156,6 +175,12 @@ function install({model,read,accept,persistent}){
     if(retry){retry=false;refresh();}
    }
   }
+ }
+ function portfolioChanged(){
+  if(!code&&!running){show('local');return}
+  clearTimeout(timer);
+  show(navigator.onLine===false?'offline':'wait');
+  timer=setTimeout(()=>refresh(),650);
  }
  function changed(){
   if(!code&&!running)return;
@@ -186,13 +211,14 @@ function install({model,read,accept,persistent}){
   box.innerHTML=`
    <div class="ma-head"><h2 id="ma-title">Õpitulemused</h2><button id="ma-close" type="button" aria-label="Sulge">×</button></div>
    <div class="ma-state" id="ma-message" role="status"></div>
-   <p>Seadmed ühendavad 60 põhitunni, 8 ökonomeetriatunni ja 20 seminari lahendatud arvutus- ning valikülesanded, viimase õpikoha ja kuue testi parimad tulemused. Märkmed ja rahasummad jäävad seadmesse.</p>
+   <p>Ühendatud seadmetes uuenevad õppetükkide edenemine ja õpimapp, sealhulgas esialgsed oletused, arvutused, kirjalikud vastused, enesehindamine ja proovitööd. Õpimapi sisu krüptitakse enne saatmist. Muud isiklikud märkmed ja finantskalkulaatorite sisendid jäävad seadmesse.</p>
+   <p id="ma-conflicts" hidden>Sama töö kohta on mitu vastust. <a href="#/academy/opimapp">Võrdle õpimapis →</a></p>
    <form id="ma-pair-form" autocomplete="off">
     <label for="ma-pair">Seadmete sidumiskood</label>
     <p>Kasuta mõlemas seadmes sama isiklikku MA1-koodi. Juba seotud seadmes vali „Kopeeri sidumiskood“.</p>
     <input id="ma-pair" maxlength="180" required type="password" placeholder="MA1.…" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="ma-connect" type="submit" class="ma-primary">Ühenda ja liida tulemused</button>
-    <small>Kasuta ainult oma isiklikku koodi. Sellega saad ligipääsu õpiseisule Supabase’is. Kood salvestatakse sellesse brauserisse.</small>
+    <small>Kasuta ainult oma isiklikku koodi. Koodi valdaja saab lugeda ja muuta ka õpimapi vastuseid. Kood salvestatakse sellesse brauserisse.</small>
     <details><summary>Kust saan esimese koodi?</summary><p>Ava Macis oma isiklik sidumisfail ja vajuta „Kopeeri minu sidumiskood“. Teise seadme jaoks saad sama koodi kopeerida juba seotud seadmest. Akadeemia parool on eraldi.</p></details>
    </form>
    <div id="ma-devices" hidden>
@@ -205,7 +231,7 @@ function install({model,read,accept,persistent}){
    </div>
    ${hosted?'':`<p>Automaatseks ühendamiseks kasuta <a href="https://kaalebhumal.github.io/f5304787c7/#/academy" rel="noopener noreferrer">akadeemia veebiversiooni</a>. Kohaliku õpiseisu saad sinna kopeerida.</p>`}
    <details id="ma-backup"><summary>Varukoopia ja taastamine</summary>
-    <p>Fail sisaldab läbitud ülesandeid, poolelioleva tunni tunnust ja parimaid testitulemusi. Sidumiskood ja märkmed jäävad välja. Taastamisel liidetakse tulemused.</p>
+    <p>Fail sisaldab läbitud ülesandeid, poolelioleva tunni tunnust ja parimaid testitulemusi. Õpimapi vastuste varukoopia saad õpimapi lehelt eraldi alla laadida. Sidumiskood ja märkmed jäävad välja. Taastamisel liidetakse tulemused.</p>
     <button id="ma-backup-save">Laadi õpiseis alla</button>
     <label for="ma-backup-read">Taasta failist</label>
     <input id="ma-backup-read" type="file" accept=".json,application/json">
@@ -223,6 +249,7 @@ function install({model,read,accept,persistent}){
   el('manual').open=!hosted;
   open.onclick=()=>{box.showModal();if(code)refresh();};
   el('close').onclick=()=>box.close();
+  el('conflicts').querySelector('a').onclick=()=>box.close();
   box.onclose=()=>{
    el('pair').value=el('import').value=el('copied').textContent=el('result').textContent='';
    if(!code&&running)cancel();
@@ -270,14 +297,20 @@ function install({model,read,accept,persistent}){
   window.addEventListener('pageshow',wake);
   window.addEventListener('online',wake);
   window.addEventListener('offline',()=>{if(code)show('offline');});
-  document.addEventListener('visibilitychange',wake);
+  const flush=()=>{if(code&&status==='wait')refresh()};
+  window.addEventListener('pagehide',flush);
+  document.addEventListener('visibilitychange',()=>document.hidden?flush():wake());
   window.addEventListener('storage',evt=>{
    if(evt.key===accountKey||evt.key==='tms.key'||evt.key===null){
     cancel();code=pairing(saved())?saved():'';
     el('copied').textContent='';show(code?'wait':'local');wake();
    }
   });
-  setInterval(()=>{if(status!=='denied')wake();},30000);
+  let tick=0;
+  setInterval(()=>{
+   tick++;
+   if(status!=='denied'&&(tick%3===0||document.querySelector('.ut-wrap')))wake();
+  },10000);
   if(code&&!allowed()){
    const checkGate=setInterval(()=>{
     if(!code||allowed()){clearInterval(checkGate);wake();}
@@ -285,7 +318,7 @@ function install({model,read,accept,persistent}){
   }
   wake();
  }
- return {mount,changed,paint:()=>show(status)};
+ return {mount,changed,portfolioChanged,portfolioMessage:()=>portfolioText,paint:()=>show(status)};
 }
 
 if(typeof module==='object'&&module.exports)module.exports={createModel,pairing};

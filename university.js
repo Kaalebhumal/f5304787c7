@@ -1,4 +1,4 @@
-// Course work stays in a separate, local portfolio.
+// Portfolio records stay available offline and merge on paired devices.
 window.makeUniversity=function(tools){
 'use strict';
 const {e,a,btn,header,reads,ec,all,econ,seminars,done,fmt}=tools;
@@ -38,13 +38,102 @@ const clean=(input,strict=false)=>{
  }
  return result;
 };
-let book={},writable=true;
-try{book=clean(JSON.parse(localStorage.getItem(key)||'{}'))}catch{writable=false}
+
+const service=window.PortfolioSync, copiesKey='ma.portfolio.copies.v1';
+let book={},copies=[],writable=true,lastSeen={},activeHost,activeId;
 const warning='Salvestamine ei õnnestunud. Ära sulge lehte enne, kui oled õpimapist koopia alla laadinud.';
+function normalize(input){
+ if(!input||!Array.isArray(input.copies)||!input.work)throw Error('portfolio');
+ const entries=clean(input.work,true);
+ const work=Object.fromEntries(Object.keys(entries).sort().map(id=>[id,entries[id]]));
+ const seen=new Set(),distinct=[];
+ for(const item of input.copies){
+  if(typeof item?.id!=='string'||!Object.hasOwn(work,item.id))throw Error('copy');
+  const id=item.id,entry=clean({[id]:item.entry},true)[id];
+  const signature=JSON.stringify({id,entry});
+  if(!seen.has(signature)&&!service.same(entry,work[id])){
+   distinct.push({id,entry});seen.add(signature);
+  }
+ }
+ return {work,copies:distinct};
+}
+const snapshot=()=>normalize({work:book,copies});
+const disk=()=>normalize({work:JSON.parse(localStorage.getItem(key)||'{}'),copies:JSON.parse(localStorage.getItem(copiesKey)||'[]')});
+try{
+ const d=disk();book=d.work;copies=d.copies;lastSeen=snapshot();
+}catch{writable=false}
+function repaint(changed){
+ const h=activeHost,id=activeId;
+ if(!h?.isConnected)return;
+ if(!id){
+  const strip=h.querySelector('.ut-banner');if(strip)strip.outerHTML=banner();
+  return;
+ }
+ if(!h.querySelector('.ut-wrap'))return;
+ const nav=h.querySelector('.ut-nav');if(nav)nav.outerHTML=bar();
+ if(id==='tu-vordlus'||(notes.has(id)||id.startsWith('proovitoo-'))&&!changed)return;
+ const focus=document.activeElement,field=h.contains(focus)&&focus.id?focus.id:'';
+ const pos=field?[focus.selectionStart,focus.selectionEnd]:null;
+ const footer=h.querySelector('footer.w-foot');
+ const expanded=[...h.querySelectorAll('details')].map(d=>d.open);
+ const scroll=window.scrollY;
+ render(h,id);
+ if(footer)h.append(footer);
+ h.querySelectorAll('details').forEach((d,j)=>{if(expanded[j])d.open=true});
+ if(field){
+  const target=document.getElementById(field);
+  if(target&&h.contains(target)){
+   target.focus({preventScroll:true});
+   if(pos[0]!=null&&target.setSelectionRange)target.setSelectionRange(...pos);
+  }
+ }
+ window.scrollTo(0,scroll);
+}
+function display(s){
+ const changed=!service.same(book[activeId],s.work[activeId]);
+ // A live form closes over its record. Reuse it if only another task changed.
+ for(const id of Object.keys(s.work))if(service.same(book[id],s.work[id]))s.work[id]=book[id];
+ book=s.work;copies=s.copies;repaint(changed);
+}
+function storePortfolio(s){
+ if(!writable)throw Error('storage');
+ try{
+  const variants=JSON.stringify(s.copies);
+  if(s.copies.length||localStorage.getItem(copiesKey)!==null)localStorage.setItem(copiesKey,variants);
+  localStorage.setItem(key,JSON.stringify(s.work));
+  lastSeen=normalize(s);
+ }catch(err){writable=false;throw err}
+}
+function reconcileTabs(){
+ if(!writable)return;
+ const other=disk();
+ if(service.same(other,lastSeen))return;
+ const local=snapshot(),s=normalize(service.combine(lastSeen,local,other));
+ if(!service.same(s,other))storePortfolio(s);else lastSeen=normalize(s);
+ if(!service.same(s,local))display(s);
+}
 function save(h){
- if(writable)try{localStorage.setItem(key,JSON.stringify(book))}catch{writable=false}
+ if(writable)try{
+  if(service)reconcileTabs();
+  storePortfolio(snapshot());
+ }catch{writable=false}
  const b=h.querySelector('.ut-save');
  if(b)b.textContent=writable?'Salvestatud selles brauseris.':warning;
+ tools.onChange?.();
+}
+let channel;
+if(service){
+ channel=service.create({
+  storage:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)},
+  read(){if(!writable)throw Error('storage');reconcileTabs();return snapshot()},
+  apply(s){storePortfolio(s);display(s)},
+  normalize
+ });
+ window.addEventListener?.('storage',evt=>{
+  if((evt.key===key||evt.key===copiesKey)&&evt.newValue!==null){
+   try{reconcileTabs();tools.onChange?.()}catch{writable=false}
+  }
+ });
 }
 const isDone=id=>{const r=book[id];return !!r?.draft.trim()&&r.checked?.every(Boolean)&&r.marks?.every(Boolean)};
 const complete=i=>classes[i].filter((_,k)=>isDone(lab(i,k))).length;
@@ -59,13 +148,14 @@ function next(){
  }
  return 'projekt';
 }
-const bar=()=>`<nav class="ut-nav" aria-label="Kursuse töövahendid">${a('kursused','Kursused')}${a('opimapp','Õpimapp · '+count()+'/29')}${a('tu-vordlus','Võrdlus TÜ-ga')}</nav>`;
-const local=()=>`<p class="ac-small ut-save" role="status">${writable?'Sinu vastused jäävad selle seadme brauserisse.':warning}</p>`;
+const bar=()=>`<nav class="ut-nav" aria-label="Kursuse töövahendid">${a('kursused','Kursused')}${a('opimapp','Õpimapp · '+count()+'/29'+(copies.length?' · Võrdle versioone ('+copies.length+')':''))}${a('tu-vordlus','Võrdlus TÜ-ga')}</nav>`;
+const remoteHint=()=>window.localAcademy||location.protocol!=='https:'?'Kohalik õppeversioon. Veebis saad seadmed siduda.':'Sünkroonimiseks vali ülal „Seo seadmed“.';
+const local=()=>`<p class="ac-small ut-save" role="status">${writable?e(tools.message?.()||remoteHint()):warning}</p>`;
 const stage=(h,v)=>{h.innerHTML=`<article class="u-article ut-wrap">${bar()}${v}</article>`};
 const stageTitle=(i,k)=>'Kursus '+(i+1)+' / 9'+(k==null?'':' · praktikum '+(k+1)+' / '+classes[i].length);
 const links=arr=>`<div class="ut-links">${arr.map(([k,t])=>a(k,t+' →')).join('')}</div>`;
 const block=(title,body)=>`<details class="ut-fold"><summary>${e(title)}</summary><div>${body}</div></details>`;
-const notice=`<p class="ac-small">Õpimapi vastused ja proovitööd püsivad selles brauseris. Seadme vahetamisel ${a('opimapp','võta õpimapp failina kaasa')}. Varasemate õppetükkide edenemise sünkroonimine töötab eraldi.</p>`;
+const notice=`<p class="ac-small">Seotud seadmed jagavad ka õpimapi vastuseid ja proovitöid. ${a('opimapp','Ava õpimapp →')}</p>`;
 function card(i){
  const [title,obj]=plan[i],n=complete(i),p=classes[i].length;
  return `<section class="ut-card">
@@ -390,32 +480,59 @@ function examPage(h,i,id){
   };
  }
 }
+
+function alternateWorks(){
+ if(!copies.length)return '';
+ return `<section class="ut-conflicts ut-box"><h2>Ühest tööst on mitu versiooni</h2>
+ <p>Kahes seadmes muutus sama vastus. Võrdle allpool mõlemat. Kui vahetad põhiversiooni, jääb senine vastus siia teise variandina alles.</p>
+ ${copies.map(({id,entry},i)=>`<article class="ut-row"><h3>${e(labels.get(id))}</h3>
+ <b>Praegu kasutusel</b><div class="ut-copy">${e(describe(id,book[id]))}</div>
+ <b>Teine versioon</b><div class="ut-copy">${e(describe(id,entry))}</div>
+ <div class="w-actions"><button type="button" class="ut-restore ac-button" data-copy="${i}">Võta teine versioon kasutusele</button>
+ <button type="button" class="ut-dismiss ac-button" data-copy="${i}">Jäta alles ainult praegune</button></div></article>`).join('')}</section>`;
+}
+function describe(id,r){
+ const nums=r.vals.map((v,k)=>(k+1)+') '+(v||'—')).join('   ');
+ const label=notes.has(id)?`Arvutused ${r.checked.filter(Boolean).length}/${r.vals.length} · enesehindamine ${r.marks.filter(Boolean).length}/${r.marks.length}`:`Variant ${r.v+1} · ${r.submitted?'esitatud':'pooleli'} · ${r.best==null?'Hindamata':'Parim tulemus '+r.best+'/3'}`;
+ return label+'\n'+nums+'\n'+(r.initial?'Oletus · '+r.initial+'\n':'')+r.draft;
+}
 function portfolio(h){
  const works=()=>[...labels.keys()].filter(id=>book[id]);
- const summary=id=>{
-  const r=book[id],nums=r.vals.map((v,k)=>(k+1)+') '+(v||'—')).join('   ');
-  return (notes.has(id)?(isDone(id)?'Valmis':'Pooleli'):`Variant ${r.v+1} · ${r.submitted?'esitatud':'pooleli'} · ${gradeText(+id.slice(-1)-1)}`)+'\n'+nums+'\n'+(r.initial?'Oletus · '+r.initial+'\n':'')+r.draft;
- };
- stage(h,`${header('Õpimapp · '+count()+' / 29 praktikumi','Minu tööd','Siin on selle brauseri arvutused, otsused, enesehindamised ja proovitööde tulemused. Kirjalikule tööle annad hinnangu ise.')}
- <section class="ut-box"><h2>Võta oma tööd kaasa</h2>
- <p>Salvesta õpimapi koopia, ava teises seadmes sama leht ja vali seal „Ava koopia“. Üle lähevad nende üheksa kursuse vastused. Varasemate õppetükkide sünkroonimine on eraldi. Hoia vastuseid sisaldav fail privaatsena.</p>
+ const summary=id=>describe(id,book[id]);
+ stage(h,`${header('Õpimapp · '+count()+' / 29 praktikumi','Minu tööd','Siin on sinu arvutused, otsused, enesehindamised ja proovitööde tulemused. Kirjalikule tööle annad hinnangu ise.')}
+ ${alternateWorks()}
+ <section class="ut-box"><h2>Jätka teises seadmes</h2>
+ ${window.localAcademy||location.protocol!=='https:'?'<p>Automaatseks sünkroonimiseks ava <a href="https://kaalebhumal.github.io/f5304787c7/#/academy/opimapp">veebiversioon</a>. Kui alustasid siin, salvesta koopia ja ava see üks kord veebis.</p>':'<p>Kasuta telefonis ja arvutis sama isiklikku sidumiskoodi. Juba seotud seadmes vali ülaribalt „Sünkroonis“ ja „Kopeeri sidumiskood“. Teises seadmes vali „Seo seadmed“. Vastused uuenevad ise ka siis, kui pärast võrguühenduseta õppimist akadeemia uuesti avad.</p>'}
+ ${local()}<h3>Varukoopia</h3><p>Fail sisaldab vastuseid ja teisi versioone. Hoia seda privaatsena.</p>
  <div class="w-actions">${action('ut-export','Salvesta koopia',true)}${action('ut-import','Ava koopia')}${action('ut-text','Laadi vastused tekstina')}</div>
  <input id="ut-file" type="file" accept="application/json,.json" hidden>
- ${local()}<div id="ut-report" role="status"></div><div id="ut-choice"></div></section>
+ <div id="ut-report" role="status"></div><div id="ut-choice"></div></section>
  ${!works().length?`<h2>Alusta esimese soovitusega</h2>${btn(lab(0,0),'Uuri lõunakoha müüki →',true)}`:''}
  ${works().map(id=>`<div class="ut-row"><h3>${a(id,labels.get(id),'ut-title')}</h3><div class="ut-copy">${e(summary(id))}</div>${a(id,'Ava töö →')}</div>`).join('')}`);
  const q=s=>h.querySelector(s),file=q('#ut-file'),report=q('#ut-report'),choice=q('#ut-choice');
+
+ h.querySelectorAll('.ut-conflicts button').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.copy,{id,entry}=copies[i];
+  if(b.classList.contains('ut-restore')){
+   const old=book[id];book[id]=entry;copies[i]={id,entry:old};
+   if(!notes.has(id))book[id].best=Math.max(old.best??-1,entry.best??-1)===-1?null:Math.max(old.best??-1,entry.best??-1);
+  }else{
+   if(!window.confirm('Kas eemaldada see teine versioon kõigist seotud seadmetest? Praegune vastus jääb alles.'))return;
+   copies.splice(i,1);
+  }
+  save(h);portfolio(h);
+ });
  const tag='majandusakadeemia-opimapp-',stamp=new Date().toISOString().slice(0,10);
- q('#ut-export').onclick=()=>ec.download(h,tag+stamp+'.json',JSON.stringify({format:key,work:book},null,2),'application/json');
- q('#ut-text').onclick=()=>ec.download(h,tag+stamp+'.txt',works().map(id=>`${labels.get(id)}\n${summary(id)}`).join('\n\n'),'text/plain');
+ q('#ut-export').onclick=()=>ec.download(h,tag+stamp+'.json',JSON.stringify({format:key,work:book,copies},null,2),'application/json');
+ q('#ut-text').onclick=()=>ec.download(h,tag+stamp+'.txt',[...works().map(id=>`${labels.get(id)}\n${summary(id)}`),...copies.map(c=>`${labels.get(c.id)} · teine versioon\n${describe(c.id,c.entry)}`)].join('\n\n'),'text/plain');
  q('#ut-import').onclick=()=>file.click();
  file.onchange=async()=>{
   choice.replaceChildren();report.textContent='';
   try{
    const chosen=file.files[0];if(!chosen)return;
-   if(chosen.size>4200000)throw Error();
+   if(chosen.size>12000000)throw Error();
    const raw=JSON.parse(await chosen.text());if(raw.format!==key)throw Error();
-   const add=clean(raw.work,true),ids=Object.keys(add);
+   const imported=normalize({work:raw.work,copies:raw.copies??[]}),add=imported.work,ids=Object.keys(add);
    const conflicts=ids.filter(id=>book[id]&&JSON.stringify(add[id])!==JSON.stringify(book[id]));
    report.textContent=`Failis on ${ids.length} tööd. Neist ${conflicts.length} erinevad siin juba olevatest vastustest.`;
    if(!ids.length)return;
@@ -423,7 +540,9 @@ function portfolio(h){
    q('#ut-merge').onclick=()=>{
     const chosen=[...choice.querySelectorAll(':checked')].map(el=>el.value);
     const apply=ids.filter(id=>!book[id]||chosen.includes(id));
-    apply.forEach(id=>book[id]=add[id]);save(h);portfolio(h);
+    apply.forEach(id=>book[id]=add[id]);
+    copies=normalize({work:book,copies:[...copies,...imported.copies.filter(c=>apply.includes(c.id))]}).copies;
+    save(h);portfolio(h);
     h.querySelector('#ut-report').textContent=`Õpimappi lisatud või asendatud töid on ${apply.length}.`;
    };
   }catch{report.textContent='Vali siit õpimapist salvestatud JSON-fail. Avamine ei õnnestunud.'}
@@ -431,6 +550,7 @@ function portfolio(h){
  };
 }
 function render(h,id){
+ activeHost=h;activeId=id;
  if(!labels.has(id))return false;
  const [name,n,k]=id.split('-'),i=n-1;
  if(id==='kursused')overview(h);
@@ -441,7 +561,7 @@ function render(h,id){
  else if(name==='proovitoo')examPage(h,i,id);
  return true;
 }
-return {render,banner,label:id=>labels.get(id),back:l=>{
+return {render,banner,channel,conflicts:()=>copies.length,writable:()=>writable,label:id=>labels.get(id),back:l=>{
  const i=plan.findIndex((_,j)=>syllabus(j).includes(l));
  return i<0?'':a(course(i),'Kursus '+(i+1)+' · õppeplaan →');
 }};

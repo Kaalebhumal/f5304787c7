@@ -56,7 +56,7 @@ function next(){
 }
 const count=()=>all.filter(done).length;
 const sync=model&&window.StudySync.install({
- model,read:()=>model.snapshot(state),persistent:()=>durable,accept:p=>{
+ model,portfolio:()=>uni,read:()=>model.snapshot(state),persistent:()=>durable,accept:p=>{
   if(!model.absorb(state,p))return false;
   persist();update();return true;
  }
@@ -155,7 +155,7 @@ function art(){
  <path d="M369 175l6-41h30l6 41" fill="#dc9d58"/><path d="M372 175l6-38h23l-5 38Z" fill="#113d34"/><path d="M380 151h12q0 11-6 11t-6-11m2 14h10" stroke="#ffedc8" stroke-width="2" fill="none"/>
  </svg>`;
 }
-const uni=window.makeUniversity?.({e,a,btn,header,reads,ec,all,econ,seminars,done,fmt});
+const uni=window.makeUniversity?.({e,a,btn,header,reads,ec,all,econ,seminars,done,fmt,onChange:()=>sync?.portfolioChanged(),message:()=>sync?.portfolioMessage()});
 function front(h){
  const n=next(),started=work.some(l=>state[l.slug+'-c']||state[l.slug+'-q']);
  h.innerHTML=`<div class="u-hero"><div><div class="ac-kicker">Majandusakadeemia &nbsp; / &nbsp; 60 põhitundi · 8 ökonomeetriatundi · 20 seminari</div>
