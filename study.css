@@ -228,3 +228,48 @@ body[data-academy="1"] #ma-sync-open:is([data-state="error"],[data-state="denied
 .academy .u-case .ec-lab h3{overflow-wrap:anywhere}
 .academy .u-library .ec-presets button{max-width:100%;white-space:normal;height:auto}
 .u-case-bridge{border-inline-start:3px solid var(--ac-green);padding-inline-start:16px;font-weight:550;line-height:1.55}
+/* Applied course route */
+.ut-wrap,.ut-wrap>*{min-width:0;max-width:100%}
+.academy .ut-nav,.ut-links{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--ac-line)}
+.ut-links{align-items:flex-start;flex-direction:column;margin:16px 0}
+.ut-banner,.ut-box,.ut-card{background:var(--ac-pale);padding:clamp(16px,3vw,30px);margin:26px 0;border-radius:16px}
+.ut-banner{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--ac-green)}
+.academy .ut-banner h2,.academy .ut-card h2,.academy .ut-box h2,.academy .ut-card h3,.academy .ut-row h3,.academy .ut-source h3{margin:8px 0 12px}
+.academy .ut-banner p,.ut-wrap p:last-child{margin-bottom:0}
+.academy .ut-box h2:first-child,.academy .ut-box h3:first-child{margin-top:0}
+.ut-intro{max-width:72ch;margin-bottom:32px}
+.ut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:18px}
+.ut-card{display:flex;flex-direction:column;background:var(--ac-card);border:1px solid var(--ac-line);min-width:0;margin:0}
+.academy .ut-card h2{font-size:clamp(26px,3vw,33px)}
+.academy .ut-title{color:inherit;text-decoration:none}
+.academy .ut-title:hover{text-decoration:underline;text-underline-offset:4px}
+.ut-card p{flex:1;margin:4px 0 18px}
+.ut-meter{display:flex;align-items:center;gap:16px;margin:6px 0 12px}
+.ut-meter progress{min-width:0;width:0;flex:1;height:10px;accent-color:var(--ac-green)}
+.ut-wrap small{font-size:14px;color:var(--ac-muted)}
+.ut-wrap .w-between,.ut-wrap .w-actions,.ut-banner .w-actions{flex-wrap:wrap;gap:10px 16px}
+.ut-row,.ut-source{border-top:1px solid var(--ac-line);padding:22px 0}
+.ut-fold{border-bottom:1px solid var(--ac-line);margin:12px 0}
+.ut-fold>summary{cursor:pointer;padding:14px 0;color:var(--ac-green);font-weight:650}
+.ut-fold[open]>summary{margin-bottom:12px}
+.ut-wrap .ut-task{border-top:1px solid var(--ac-line);padding:22px 0}
+.ut-input,.ut-line{display:flex;gap:12px;margin:12px 0;align-items:center;flex-wrap:wrap}
+.ut-brief,.ut-task label{display:block;line-height:1.55}
+.ut-wrap #ut-initial,.ut-wrap .ut-input input,.ut-wrap textarea,.ut-wrap select{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--ac-muted);background:var(--ac-card);min-width:0;color:inherit;max-width:100%;border-radius:8px}
+.ut-wrap .ut-input input{width:170px;font-variant-numeric:tabular-nums;scroll-margin-top:160px}
+.ut-wrap textarea{margin:16px 0;display:block;width:100%;resize:vertical;min-height:180px}
+.ut-wrap .ut-line{align-items:flex-start;flex-wrap:nowrap;cursor:pointer;margin:14px 0}
+.ut-wrap .ut-line input{flex:0 0 20px;width:20px;height:20px;accent-color:var(--ac-green);margin:4px 0}
+.ut-fb,.ut-summary,.ut-review{font-size:16px;line-height:1.6}
+.ut-fb strong,.ut-status{color:var(--ac-green)}
+.ut-summary:not(:empty),#ut-alert:not(:empty),#ut-report:not(:empty){font-weight:600;margin:16px 0}
+.ut-wrap svg{width:100%;height:auto;max-width:600px;display:block;margin:auto}
+.ut-wrap svg text{font:15px system-ui;fill:currentColor}
+.ut-wrap .ac-button,.ut-banner .ac-button{max-width:100%;height:auto;white-space:normal;text-align:center}
+.ut-copy{white-space:pre-wrap;margin:8px 0 14px}
+.ut-wrap :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--ac-green);outline-offset:3px}
+#ut-result{scroll-margin:90px}
+@media(max-width:550px){.ut-wrap .ut-nav{gap:10px 16px}.ut-box,.ut-card{padding:16px}.ut-wrap .ut-box{margin-inline:-6px}.ut-wrap h1{font-size:34px}.ut-wrap .ac-kicker{letter-spacing:.07em}}
+
+
+.ut-wrap #ut-initial{width:100%;margin:12px 0}.ut-wrap #ut-recall:empty{display:none}.ut-wrap #ut-recall{border-left:3px solid var(--ac-gold);padding-left:16px;font-style:italic}

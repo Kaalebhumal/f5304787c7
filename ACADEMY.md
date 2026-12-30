@@ -59,3 +59,13 @@ Tax sources were read on **28 December 2026**:
 - https://www.emta.ee/eraklient/maksud-ja-tasumine/tulu-deklareerimine/tulumaksu-tagastamine-ja-juurdemaksmine
 
 The donation calculator estimates the **incremental reduction in annual income-tax liability**, not guaranteed cash back. It respects recipient eligibility, the combined donation/training cap, the income-percentage cap and remaining taxable income after the general allowance. It omits other deductions and foreign-tax credits. Actual refund/additional payment also depends on prepaid tax and other obligations.
+
+## Applied courses and self-assessment
+
+Open `#/academy/kursused` to see nine learning sequences. The course references at `#/academy/tu-vordlus` reflect public University of Tartu curriculum 2442 and course descriptions for the 2026 intake. This independent learning resource awards no credits. The academic descriptions are linked for comparison. No Moodle content or official exam solutions are included.
+
+The 29 practicums include 123 numerical checks, 100 self-review criteria and data downloads. A practicum counts as complete after the calculations, a written decision and the learner's review. Each course has three variants of a formative assessment. The score covers only calculations. For review, compare the written decision with the sample and solicit external feedback.
+
+`university-data.js` contains course plans, references and exercises. `university.js` renders the courses, assessment, simulations and portfolio. The existing 176 synchronised steps are unchanged. Portfolio data use the separate local key `ma.portfolio.v1`. Export JSON from `#/academy/opimapp` before changing device, clearing storage or opening an offline copy. Import preserves existing answers unless the learner specifically selects replacements. Starting a new variant keeps the best score and replaces the last response for that course. Export the solution first to preserve it.
+
+Run `node --test tests/*.test.cjs` before deployment. Both scripts must also be present in the entry page and service worker asset list.

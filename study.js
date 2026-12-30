@@ -155,6 +155,7 @@ function art(){
  <path d="M369 175l6-41h30l6 41" fill="#dc9d58"/><path d="M372 175l6-38h23l-5 38Z" fill="#113d34"/><path d="M380 151h12q0 11-6 11t-6-11m2 14h10" stroke="#ffedc8" stroke-width="2" fill="none"/>
  </svg>`;
 }
+const uni=window.makeUniversity?.({e,a,btn,header,reads,ec,all,econ,seminars,done,fmt});
 function front(h){
  const n=next(),started=work.some(l=>state[l.slug+'-c']||state[l.slug+'-q']);
  h.innerHTML=`<div class="u-hero"><div><div class="ac-kicker">Majandusakadeemia &nbsp; / &nbsp; 60 põhitundi · 8 ökonomeetriatundi · 20 seminari</div>
@@ -162,6 +163,7 @@ function front(h){
  <div id="ma-continue" class="w-actions">${btn(n?n.slug:'test-6',n?(started?'Jätka õppimist →':'Alusta esimest tundi →'):'Tee lõpueksam →',true)}${a('oppekava','Kõik õppeained')}${a('juhtumid','48 pärisjuhtumit →')}</div>
  <p class="ac-small" id="ma-next" hidden></p></div>
  <section class="u-cafe">${art()}<div class="u-counter"><div class="ac-kicker">Hinnakatse · vali lõuna hind</div><div class="u-prices">${[6,8,10].map(v=>`<button data-price="${v}" aria-pressed="false">${v} €</button>`).join('')}</div><div id="u-cafe-result" aria-live="polite"></div></div></section></div>
+ ${uni?.banner()||''}
  <div class="d-band"><div><b>Kuidas õppida ja oma taset kontrollida?</b><small>Alusta esimese tunni näitest ning liigu arvutustest iseseisva uurimuseni.</small></div>${a('opijuhis','Õpijuhis →')}${a('okonomeetria','Ökonomeetria →')}${a('seminarid','Seminarid →')}</div>
  <div class="u-rule"><div><div class="ac-kicker">Õpitee</div><h2>Viis õppemoodulit</h2></div>${a('turundusrada','Turunduse õpitee →')}</div>
  ${terms.map((t,i)=>`<a class="u-term" href="${href('moodul-'+(i+1))}"><span class="u-no">${num(i+1)}</span><div><h3>${t[0]}</h3><span>${t[1]}</span></div><b><span data-term="${i}"></span> ${window.AcademyArt.icon('arrow')}</b></a>`).join('')}
@@ -195,6 +197,7 @@ function catalogue(h,mode){
  const promo=mode==='turundusrada',one=mode.startsWith('moodul-'),i=+mode.split('-')[1]-1;
  const t=terms[i];
  h.innerHTML=(one?header('Moodul '+unit(i)+' / V',t[0],t[1]):promo?header('4 ainet · 16 õppetükki','Turunduse õpitee','Alusta kliendi käitumisest. Kujunda pakkumine, vali kanal, mõõda mõju ja otsusta, kas kasvada. Iga õppetüki lõpus on seotud majandusteema.'):header('5 moodulit · 15 ainet + ökonomeetria','Kõik õppeained','Igas põhiaines on neli õppetükki. III mooduli järel on kaheksa ökonomeetriatundi. Vali teema või liigu järjekorras turu uurimisest iseseisva analüüsini.'))+
+ (!one&&!promo&&uni?`<div class="ut-nav">${a('kursused','Kursused ja praktikumid →')}${a('tu-vordlus','Võrdlus TÜ-ga →')}</div>`:'')+
  (one?`<div class="w-actions">${a('oppekava','← Õppekava')}${btn('test-'+(i+1),'Mooduli kontrolltöö')}</div>`:
  `<label class="u-search">Otsi õppetükki<input type="search" id="u-query" autocomplete="off" placeholder="Näiteks hinnaelastsus, regressioon või kaubamärk"></label><div id="u-search-results" aria-live="polite"></div>`)+
  `<div id="u-list">${terms.map(([name,sub,group],x)=>one&&x!==i?'':`<div class="u-coursegroup">
@@ -308,7 +311,7 @@ function lesson(h,l){
  const note='note-'+l.slug;
  const nextMarketing=marketing.includes(l.c.id)&&last?all.slice(idx+1).find(x=>marketing.includes(x.c.id)):null;
  h.innerHTML=`<article class="u-article">
- <div class="w-between">${a(back,'← '+l.c.title)}</div>
+ <div class="w-between">${a(back,'← '+l.c.title)}${uni?.back(l)||''}</div>
  ${header(l.econ?'Ökonomeetria · Peatükk '+(idx+1)+' / 8':'Moodul '+unit(term)+' · Peatükk '+(idx%12+1)+' / 12',l.title,l.question)}
  ${l.real?`<div class="u-scene"><b>${e(l.topic)}</b> · Õppenäide väljamõeldud arvudega</div>`:''}
  ${ec.book(l)}
@@ -462,8 +465,8 @@ function side(id){
  const page=find(id),seminar=seminars.find(s=>s.slug===id);
  const legacy=window.WealthContent.route.find(v=>v[0]===id);
  const term=terms.findIndex((t,k)=>id==='moodul-'+(k+1)||(page&&t[2].includes(page.c.id)));
- const active=page?.econ||id==='econ-praktika'?'okonomeetria':seminar?'seminarid':page||term!==-1?'oppekava':legacy?'katsed':id.startsWith('test-')?'eksamid':id;
- const items=[['','home','Avaleht'],['oppekava','book','Õppekava'],['okonomeetria','book','Ökonomeetria'],['seminarid','book','Seminarid'],['turundusrada','ads','Turunduse õpitee'],['juhtumid','book','Pärisjuhtumid'],['katsed','flash','Katsed ja mängud'],['eksamid','exam','Kontrolltööd'],['projekt','tax','Uurimisprojekt']];
+ const active=uni?.label(id)?'kursused':page?.econ||id==='econ-praktika'?'okonomeetria':seminar?'seminarid':page||term!==-1?'oppekava':legacy?'katsed':id.startsWith('test-')?'eksamid':id;
+ const items=[['','home','Avaleht'],...(uni?[['kursused','book','Kursused']]:[]),['oppekava','book','Õppekava'],['okonomeetria','book','Ökonomeetria'],['seminarid','book','Seminarid'],['turundusrada','ads','Turunduse õpitee'],['juhtumid','book','Pärisjuhtumid'],['katsed','flash','Katsed ja mängud'],['eksamid','exam','Kontrolltööd'],['projekt','tax','Uurimisprojekt']];
  nav.hidden=false;
  nav.innerHTML=`<div class="w-navmain">${items.map(([k,svg,n])=>`<a href="${href(k)}"${active===k?' aria-current="page"':''}>${icon(svg,19)}${n}</a>`).join('')}</div>
  <div class="w-navmore"><small>Moodulid</small>${['Valik ja ostukäitumine','Hind ja kasum','Konkurents ja mõju','Majandustsükkel','Poliitika ja uued turud'].map((t,i)=>`<a href="${href('moodul-'+(i+1))}"${term===i?' aria-current="page"':''}><span class="u-n">${num(i+1)}</span>${t}</a>`).join('')}</div>
@@ -471,7 +474,7 @@ function side(id){
  <div class="w-navfoot"><b>Põhitunnid <span data-ucount></span></b>${progress()}<b>Ökonomeetria <span data-ecount></span></b><b>Seminarid <span data-dcount></span></b><a href="${window.localAcademy?'https://kaalebhumal.github.io/f5304787c7/':''}#/courses">Ingliskeelsed loengud ↗</a></div>`;
  nav.onclick=evt=>{if(evt.target.closest('a'))document.body.setAttribute('data-rail','closed');};
  document.querySelector('#wordmark').innerHTML=`<a href="${href('')}">${icon('logo',27)}Majandusakadeemia</a>`;
- const title=seminar?seminar.title:page?page.title:term!==-1?terms[term][0]:legacy?legacy[1]:Object.hasOwn(titles,id)?titles[id]:id.startsWith('test-')?'Teadmiste kontroll':window.AcademyData.lessons.find(l=>l.id===id)?.title||'Õpitee';
+ const title=uni?.label(id)||(seminar?seminar.title:page?page.title:term!==-1?terms[term][0]:legacy?legacy[1]:Object.hasOwn(titles,id)?titles[id]:id.startsWith('test-')?'Teadmiste kontroll':window.AcademyData.lessons.find(l=>l.id===id)?.title||'Õpitee');
  document.querySelector('#crumb').innerHTML=`${a('','Majandusakadeemia')} <span> / ${e(title)}</span>`;
  document.title=title+' · Majandusakadeemia';
  document.querySelector('#themeBtn').setAttribute('aria-label','Hele või tume vaade');
@@ -481,7 +484,8 @@ function side(id){
 function render(h,id){
  const l=find(id);
  const seminar=seminars.find(s=>s.slug===id);
- if(seminar)depth.open(h,seminar);
+ if(uni?.render(h,id)){}
+ else if(seminar)depth.open(h,seminar);
  else if(id==='seminarid')depth.index(h);
  else if(id==='opijuhis')depth.guide(h);
  else if(id==='kirjalik')depth.written(h);
