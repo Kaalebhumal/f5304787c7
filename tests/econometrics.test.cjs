@@ -5,9 +5,9 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const {createModel}=require('../study-sync.js');
 const sandbox={window:{}};
-for(const name of ['study-init','study-bridges-23','study-bridges-45','study-micro','study-methods','study-marketing','study-macro','econ-foundations','econ-applied','econ-ui'])
+for(const name of ['study-init','study-micro','study-methods','study-marketing','study-macro','econ-foundations','econ-applied','econ-ui'])
  vm.runInNewContext(fs.readFileSync(require.resolve('../'+name+'.js'),'utf8'),sandbox);
-const {STUDY,STUDY_LEADS,ECON,EconTools:E}=sandbox.window;
+const {STUDY,ECON,EconTools:E}=sandbox.window;
 test('The first module and eight linked econometrics chapters render narrative, tables and real tasks',()=>{
  assert.equal(ECON.length,8);
  for(const l of ECON){
@@ -19,11 +19,20 @@ test('The first module and eight linked econometrics chapters render narrative, 
  }
  const first=STUDY.filter(c=>['alused','andmed','klient'].includes(c.id)).flatMap(c=>c.lessons);
  assert.equal(first.length,12);
- assert.equal(Object.keys(STUDY_LEADS).length,48);
- for(const c of STUDY.filter(c=>!['alused','andmed','klient'].includes(c.id)))c.lessons.forEach((l,i)=>{
-   const lead=STUDY_LEADS[c.id+'-'+(i+1)];assert.ok(lead?.length>=150,l.title);
-   assert.ok(E.book({...l,lead}).startsWith('<p>'));
- });
+ const cases=STUDY.flatMap(c=>c.lessons).filter(l=>l.real);
+ assert.equal(cases.length,48);
+ assert.equal(new Set(cases.map(l=>l.real.title)).size,48);
+ for(const l of cases){
+   assert.ok(l.topic && l.real.bridge.length>60 && l.real.text.length>200 && /\d/.test(l.real.text),l.title);
+   assert.ok(l.real.sources.length>=1);
+   for(const [name,url] of l.real.sources) assert.ok(name.length>3&&new URL(url).protocol==='https:');
+   assert.ok(l.parts.length>=3&&l.parts.map(p=>p[1]).join(' ').split(/\s+/).length>=190,l.title);
+   assert.ok(E.book(l).includes('<table>') && E.book(l).includes('</p><p>'),l.title);
+   for(const [,,rows,caption] of l.parts)if(rows){
+    assert.ok(rows.length>=2&&rows.every(row=>row.length===rows[0].length&&row.every(s=>String(s).trim())));
+    assert.ok(caption,l.title);
+   }
+ }
  for(const l of first)assert.ok(E.book(l).includes('</p><p>'),l.title);
  const lesson=STUDY.find(c=>c.id==='andmed').lessons[0];
  assert.match(E.book(lesson),/<table>.*?900.*?11%.*?27.*?3%/s);

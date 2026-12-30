@@ -12,7 +12,7 @@ The default route `#/academy` introduces economics and marketing with an interac
 
 ## Econometrics and the first module
 
-The first twelve lessons now work through a photo studio, a stationery shop run by the same photographer and a station café. Other core lessons use opening cases from the two study-bridges files. The fifth chapter at `#/academy/andmed-1` has an interactive exercise on changing weights.
+The first twelve lessons now work through a photo studio, a stationery shop run by the same photographer and a station café. All 48 chapters in modules II–V now have full worked narratives, data tables, exercises and sources in each lesson’s real field. The searchable case library at `#/academy/juhtumid` uses those same records. Interactive comparisons accompany the Tartu bike-share passes, the minimum wage study, the Estonian government bond and the SEK/EUR example. The fifth chapter at `#/academy/andmed-1` has an interactive exercise on changing weights.
 
 After the third module, `#/academy/okonomeetria` links eight chapters on statistical modelling and causal inference. `#/academy/econ-praktika` includes a separate replication exercise using a fictional dataset. Both data downloads and the calculation script are generated locally. Lesson numbers in the storage format remain stable. Eight new chapters follow the 60 original lessons and 20 seminars in storage, while their reading order is between modules III and IV.
 

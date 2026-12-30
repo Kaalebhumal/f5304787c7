@@ -205,3 +205,26 @@ body[data-academy="1"] #ma-sync-open:is([data-state="error"],[data-state="denied
 .ec-data tbody tr{padding-bottom:6px}
 .ec-data tbody td span{overflow-wrap:anywhere}
 }
+
+/* Case readings, source notes and one-variable comparisons */
+.u-scene{margin-block:18px 24px;color:var(--ac-muted);font-size:15px;line-height:1.55}
+.u-case{margin:2em 0;padding:clamp(16px,3vw,30px);border:1px solid var(--ac-line);border-top:4px solid var(--ac-green);border-radius:8px 8px 18px 18px;background:var(--ac-pale)}
+.academy .u-case h2{margin-top:8px}
+.u-case .ec-lab{padding:clamp(12px,2vw,20px)}
+.u-case-content .u-reads{margin-top:10px}
+.u-case-content .u-reads a,.u-library summary,.u-scene,.u-case h2,.u-case h3{overflow-wrap:anywhere}
+.u-case-links{margin-top:20px}
+.academy .u-library summary{display:list-item;font-size:clamp(18px,2vw,21px);line-height:1.4;padding-bottom:7px}
+.u-library .u-case-content{font-size:17px;padding-bottom:15px}
+.u-library summary small{display:block;color:var(--ac-muted);margin-top:6px;font-size:15px;font-weight:450}
+.u-library #case-list section{margin:34px 0}
+.u-measure{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;line-height:1.45}
+.u-strip{position:relative;height:12px;border-radius:4px;overflow:hidden;background:var(--ac-line);margin:7px 0 16px}
+.u-strip i{position:absolute;height:100%;background:var(--ac-green)}
+.u-strip:nth-of-type(4) i{background:var(--ac-accent)}
+.u-signed:after{content:'';position:absolute;left:50%;width:2px;height:100%;background:var(--ac-ink)}
+.academy .u-case .ec-lab output{float:none;white-space:nowrap}
+.academy .u-case .ec-lab input{width:100%;max-width:100%;min-width:0}
+.academy .u-case .ec-lab h3{overflow-wrap:anywhere}
+.academy .u-library .ec-presets button{max-width:100%;white-space:normal;height:auto}
+.u-case-bridge{border-inline-start:3px solid var(--ac-green);padding-inline-start:16px;font-weight:550;line-height:1.55}

@@ -9,7 +9,7 @@ const terms=[
  ['Poliitika ja uued turud','Kuidas valida eksporditurgu ja hinnata mõju ühiskonnale?',['avalik','maailm','strateegia'],'Võrdle kaht turgu. Põhjenda, kuidas muudavad sinu valikut ostujõud, valuutarisk, regulatsioon, konkurendid ja tehingu mõju kõrvalistele inimestele.']
 ];
 const ids=terms.flatMap(t=>t[2]), courses=ids.map(id=>window.STUDY.find(c=>c.id===id));
-const all=courses.flatMap((c,i)=>c.lessons.map((l,n)=>({...l,lead:window.STUDY_LEADS?.[c.id+'-'+(n+1)],c,n,i,slug:c.id+'-'+(n+1)})));
+const all=courses.flatMap((c,i)=>c.lessons.map((l,n)=>({...l,c,n,i,slug:c.id+'-'+(n+1)})));
 const marketing=['klient','pakkumine','turundus','strateegia'];
 const pairs=[
  ['alused-1','klient-1'],['alused-2','pakkumine-1'],['alused-3','strateegia-2'],['alused-4','turundus-2'],
@@ -159,7 +159,7 @@ function front(h){
  const n=next(),started=work.some(l=>state[l.slug+'-c']||state[l.slug+'-q']);
  h.innerHTML=`<div class="u-hero"><div><div class="ac-kicker">Majandusakadeemia &nbsp; / &nbsp; 60 põhitundi · 8 ökonomeetriatundi · 20 seminari</div>
  <h1>Majandus ja<br> turundus</h1><p>Kuidas kujuneb hind? Miks inimesed ostavad? Õpi turgu analüüsima, katset kavandama ja oma otsust arvudega kaitsma.</p>
- <div id="ma-continue" class="w-actions">${btn(n?n.slug:'test-6',n?(started?'Jätka õppimist →':'Alusta esimest tundi →'):'Tee lõpueksam →',true)}${a('oppekava','Kõik õppeained')}</div>
+ <div id="ma-continue" class="w-actions">${btn(n?n.slug:'test-6',n?(started?'Jätka õppimist →':'Alusta esimest tundi →'):'Tee lõpueksam →',true)}${a('oppekava','Kõik õppeained')}${a('juhtumid','48 pärisjuhtumit →')}</div>
  <p class="ac-small" id="ma-next" hidden></p></div>
  <section class="u-cafe">${art()}<div class="u-counter"><div class="ac-kicker">Hinnakatse · vali lõuna hind</div><div class="u-prices">${[6,8,10].map(v=>`<button data-price="${v}" aria-pressed="false">${v} €</button>`).join('')}</div><div id="u-cafe-result" aria-live="polite"></div></div></section></div>
  <div class="d-band"><div><b>Kuidas õppida ja oma taset kontrollida?</b><small>Alusta esimese tunni näitest ning liigu arvutustest iseseisva uurimuseni.</small></div>${a('opijuhis','Õpijuhis →')}${a('okonomeetria','Ökonomeetria →')}${a('seminarid','Seminarid →')}</div>
@@ -206,10 +206,99 @@ function catalogue(h,mode){
  q.oninput=()=>{
   const text=q.value.trim().toLocaleLowerCase('et');
   h.querySelector('#u-list').hidden=!!text;
-  const found=[...all,...econ].filter(l=>(!promo||marketing.includes(l.c.id))&&[l.title,l.c.title,l.question,l.formula,...(l.parts||[]).flat(),l.example,l.lead,...(l.sections||[]).flatMap(p=>[p.title,...p.paragraphs])].join(' ').toLocaleLowerCase('et').includes(text));
+  const found=[...all,...econ].filter(l=>(!promo||marketing.includes(l.c.id))&&[l.title,l.c.title,l.question,l.formula,...(l.parts||[]).flat(),l.example,l.lead,l.topic,l.real?.title,l.real?.text,...(l.sections||[]).flatMap(p=>[p.title,...p.paragraphs])].join(' ').toLocaleLowerCase('et').includes(text));
   res.innerHTML=text?`<p>${found.length} vastet</p>`+found.map(row).join(''):'';
  };
 }
+
+const experiments={
+ 'pakkumine-3':{
+  title:'Mitu 30-päevast piletit sul vaja läheks?',
+  intro:'Võrdle 2022. aasta hinnakirjaga. Vaata kolme järjestikust 30-päevast perioodi. Oletame, et sõidad igal valitud perioodil sageli ja ükski sõit ei ületa tundi.',
+  label:'Perioode, mil sõidaksid',min:1,max:3,step:1,start:3,unit:'',digits:0,
+  calculate:n=>[n*12,30,`${n} × 12 € = ${n*12} €. ${n===3?'Pikema piletiga säästad 6 €.':'Ostes ainult vajalikud lühemad piletid, säästad '+(30-n*12)+' €.'}`],
+  rows:['30 päeva piletid','90 päeva pilet'],money:' €'
+ },
+ 'mootmine-4':{
+  title:'Mis oleks, kui naaberosariigis poleks töökohti kadunud?',
+  intro:'Jäta New Jersey muutus samaks. Muuda ainult Pennsylvania restoranide keskmist töötajate arvu pärast palgatõusu. Algne 21,17 pärineb uuringust. Proovi ka 23,33, mille korral poleks Pennsylvanias olnud mingit muutust.',
+  label:'Täistöökohti pärast muutust Pennsylvanias',min:20,max:26,step:0.01,start:21.17,unit:'',digits:2,
+  calculate:v=>{
+   const change=v-23.33, estimate=0.59-change;
+   return [0.59,estimate,`New Jersey muutus oli +0,59. Pennsylvanias on muutus ${fmt(v,2)} − 23,33 = ${fmt(change,2)}. Vahede vahe on ${fmt(estimate,2)} töökohta restorani kohta. ${v===21.17?'See on uuringu ümardatud andmetest saadud võrdlus.':v===23.33?'Nüüd annab üksnes New Jersey põhjal tehtud arvutus sama tulemuse.':'See on sinu oletusega arvutus. Võrdlusrühma käekäigust võib sõltuda isegi mõju märk.'}`];
+  },rows:['New Jersey muutus','Vahede vahe'],money:'',presets:[['Uuring',21.17],['Muutuseta',23.33],['Kasv ühe koha võrra',24.33]]
+ },
+ 'finants-1':{
+  title:'Mis hinnaga ostaksid kaks lubatud makset?',
+  intro:'Hoia Eesti riigi 2024. aasta võlakirja maksed paigal. Muuda ainult seda, millist aastatootlust ostja võlakirja väljalaskmise päeval nõuaks. Jätame maksud ja tasud välja.',
+  label:'Nõutav aastatootlus',unit:'%',min:0,max:10,step:0.1,start:3.3,digits:1,
+  calculate:v=>{
+    const f=1+v/100,price=3.30/f+103.30/f**2;
+    return [100,price,`3,30 ÷ ${fmt(f,3)} + 103,30 ÷ ${fmt(f,3)}² = ${fmt(price,2)} €. ${v===3.3?'Kupongimäär ja nõutav tootlus on võrdsed. Proovi nüüd 5%.':v>3.3?'Sama maksete jada eest pakuksid alla nimiväärtuse.':'Võlakiri pakub nõutavast määrast kõrgemat kupongi. Ostja võib maksta nimiväärtusest rohkem.'}`];
+  },rows:['Nimiväärtus','Arvutuslik hind'],money:' €',presets:[['Kupongimäär',3.3],['Tootlus 5%',5]]
+ },
+ 'maailm-2':{
+  title:'Kui palju laekuks 1200 Rootsi krooni eest?',
+  intro:'Vali üks kahest Euroopa Keskpanga võrdluskursist või katseta oma kurssi. Jätame teenustasu ja panga kursivahe välja. Kui ühe euro saamiseks kulub rohkem kroone, mis saab müüja eurotulust?',
+  label:'Rootsi kroone ühe euro eest',unit:' SEK',min:9,max:14,step:0.001,start:11.459,digits:3,
+  calculate:v=>[1200/11.096,1200/v,`1200 ÷ ${fmt(v,3)} = ${fmt(1200/v,2)} €. ${v===11.096?'See on 2023. aasta viimane avaldatud võrdluskurss.':v===11.459?'2024. aasta lõpu kursiga laekuks ligi 3,43 eurot vähem.':'Sinu oletatud kursiga laekuks '+fmt(Math.abs(1200/v-1200/11.096),2)+' eurot '+(v>11.096?'vähem':'rohkem')+' kui 2023. aasta lõpu kursiga.'}`],
+  rows:['2023. aasta lõpp','Valitud kurss'],money:' €',presets:[['29.12.2023',11.096],['31.12.2024',11.459]]
+ }
+};
+function mountExperiment(h,slug){
+ const box=h.querySelector('[data-case-lab]'),x=experiments[slug];
+ if(!box||!x)return;
+ box.innerHTML=`<div class="ac-kicker">Proovi ise · muuda eeldust</div><h3>${e(x.title)}</h3>${ec.prose(x.intro)}
+ <label for="case-range">${e(x.label)} <output for="case-range"></output></label>
+ <input id="case-range" type="range" min="${x.min}" max="${x.max}" step="${x.step}" value="${x.start}">
+ <div class="ec-presets">${(x.presets||[]).map(([name,value])=>`<button type="button" data-value="${value}">${e(name)}</button>`).join('')}</div>
+ <div data-case-result aria-live="polite"></div>`;
+ const slider=box.querySelector('input'),presets=box.querySelectorAll('button');
+ function draw(){
+  const v=Number(slider.value),[first,second,answer]=x.calculate(v);
+  box.querySelector('output').textContent=fmt(v,x.digits)+x.unit;
+  presets.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.value===v)));
+  const max=Math.max(Math.abs(first),Math.abs(second),0.01),signed=slug==='mootmine-4';
+  box.querySelector('[data-case-result]').innerHTML=[first,second].map((n,i)=>{
+   const w=Math.abs(n)/max*(signed?50:100);
+   return `<div class="u-measure"><div>${e(x.rows[i])}</div><b>${fmt(n,2)}${x.money}</b></div><div aria-hidden="true" class="u-strip${signed?' u-signed':''}"><i style="width:${w}%;left:${signed?n<0?50-w:50:0}%"></i></div>`;
+  }).join('')+ec.prose(answer);
+ }
+ presets.forEach(b=>b.onclick=()=>{slider.value=b.dataset.value;draw();});
+ slider.oninput=draw;draw();
+}
+function caseContent(l,library=false){
+ const r=l.real;
+ return `<div class="u-case-content">${ec.prose(r.text)}${!library&&experiments[l.slug]?'<aside class="ec-lab" data-case-lab></aside>':''}
+ <div class="ac-kicker">Allikad</div>${reads(r.sources)}
+ <div class="u-case-links">${library?btn(l.slug,experiments[l.slug]?'Ava tund ja katseta →':'Ava õppetükk →',true):a('juhtumid','Kõik pärisjuhtumid →')}</div></div>`;
+}
+function caseIndex(h){
+ const cases=all.filter(l=>l.real);
+ h.innerHTML=`<article class="u-article u-library">${header('II–V moodul · '+cases.length+' juhtumit','Pärisjuhtumid','Ava juhtum, et näha andmeid ja allikaid. Seotud õppetükis saad meetodi sammhaaval läbi teha. Uuringute hinnangud, ettevõtete aruanded ja arvutusnäited vastavad eri küsimustele. Kontrolli alati, mida mõõdeti.')}
+ <label class="u-search" for="case-search">Otsi ettevõtet, riiki või teemat<input id="case-search" type="search" autocomplete="off" placeholder="Näiteks Ryanair, Tartu või intress"></label>
+ <div class="ec-presets"><button type="button" data-scope="all">Kõik</button><button type="button" data-scope="labs">Muudetavate arvudega</button></div>
+ <p class="ac-small" id="case-count" role="status"></p><div id="case-list"></div></article>`;
+ const input=h.querySelector('#case-search'),controls=h.querySelectorAll('[data-scope]');
+ let scope='all';
+ function populate(){
+  const query=input.value.toLocaleLowerCase('et').trim().split(/\s+/);
+  const hits=cases.filter(l=>{
+   const s=[l.topic,l.title,l.c.title,l.real.title,l.real.text,...l.real.sources.map(r=>r[0])].join(' ').toLocaleLowerCase('et');
+   return (scope!=='labs'||experiments[l.slug])&&query.every(w=>s.includes(w));
+  });
+  controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===scope)));
+  h.querySelector('#case-count').textContent=hits.length?`${hits.length} ${hits.length===1?'juhtum':'juhtumit'}`:'Selle otsinguga juhtumeid ei leidnud. Proovi lühemat sõna või vali „Kõik“.';
+  h.querySelector('#case-list').innerHTML=terms.map(([name,,group],i)=>{
+    const list=hits.filter(l=>group.includes(l.c.id));
+    if(!list.length)return '';
+    return `<section><h2>${unit(i)} · ${e(name)}</h2>${list.map(l=>`<details data-case="${l.slug}"><summary>${e(l.real.title)}<small>${e(l.topic)}${experiments[l.slug]?' · Katseta ise':''}</small></summary>${caseContent(l,true)}</details>`).join('')}</section>`;
+  }).join('');
+ }
+ input.oninput=populate;controls.forEach(b=>b.onclick=()=>{scope=b.dataset.scope;populate();});populate();
+}
+
+
 function lesson(h,l){
  const series=l.econ?econ:all,term=Math.floor(l.i/3),idx=series.indexOf(l),after=series[idx+1],before=series[idx-1],last=!l.econ&&idx%12===11;
  const back=l.econ?'okonomeetria':'moodul-'+(term+1);
@@ -221,25 +310,27 @@ function lesson(h,l){
  h.innerHTML=`<article class="u-article">
  <div class="w-between">${a(back,'← '+l.c.title)}</div>
  ${header(l.econ?'Ökonomeetria · Peatükk '+(idx+1)+' / 8':'Moodul '+unit(term)+' · Peatükk '+(idx%12+1)+' / 12',l.title,l.question)}
+ ${l.real?`<div class="u-scene"><b>${e(l.topic)}</b> · Õppenäide väljamõeldud arvudega</div>`:''}
  ${ec.book(l)}
  ${l.econ?`<aside class="u-formula"><div class="ac-kicker">Mida otsustamiseks kaasa võtta?</div>${ec.prose(l.takeaway)}</aside>`:`
  <aside class="u-formula"><div class="ac-kicker">Põhiseos</div><strong>${e(l.formula)}</strong></aside>
  <section class="u-example"><h2>${l.slug==='andmed-1'?'Kontrollime, kuhu kadusid 54 tellimust':'Lahendatud näide'}</h2>${ec.prose(l.example)}<h3>Kus võib eksida?</h3>${ec.prose(l.trap)}</section>`}
+ ${l.real?`<section class="u-case"><div class="ac-kicker">Pärisjuhtum</div><h2>${e(l.real.title)}</h2><p class="u-case-bridge">${e(l.real.bridge)}</p>${caseContent(l)}</section>`:''}
  ${l.slug==='mootmine-3'||l.slug==='mootmine-4'?a('okonomeetria','Kuidas seost ja mõju eristada? Õpi ökonomeetriat →'):''}
  ${hasLab?`<p>${a(['turundus-4','mootmine-3'].includes(l.slug)?'projekt':['andmed-2','arvestus-3','turud-2'].includes(l.slug)?'hinnakatse':'turukatse','Katseta interaktiivse mudeliga →')}</p>`:''}
  <section class="w-card u-task"><div class="ac-kicker">01 · Arvuta ise</div><h3>${e(l.calc[0])}</h3>
  <form><label for="u-val">Sinu vastus (${e(l.calc[2])})</label><div class="u-form"><input id="u-val" required placeholder="${l.calc[1]<0?'Näiteks −3':'Sisesta arv'}" type="text" inputmode="${l.calc[1]<0?'text':'decimal'}" autocomplete="off" maxlength="24"><button class="ac-primary" type="submit">Kontrolli</button></div></form>
- <div role="status" id="u-sum"></div><details><summary>Vaata lahenduskäiku</summary><p>${e(l.calc[3])}</p></details></section>
+ <div role="status" id="u-sum"></div><details><summary>Vaata lahenduskäiku</summary>${ec.prose(l.calc[3])}</details></section>
  <section class="w-card u-task"><div class="ac-kicker">02 · Põhjenda oma otsust</div><h3>${e(l.quiz[0])}</h3>
  <div class="w-answers">${l.quiz[1].map((s,i)=>`<button data-q="${i}"><span>${'ABC'[i]}</span>${e(s)}</button>`).join('')}</div><div role="status" id="u-qresult"></div></section>
  <section class="u-practice"><div class="ac-kicker">03 · Rakenda uues olukorras</div><h3>${e(l.apply)}</h3>
  <label for="u-note">Kirjuta oma põhjendus</label><textarea id="u-note" maxlength="4500" placeholder="Millisele eeldusele sinu vastus toetub?"></textarea><small id="u-save">Märge jääb sellesse brauserisse.</small>
- <details><summary>Võrdle näidisvastusega</summary><p>${e(l.model)}</p></details></section>
+ <details><summary>Võrdle näidisvastusega</summary>${ec.prose(l.model)}</details></section>
  <details class="w-src"><summary>Õpikud ja lisalugemine</summary>${reads(l.slug==='andmed-1'?l.c.reading.slice(0,2):l.c.id==='andmed'?l.c.reading.slice(2):l.c.reading)}</details>
  ${related.length?`<section class="u-near"><div class="ac-kicker">Seotud õppetükid</div>${related.map(row).join('')}</section>`:''}
  ${nextMarketing?`<p>${a(nextMarketing.slug,'Järgmine turundustund · '+nextMarketing.title+' →')}</p>`:''}
  <p class="ac-small" id="u-status" data-current="${l.slug}" role="status"></p><nav class="w-between w-end">${a(before?before.slug:l.econ?back:'oppekava','← Tagasi')}${btn(onward,onward==='econ-praktika'?'Andmepraktikum →':last?'Esimene seminar →':'Järgmine tund →',true)}</nav></article>`;
- ec.mount(h);
+ ec.mount(h);mountExperiment(h,l.slug);
  const el=s=>h.querySelector(s);
  el('#u-note').value=typeof state[note]==='string'?state[note]:'';
  el('#u-note').oninput=evt=>{store(note,evt.target.value);el('#u-save').textContent=durable?'Salvestatud selles brauseris.':'Märget ei saanud salvestada.';};
@@ -365,14 +456,14 @@ function bibliography(h){
 }
 
 
-const titles={okonomeetria:'Ökonomeetria','econ-praktika':'Andmepraktikum',kirjalik:'Kirjalik lõpueksam',opijuhis:'Õpijuhis',seminarid:'Seminarid','':'Majandus ja turundus',oppekava:'Õppekava',turundusrada:'Turunduse õpitee',projekt:'Uurimisprojekt',eksamid:'Kontrolltööd',hinnakatse:'Hinnakatse',turukatse:'Turu tasakaal',katsed:'Katsed ja juhtumid',allikad:'Õpikud',proov:'Raha ja maksude lisatest',lisamang:'Kontserdimäng',reklaam:'Reklaamikatse',teemad:'Lühiteemad',eksam:'Aluste test'};
+const titles={juhtumid:'Pärisjuhtumid',okonomeetria:'Ökonomeetria','econ-praktika':'Andmepraktikum',kirjalik:'Kirjalik lõpueksam',opijuhis:'Õpijuhis',seminarid:'Seminarid','':'Majandus ja turundus',oppekava:'Õppekava',turundusrada:'Turunduse õpitee',projekt:'Uurimisprojekt',eksamid:'Kontrolltööd',hinnakatse:'Hinnakatse',turukatse:'Turu tasakaal',katsed:'Katsed ja juhtumid',allikad:'Õpikud',proov:'Raha ja maksude lisatest',lisamang:'Kontserdimäng',reklaam:'Reklaamikatse',teemad:'Lühiteemad',eksam:'Aluste test'};
 function side(id){
  const nav=document.getElementById('acSidebar'),icon=window.AcademyArt.icon;
  const page=find(id),seminar=seminars.find(s=>s.slug===id);
  const legacy=window.WealthContent.route.find(v=>v[0]===id);
  const term=terms.findIndex((t,k)=>id==='moodul-'+(k+1)||(page&&t[2].includes(page.c.id)));
  const active=page?.econ||id==='econ-praktika'?'okonomeetria':seminar?'seminarid':page||term!==-1?'oppekava':legacy?'katsed':id.startsWith('test-')?'eksamid':id;
- const items=[['','home','Avaleht'],['oppekava','book','Õppekava'],['okonomeetria','book','Ökonomeetria'],['seminarid','book','Seminarid'],['turundusrada','ads','Turunduse õpitee'],['katsed','flash','Katsed ja juhtumid'],['eksamid','exam','Kontrolltööd'],['projekt','tax','Uurimisprojekt']];
+ const items=[['','home','Avaleht'],['oppekava','book','Õppekava'],['okonomeetria','book','Ökonomeetria'],['seminarid','book','Seminarid'],['turundusrada','ads','Turunduse õpitee'],['juhtumid','book','Pärisjuhtumid'],['katsed','flash','Katsed ja mängud'],['eksamid','exam','Kontrolltööd'],['projekt','tax','Uurimisprojekt']];
  nav.hidden=false;
  nav.innerHTML=`<div class="w-navmain">${items.map(([k,svg,n])=>`<a href="${href(k)}"${active===k?' aria-current="page"':''}>${icon(svg,19)}${n}</a>`).join('')}</div>
  <div class="w-navmore"><small>Moodulid</small>${['Valik ja ostukäitumine','Hind ja kasum','Konkurents ja mõju','Majandustsükkel','Poliitika ja uued turud'].map((t,i)=>`<a href="${href('moodul-'+(i+1))}"${term===i?' aria-current="page"':''}><span class="u-n">${num(i+1)}</span>${t}</a>`).join('')}</div>
@@ -394,6 +485,7 @@ function render(h,id){
  else if(id==='seminarid')depth.index(h);
  else if(id==='opijuhis')depth.guide(h);
  else if(id==='kirjalik')depth.written(h);
+ else if(id==='juhtumid')caseIndex(h);
  else if(id==='okonomeetria')economics(h);
  else if(id==='econ-praktika')ec.practical(h,{a,btn,header,reads});
  else if(l)lesson(h,l);
